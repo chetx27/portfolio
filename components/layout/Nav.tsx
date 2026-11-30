@@ -65,16 +65,19 @@ export function Nav() {
                 )}
                 data-surface="ink"
             >
-                <div className="shell grid h-14 grid-cols-[auto_1fr_auto] items-center gap-x-4 sm:gap-x-6">
-                    <Link href="/" className="pixel shrink-0 text-lg tracking-wide text-text-1">
+                <div className="shell relative flex h-14 items-center justify-between gap-4 sm:gap-6">
+                    <Link href="/" className="pixel relative z-[1] shrink-0 text-lg tracking-wide text-text-1">
                         CG
                     </Link>
-                    <nav className="hidden min-w-0 items-center justify-center gap-x-4 xl:gap-x-6 lg:flex" aria-label="Primary">
+                    <nav
+                        className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-x-5 xl:gap-x-7 lg:flex"
+                        aria-label="Primary"
+                    >
                         {LINKS.map((link) => (
                             <Link
                                 key={link.href}
                                 href={link.href}
-                                className="meta whitespace-nowrap px-1 min-h-11 text-text-2 transition-colors duration-150 hover:text-text-1"
+                                className="meta min-h-11 whitespace-nowrap px-1 text-text-2 transition-colors duration-150 hover:text-text-1"
                                 onClick={(event) => go(event, link.href)}
                                 onMouseEnter={() => setHot(link.label)}
                                 onMouseLeave={() => setHot(null)}
@@ -85,7 +88,7 @@ export function Nav() {
                             </Link>
                         ))}
                     </nav>
-                    <div className="col-start-3 flex items-center justify-end gap-3 sm:gap-4">
+                    <div className="relative z-[1] flex shrink-0 items-center gap-3 sm:gap-4">
                         <Magnetic>
                             <a href={MAILTO} className="meta inline-flex min-h-11 items-center gap-2 border border-text-1 px-3 text-text-1 sm:px-4">
                                 Let&apos;s talk
