@@ -2,6 +2,8 @@ import { AWARDS } from '@/lib/data/awards';
 import { PixelIcon } from '@/components/ui/PixelIcon';
 
 export function Awards() {
+    if (!AWARDS.length) return null;
+
     return (
         <div className="bg-ink-0 px-6 py-8 text-text-1 md:px-10">
             <ul className="grid gap-3 md:grid-cols-3">
