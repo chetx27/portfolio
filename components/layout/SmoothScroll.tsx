@@ -49,7 +49,8 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
             gsap.ticker.add(tick);
             gsap.ticker.lagSmoothing(0);
             api.current.scrollTo = (target) => {
-                lenis.scrollTo(target);
+                if (typeof target === 'number') lenis.scrollTo(target, { duration: 1.15 });
+                else lenis.scrollTo(target, { offset: -72, duration: 1.15 });
             };
             cleanup = () => {
                 gsap.ticker.remove(tick);

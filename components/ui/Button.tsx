@@ -11,7 +11,7 @@ type ButtonProps = {
 
 const styles = {
     acid: 'bg-acid text-ink-0',
-    outline: 'border border-line-strong bg-transparent text-text-1',
+    outline: 'border border-text-1/50 bg-transparent text-text-1',
     white: 'bg-text-1 text-ink-0',
     ink: 'bg-ink-0 text-acid',
 };
@@ -22,7 +22,7 @@ export function Button({ href, children, variant = 'acid', className, external =
             href={href}
             {...(external ? { target: '_blank', rel: 'noreferrer noopener' } : {})}
             className={cn(
-                'meta inline-flex min-h-11 items-center justify-center px-5 py-3 transition-colors duration-1 ease-out',
+                'meta inline-flex min-h-11 items-center justify-center px-5 py-3 transition-colors duration-150 ease-out',
                 styles[variant],
                 className,
             )}

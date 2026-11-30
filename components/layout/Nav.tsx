@@ -3,10 +3,12 @@
 import { Magnetic } from '@/components/ui/Magnetic';
 import { PixelIcon } from '@/components/ui/PixelIcon';
 import { ScrambleText } from '@/components/ui/ScrambleText';
+import { useSiteScroll } from '@/components/layout/SmoothScroll';
 import { MAILTO } from '@/lib/data/socials';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { MobileMenu } from '@/components/layout/MobileMenu';
 
 const LINKS = [
@@ -20,9 +22,28 @@ const LINKS = [
 ];
 
 export function Nav() {
+    const pathname = usePathname();
+    const { scrollTo } = useSiteScroll();
     const [open, setOpen] = useState(false);
     const [hidden, setHidden] = useState(false);
     const [hot, setHot] = useState<string | null>(null);
+
+    const go = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+        if (pathname !== '/') return;
+        if (href === '/') {
+            event.preventDefault();
+            scrollTo(0);
+            window.history.replaceState(null, '', '/');
+            return;
+        }
+        const hash = href.split('#')[1];
+        if (!hash) return;
+        const target = document.getElementById(hash);
+        if (!target) return;
+        event.preventDefault();
+        scrollTo(target);
+        window.history.replaceState(null, '', `#${hash}`);
+    };
 
     useEffect(() => {
         let last = window.scrollY;
@@ -39,18 +60,22 @@ export function Nav() {
         <>
             <header
                 className={cn(
-                    'sticky top-0 z-50 border-b border-line bg-ink-0 transition-transform duration-2 ease-out',
+                    'sticky top-0 z-50 border-b border-line bg-ink-0 transition-transform duration-300 ease-out',
                     hidden && !open ? '-translate-y-full' : 'translate-y-0',
                 )}
                 data-surface="ink"
             >
-                <div className="shell flex h-16 items-center gap-4">
-                    <nav className="hidden min-w-0 flex-1 items-center justify-between lg:flex" aria-label="Primary">
+                <div className="shell flex h-14 items-center gap-4">
+                    <Link href="/" className="pixel shrink-0 text-lg text-text-1">
+                        CG
+                    </Link>
+                    <nav className="hidden min-w-0 flex-1 items-center justify-center gap-5 lg:flex" aria-label="Primary">
                         {LINKS.map((link) => (
                             <Link
                                 key={link.href}
                                 href={link.href}
-                                className="meta min-h-11 text-text-2 hover:text-text-1"
+                                className="meta min-h-11 text-text-2 transition-colors duration-150 hover:text-text-1"
+                                onClick={(event) => go(event, link.href)}
                                 onMouseEnter={() => setHot(link.label)}
                                 onMouseLeave={() => setHot(null)}
                                 onFocus={() => setHot(link.label)}
@@ -60,12 +85,9 @@ export function Nav() {
                             </Link>
                         ))}
                     </nav>
-                    <Link href="/" className="pixel text-lg text-text-1 lg:hidden">
-                        CG
-                    </Link>
-                    <div className="ml-auto flex items-center gap-2">
+                    <div className="ml-auto flex items-center gap-2 lg:ml-0">
                         <Magnetic>
-                            <a href={MAILTO} className="meta inline-flex min-h-11 items-center gap-2 rounded-pill bg-acid px-3 text-ink-0 sm:px-4">
+                            <a href={MAILTO} className="meta inline-flex min-h-11 items-center gap-2 border border-text-1 px-3 text-text-1 sm:px-4">
                                 Let&apos;s talk
                                 <PixelIcon name="arrow-up-right" />
                             </a>

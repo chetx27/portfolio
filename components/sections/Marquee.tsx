@@ -1,6 +1,5 @@
 'use client';
 
-import { PixelIcon } from '@/components/ui/PixelIcon';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useEffect, useRef } from 'react';
 
@@ -52,14 +51,14 @@ export function Marquee() {
             {ITEMS.map((item) => (
                 <span key={item} className="flex items-center gap-8">
                     <span className="display text-[clamp(2rem,5vw,4.5rem)]">{item}</span>
-                    <PixelIcon name="smiley" cycle className="h-8 w-8" />
+                    <span className="inline-block h-2 w-2 bg-acid" />
                 </span>
             ))}
         </div>
     );
 
     return (
-        <section id="marquee" data-surface="acid" className="surface-acid overflow-hidden border-y border-ink-0 py-4 text-ink-0">
+        <section id="marquee" data-surface="ink" className="surface-ink overflow-hidden border-y border-line py-5 text-text-1">
             <div ref={track} className="flex w-max">
                 {row}
                 <div aria-hidden="true">{row}</div>

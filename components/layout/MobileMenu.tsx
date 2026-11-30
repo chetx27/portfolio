@@ -1,10 +1,12 @@
 'use client';
 
+import { useSiteScroll } from '@/components/layout/SmoothScroll';
 import { PixelIcon } from '@/components/ui/PixelIcon';
 import { Scribble } from '@/components/ui/Scribble';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, type MouseEvent } from 'react';
 
 const LINKS = [
     { label: 'Home', href: '/' },
@@ -18,6 +20,23 @@ const LINKS = [
 
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
     const ref = useRef<HTMLDivElement>(null);
+    const pathname = usePathname();
+    const { scrollTo } = useSiteScroll();
+
+    const go = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+        onClose();
+        if (pathname !== '/') return;
+        if (href === '/') {
+            event.preventDefault();
+            scrollTo(0);
+            return;
+        }
+        const hash = href.split('#')[1];
+        const target = hash ? document.getElementById(hash) : null;
+        if (!target) return;
+        event.preventDefault();
+        window.setTimeout(() => scrollTo(target), 40);
+    };
 
     useEffect(() => {
         if (!open) return;
@@ -63,7 +82,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                 {LINKS.map((link) => (
                     <li key={link.href} className="group relative">
                         <Scribble kind="x" className="pointer-events-none absolute -left-2 top-1 hidden h-10 w-10 group-hover:block group-focus-within:block" />
-                        <Link href={link.href} onClick={onClose} className="display block py-2 pl-12 text-h2">
+                        <Link href={link.href} onClick={(event) => go(event, link.href)} className="display block py-2 pl-12 text-h2">
                             {link.label}
                         </Link>
                     </li>

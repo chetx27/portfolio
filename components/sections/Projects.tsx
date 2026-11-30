@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/Button';
 import { CommitLog } from '@/components/sections/CommitLog';
 import { NotchCard } from '@/components/ui/NotchCard';
 import { PixelIcon } from '@/components/ui/PixelIcon';
-import { Scribble } from '@/components/ui/Scribble';
 import { SplitReveal } from '@/components/ui/SplitReveal';
 import { ViewLink } from '@/components/ui/ViewLink';
 import { PROJECTS, type Project } from '@/lib/data/projects';
@@ -37,7 +36,7 @@ function Featured({ project, flip }: { project: Project; flip: boolean }) {
                 <p className="meta mt-4 text-text-3">{specLine(project)}</p>
                 <div className="relative z-[2] mt-6 flex flex-wrap items-center gap-3">
                     {project.live ? (
-                        <a href={project.live} target="_blank" rel="noreferrer noopener" className="meta inline-flex min-h-11 items-center rounded-pill bg-acid px-4 text-ink-0">
+                        <a href={project.live} target="_blank" rel="noreferrer noopener" className="meta inline-flex min-h-11 items-center bg-acid px-4 text-ink-0">
                             Live
                         </a>
                     ) : null}
@@ -106,10 +105,7 @@ export function Projects({ cells }: { cells: ContributionCell[] }) {
         <section id="selected-projects" data-surface="ink" className="surface-ink section" aria-labelledby="work-title">
             <div className="shell relative">
                 <div className="flex flex-wrap items-end justify-between gap-4">
-                    <div className="relative">
-                        <Scribble kind="x" className="absolute -left-4 -top-6 hidden h-14 w-14 sm:block" />
-                        <SplitReveal text="Selected work" as="h2" className="display text-h2 text-text-1" />
-                    </div>
+                    <SplitReveal text="Selected work" as="h2" className="display text-h2 text-text-1" />
                     <p id="work-title" className="sr-only">
                         Selected work
                     </p>

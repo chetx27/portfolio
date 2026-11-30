@@ -11,6 +11,8 @@
 
     html {
         scroll-behavior: auto;
+        scroll-padding-top: 72px;
+        scroll-padding-bottom: 40px;
     }
 
     body {
@@ -20,6 +22,7 @@
         font-size: var(--fs-body);
         line-height: 1.5;
         overflow-x: clip;
+        padding-bottom: 36px;
     }
 
     ::selection {

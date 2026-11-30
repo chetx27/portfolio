@@ -14,9 +14,9 @@ export function Music() {
             <div className="shell">
                 <div className="relative min-h-[320px] overflow-hidden rounded-2xl border border-white/10">
                     <MoltenMetal
-                        color1="#485d60"
-                        color2="#b5c7b7"
-                        color3="#e3eae4"
+                        color1="#140C23"
+                        color2="#B4A1FB"
+                        color3="#EDECF1"
                         speed={reduced ? 0 : 0.35}
                         scale={4}
                         detail={3}

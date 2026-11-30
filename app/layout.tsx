@@ -7,6 +7,7 @@ import { Nav } from '@/components/layout/Nav';
 import { Preloader } from '@/components/layout/Preloader';
 import { SectionIndex } from '@/components/layout/SectionIndex';
 import { SmoothScroll } from '@/components/layout/SmoothScroll';
+import { TelemetryBar } from '@/components/layout/TelemetryBar';
 import { SAME_AS, SITE_URL } from '@/lib/data/socials';
 import '@/styles/globals.css';
 
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
                     <Cursor />
                     <main id="main">{children}</main>
                     <Footer />
+                    <TelemetryBar />
                     <Preloader />
                 </SmoothScroll>
             </body>
