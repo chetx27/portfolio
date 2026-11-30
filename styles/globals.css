@@ -1,0 +1,239 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    * {
+        border-color: var(--line);
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    body {
+        background: var(--ink-0);
+        color: var(--text-1);
+        font-family: var(--font-inter), system-ui, sans-serif;
+        font-size: var(--fs-body);
+        line-height: 1.5;
+        overflow-x: clip;
+    }
+
+    ::selection {
+        background: var(--legacy-accent);
+        color: var(--ink-0);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--acid);
+        outline-offset: 3px;
+    }
+
+    [data-surface='paper'] :focus-visible,
+    [data-surface='acid'] :focus-visible {
+        outline-color: var(--ink-0);
+    }
+
+    [data-surface='paper'] :focus-visible {
+        outline-color: var(--legacy-accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+@layer components {
+    .shell {
+        width: min(1440px, 100%);
+        margin-inline: auto;
+        padding-inline: 24px;
+    }
+
+    @media (min-width: 1024px) {
+        .shell {
+            padding-inline: 48px;
+        }
+    }
+
+    .section {
+        position: relative;
+        padding-block: clamp(96px, 14vw, 200px);
+    }
+
+    @media (max-width: 767px) {
+        .section {
+            padding-block: 4.25rem;
+        }
+    }
+
+    .surface-paper {
+        background: var(--paper-1);
+        color: var(--on-paper-1);
+    }
+
+    .surface-paper::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.35;
+        background-image: var(--grain);
+        background-size: 180px 180px;
+    }
+
+    .surface-ink {
+        background: var(--ink-0);
+        color: var(--text-1);
+    }
+
+    .surface-acid {
+        background: var(--acid);
+        color: var(--ink-0);
+    }
+
+    .grain-fixed {
+        position: fixed;
+        inset: 0;
+        z-index: 70;
+        pointer-events: none;
+        opacity: 0.05;
+        background-image: var(--grain);
+        background-size: 180px 180px;
+    }
+
+    .display {
+        font-family: var(--font-anton), sans-serif;
+        text-transform: uppercase;
+        line-height: 0.88;
+        letter-spacing: -0.01em;
+    }
+
+    .pixel {
+        font-family: var(--font-pixel), monospace;
+    }
+
+    .serif {
+        font-family: var(--font-serif), Georgia, serif;
+        font-style: italic;
+    }
+
+    .meta {
+        font-family: var(--font-mono), ui-monospace, monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .text-mega {
+        font-size: var(--fs-mega);
+    }
+
+    .text-h1 {
+        font-size: var(--fs-h1);
+    }
+
+    .text-h2 {
+        font-size: var(--fs-h2);
+    }
+
+    .text-h3 {
+        font-size: var(--fs-h3);
+    }
+
+    .skip {
+        position: absolute;
+        left: 16px;
+        top: -48px;
+        z-index: 100;
+        background: var(--acid);
+        color: var(--ink-0);
+        padding: 10px 14px;
+    }
+
+    .skip:focus {
+        top: 16px;
+    }
+
+    .dot-rule {
+        border: 0;
+        border-top: 1px dotted var(--acid-dim);
+        height: 0;
+    }
+
+    ::view-transition-group(root) {
+        background: var(--acid);
+    }
+
+    ::view-transition-old(root) {
+        animation: vt-out var(--dur-3) var(--ease-io) both;
+    }
+
+    ::view-transition-new(root) {
+        animation: vt-in var(--dur-3) var(--ease-out) both;
+    }
+
+    @keyframes vt-out {
+        to {
+            clip-path: inset(0 0 100% 0);
+        }
+    }
+
+    @keyframes vt-in {
+        from {
+            clip-path: inset(100% 0 0 0);
+        }
+    }
+
+    @keyframes pixel-bob {
+        0% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(4px);
+        }
+        100% {
+            transform: translateY(0);
+        }
+    }
+
+    .pixel-bob {
+        animation: pixel-bob 0.8s steps(4) infinite;
+    }
+
+    @keyframes cell-in {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .cell-in {
+            animation: cell-in var(--dur-3) var(--ease-out) both;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    :root {
+        --fs-mega: clamp(2.45rem, 13.2vw, 3.35rem);
+        --fs-h2: clamp(2rem, 9vw, 3rem);
+    }
+}

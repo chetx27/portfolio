@@ -1,96 +1,71 @@
 import type { Config } from 'tailwindcss';
-import tailwindAnimate from 'tailwindcss-animate';
 
 export default {
-    darkMode: ['class'],
     content: [
-        './pages/**/*.{js,ts,jsx,tsx,mdx}',
-        './components/**/*.{js,ts,jsx,tsx,mdx}',
         './app/**/*.{js,ts,jsx,tsx,mdx}',
+        './components/**/*.{js,ts,jsx,tsx,mdx}',
     ],
     theme: {
         extend: {
             colors: {
-                background: {
-                    DEFAULT: 'hsl(var(--background))',
-                    light: 'hsl(var(--background-light))',
+                ink: {
+                    0: 'var(--ink-0)',
+                    1: 'var(--ink-1)',
+                    2: 'var(--ink-2)',
+                    3: 'var(--ink-3)',
                 },
-                foreground: 'hsl(var(--foreground))',
-                card: {
-                    DEFAULT: 'hsl(var(--card))',
-                    foreground: 'hsl(var(--card-foreground))',
+                line: {
+                    DEFAULT: 'var(--line)',
+                    strong: 'var(--line-strong)',
                 },
-                popover: {
-                    DEFAULT: 'hsl(var(--popover))',
-                    foreground: 'hsl(var(--popover-foreground))',
+                paper: {
+                    1: 'var(--paper-1)',
+                    2: 'var(--paper-2)',
+                    line: 'var(--paper-line)',
                 },
-                primary: {
-                    DEFAULT: 'hsl(var(--primary))',
-                    foreground: 'hsl(var(--primary-foreground))',
+                acid: {
+                    DEFAULT: 'var(--acid)',
+                    dim: 'var(--acid-dim)',
                 },
-                secondary: {
-                    DEFAULT: 'hsl(var(--secondary))',
-                    foreground: 'hsl(var(--secondary-foreground))',
+                signal: 'var(--signal)',
+                coral: 'var(--coral)',
+                text: {
+                    1: 'var(--text-1)',
+                    2: 'var(--text-2)',
+                    3: 'var(--text-3)',
                 },
-                muted: {
-                    DEFAULT: 'hsl(var(--muted))',
-                    foreground: 'hsl(var(--muted-foreground))',
+                'on-paper': {
+                    1: 'var(--on-paper-1)',
+                    2: 'var(--on-paper-2)',
                 },
-                accent: {
-                    DEFAULT: 'hsl(var(--accent))',
-                    foreground: 'hsl(var(--accent-foreground))',
-                },
-                destructive: {
-                    DEFAULT: 'hsl(var(--destructive))',
-                    foreground: 'hsl(var(--destructive-foreground))',
-                },
-                border: 'hsl(var(--border))',
-                input: 'hsl(var(--input))',
-                ring: 'hsl(var(--ring))',
-                chart: {
-                    '1': 'hsl(var(--chart-1))',
-                    '2': 'hsl(var(--chart-2))',
-                    '3': 'hsl(var(--chart-3))',
-                    '4': 'hsl(var(--chart-4))',
-                    '5': 'hsl(var(--chart-5))',
-                },
-                neon: '#DFFF00',
-                industrial: '#D1D1D1',
-            },
-            borderRadius: {
-                lg: 'var(--radius)',
-                md: 'var(--radius)',
-                sm: 'var(--radius)',
+                legacy: 'var(--legacy-accent)',
             },
             fontFamily: {
-                anton: ['var(--font-anton)'],
-                space: ['var(--font-space)', 'system-ui', 'sans-serif'],
+                anton: ['var(--font-anton)', 'sans-serif'],
+                pixel: ['var(--font-pixel)', 'monospace'],
+                serif: ['var(--font-serif)', 'Georgia', 'serif'],
+                inter: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+                mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
             },
-            padding: {
-                section: '7rem',
+            borderRadius: {
+                card: 'var(--r-card)',
+                pill: 'var(--r-pill)',
+                pixel: 'var(--r-pixel)',
             },
-            container: {
-                center: true,
-                padding: {
-                    DEFAULT: '1.25rem',
-                    sm: '1.5rem',
-                    lg: '2rem',
-                },
-                screens: {
-                    sm: '640px',
-                    md: '768px',
-                    lg: '1024px',
-                    xl: '1280px',
-                    '2xl': '1400px',
-                },
+            transitionTimingFunction: {
+                out: 'var(--ease-out)',
+                io: 'var(--ease-io)',
             },
             transitionDuration: {
-                '7000': '7s',
+                1: 'var(--dur-1)',
+                2: 'var(--dur-2)',
+                3: 'var(--dur-3)',
+                4: 'var(--dur-4)',
             },
-            screens: {
-                xs: '420px',
+            maxWidth: {
+                site: '1440px',
             },
         },
     },
-    plugins: [tailwindAnimate],
+    plugins: [],
 } satisfies Config;
