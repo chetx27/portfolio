@@ -1,51 +1,62 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Anton, Instrument_Serif, Inter, JetBrains_Mono, Pixelify_Sans } from 'next/font/google';
-import { Cursor } from '@/components/layout/Cursor';
-import { Footer } from '@/components/layout/Footer';
-import { Nav } from '@/components/layout/Nav';
-import { Preloader } from '@/components/layout/Preloader';
-import { SectionIndex } from '@/components/layout/SectionIndex';
-import { SmoothScroll } from '@/components/layout/SmoothScroll';
-import { TelemetryBar } from '@/components/layout/TelemetryBar';
-import { SAME_AS, SITE_URL } from '@/lib/data/socials';
-import '@/styles/globals.css';
+import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
+import { Cursor } from '@/components/instrument/Cursor';
+import { Footer } from '@/components/instrument/Footer';
+import { GridOverlay } from '@/components/instrument/GridOverlay';
+import { Header } from '@/components/instrument/Header';
+import { SmoothScroll } from '@/components/instrument/SmoothScroll';
+import { site, SITE_URL, SAME_AS } from '@/content/site';
+import '@/styles/instrument.css';
 
-const anton = Anton({ weight: '400', subsets: ['latin'], variable: '--font-anton', display: 'swap', preload: true });
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap', preload: true });
-const pixel = Pixelify_Sans({ weight: '700', subsets: ['latin'], variable: '--font-pixel', display: 'swap', preload: false });
 const serif = Instrument_Serif({
     weight: '400',
-    style: 'italic',
+    style: ['normal', 'italic'],
     subsets: ['latin'],
     variable: '--font-serif',
     display: 'swap',
+    preload: true,
+});
+
+const sans = Geist({
+    subsets: ['latin'],
+    variable: '--font-sans',
+    display: 'swap',
+    preload: true,
+});
+
+const mono = Geist_Mono({
+    subsets: ['latin'],
+    variable: '--font-mono',
+    display: 'swap',
     preload: false,
 });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', preload: false });
-
-const description = 'Full stack developer merging code and design. Builds beautiful, functional solutions that solve real problems.';
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
-    title: 'chethanaportfolio',
-    description,
+    title: site.title,
+    description: site.description,
+    alternates: { canonical: SITE_URL },
     openGraph: {
-        title: 'chethanaportfolio',
-        description,
+        title: site.title,
+        description: site.description,
         url: SITE_URL,
         siteName: 'chethanaportfolio',
         type: 'website',
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'chethanaportfolio',
-        description,
+        title: site.title,
+        description: site.description,
     },
     icons: {
         icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
-        shortcut: ['/favicon.svg'],
+        apple: [{ url: '/apple-touch-icon.png' }],
     },
+};
+
+export const viewport: Viewport = {
+    themeColor: '#ECE9E1',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
@@ -53,26 +64,31 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         '@context': 'https://schema.org',
         '@type': 'Person',
         name: 'Chethana G',
+        jobTitle: site.role,
         url: SITE_URL,
+        email: site.email,
+        address: {
+            '@type': 'PostalAddress',
+            addressLocality: site.location,
+            addressCountry: site.country,
+        },
         sameAs: SAME_AS,
     };
 
     return (
-        <html lang="en">
-            <body className={`${anton.variable} ${inter.variable} ${pixel.variable} ${serif.variable} ${mono.variable} antialiased`}>
+        <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+            <body>
+                <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('js')` }} />
                 <a className="skip" href="#main">
                     Skip to content
                 </a>
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-                <div className="grain-fixed" aria-hidden="true" />
                 <SmoothScroll>
-                    <Nav />
-                    <SectionIndex />
+                    <Header />
                     <Cursor />
+                    <GridOverlay />
                     <main id="main">{children}</main>
                     <Footer />
-                    <TelemetryBar />
-                    <Preloader />
                 </SmoothScroll>
             </body>
         </html>
