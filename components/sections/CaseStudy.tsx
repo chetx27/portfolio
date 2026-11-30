@@ -76,8 +76,15 @@ export function CaseStudy({ project, next }: { project: Project; next: Project }
                 </dl>
             </div>
             <div className="shell">
-                <NotchCard corner="br" aspect="16 / 9" notchW={88} notchH={64} notch={<span className="meta text-text-1">{project.year}</span>}>
-                    <Image src={project.image} alt={`${project.title} preview`} fill priority sizes="(min-width: 1024px) 1200px, 100vw" className="object-cover" />
+                <NotchCard corner="br" aspect={project.slug === 'rootfood' ? '16 / 10' : '16 / 9'} notchW={88} notchH={64} notch={<span className="meta text-text-1">{project.year}</span>}>
+                    <Image
+                        src={project.image}
+                        alt={`${project.title} preview`}
+                        fill
+                        priority
+                        sizes="(min-width: 1024px) 1200px, 100vw"
+                        className={project.slug === 'rootfood' ? 'object-contain object-center' : 'object-cover'}
+                    />
                 </NotchCard>
             </div>
             <div className="shell mt-12 grid gap-10 lg:grid-cols-12">

@@ -40,8 +40,8 @@ export const PROJECTS: Project[] = [
         stack: ['Next.js', 'React', 'TypeScript', 'Tailwind'],
         github: 'https://github.com/chetx27/therootfood',
         live: 'https://therootfood.com/',
-        thumbnail: thumb('rootfood-landing.png'),
-        image: long('rootfood-landing.png'),
+        thumbnail: thumb('rootfood-laptop.png'),
+        image: long('rootfood-laptop.png'),
         featured: true,
         caseStudy: {
             problem:

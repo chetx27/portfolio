@@ -12,7 +12,8 @@ import type { ContributionCell } from '@/lib/github';
 import Image from 'next/image';
 
 function Shot({ project, alt }: { project: Project; alt: string }) {
-    return <Image src={project.image} alt={alt} fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />;
+    const fit = project.slug === 'rootfood' ? 'object-contain object-center' : 'object-cover object-center';
+    return <Image src={project.image} alt={alt} fill sizes="(min-width: 1024px) 720px, 100vw" className={fit} />;
 }
 
 function specLine(project: Project): string {
