@@ -1,26 +1,29 @@
-'use client';
-import AboutMe from './_components/AboutMe';
-import Banner from './_components/Banner';
-import Blog from './_components/Blog';
-import Experiences from './_components/Experiences';
-import ContactSection from './_components/ContactSection';
-import GithubActivity from './_components/GithubActivity';
-import SpotifySection from './_components/SpotifySection';
-import ProjectList from './_components/ProjectList';
-import Skills from './_components/Skills';
+import { About } from '@/components/sections/About';
+import { Contact } from '@/components/sections/Contact';
+import { Experience } from '@/components/sections/Experience';
+import { Hero } from '@/components/sections/Hero';
+import { Marquee } from '@/components/sections/Marquee';
+import { Music } from '@/components/sections/Music';
+import { Projects } from '@/components/sections/Projects';
+import { Writing } from '@/components/sections/Writing';
+import { getContributions, getRepoCount } from '@/lib/github';
+import { getMediumPosts } from '@/lib/medium';
 
-export default function Home() {
-  return (
-    <div>
-      <Banner />
-      <AboutMe />
-      <Skills />
-      <Experiences />
-      <ProjectList />
-      <SpotifySection />
-      <Blog />
-      <GithubActivity />
-      <ContactSection />
-    </div>
-  );
+export const revalidate = 3600;
+
+export default async function Page() {
+    const [repos, cells, posts] = await Promise.all([getRepoCount(), getContributions(), getMediumPosts()]);
+
+    return (
+        <>
+            <Hero repos={repos} />
+            <Marquee />
+            <About />
+            <Projects cells={cells} />
+            <Experience />
+            <Music />
+            <Writing posts={posts} />
+            <Contact />
+        </>
+    );
 }

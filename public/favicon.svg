@@ -1,5 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="16" fill="#09090B" stroke="#27272A" stroke-width="2"/>
-  <text x="30" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-weight="800" font-size="28" fill="#FFFFFF" text-anchor="middle" letter-spacing="-1">C</text>
-  <circle cx="44" cy="40" r="3.5" fill="#10B981" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <rect width="16" height="16" fill="#050505"/>
+  <g fill="#DFFF00">
+    <rect x="4" y="2" width="8" height="1"/>
+    <rect x="3" y="3" width="1" height="1"/>
+    <rect x="12" y="3" width="1" height="1"/>
+    <rect x="2" y="4" width="1" height="6"/>
+    <rect x="13" y="4" width="1" height="6"/>
+    <rect x="5" y="6" width="2" height="2"/>
+    <rect x="9" y="6" width="2" height="2"/>
+    <rect x="6" y="10" width="4" height="1"/>
+    <rect x="4" y="12" width="8" height="1"/>
+    <rect x="3" y="11" width="1" height="1"/>
+    <rect x="12" y="11" width="1" height="1"/>
+  </g>
 </svg>
