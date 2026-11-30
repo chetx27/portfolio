@@ -41,7 +41,7 @@ export function Nav() {
         const target = document.getElementById(hash);
         if (!target) return;
         event.preventDefault();
-        scrollTo(target);
+        scrollTo(`#${hash}`);
         window.history.replaceState(null, '', `#${hash}`);
     };
 
@@ -65,16 +65,16 @@ export function Nav() {
                 )}
                 data-surface="ink"
             >
-                <div className="shell flex h-14 items-center gap-4">
-                    <Link href="/" className="pixel shrink-0 text-lg text-text-1">
+                <div className="shell grid h-14 grid-cols-[auto_1fr_auto] items-center gap-x-4 sm:gap-x-6">
+                    <Link href="/" className="pixel shrink-0 text-lg tracking-wide text-text-1">
                         CG
                     </Link>
-                    <nav className="hidden min-w-0 flex-1 items-center justify-center gap-5 lg:flex" aria-label="Primary">
+                    <nav className="hidden min-w-0 items-center justify-center gap-x-4 xl:gap-x-6 lg:flex" aria-label="Primary">
                         {LINKS.map((link) => (
                             <Link
                                 key={link.href}
                                 href={link.href}
-                                className="meta min-h-11 text-text-2 transition-colors duration-150 hover:text-text-1"
+                                className="meta whitespace-nowrap px-1 min-h-11 text-text-2 transition-colors duration-150 hover:text-text-1"
                                 onClick={(event) => go(event, link.href)}
                                 onMouseEnter={() => setHot(link.label)}
                                 onMouseLeave={() => setHot(null)}
@@ -85,7 +85,7 @@ export function Nav() {
                             </Link>
                         ))}
                     </nav>
-                    <div className="ml-auto flex items-center gap-2 lg:ml-0">
+                    <div className="col-start-3 flex items-center justify-end gap-3 sm:gap-4">
                         <Magnetic>
                             <a href={MAILTO} className="meta inline-flex min-h-11 items-center gap-2 border border-text-1 px-3 text-text-1 sm:px-4">
                                 Let&apos;s talk
@@ -94,7 +94,7 @@ export function Nav() {
                         </Magnetic>
                         <button
                             type="button"
-                            className="inline-flex h-11 w-11 items-center justify-center lg:hidden"
+                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center lg:hidden"
                             aria-label="Open menu"
                             aria-expanded={open}
                             onClick={() => setOpen(true)}

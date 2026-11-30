@@ -1,12 +1,9 @@
 'use client';
 
-import { NotchCard } from '@/components/ui/NotchCard';
 import { PixelIcon } from '@/components/ui/PixelIcon';
-import { Scribble } from '@/components/ui/Scribble';
 import { Stack } from '@/components/sections/Stack';
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import Image from 'next/image';
 
 const ROWS = [
     {
@@ -66,8 +63,8 @@ export function About() {
             <span id="about" className="sr-only">
                 About
             </span>
-            <div className="shell relative grid items-start gap-12 lg:grid-cols-12">
-                <div className="lg:col-span-7">
+            <div className="shell relative">
+                <div className="max-w-3xl">
                     <p className="serif text-h3">This is me.</p>
                     <h2 id="about-title" ref={line} className="display mt-4 text-h2">
                         {'I build technically ambitious systems — then make them feel effortless to use.'.split(' ').map((word, index) => (
@@ -90,15 +87,6 @@ export function About() {
                             </div>
                         ))}
                     </div>
-                </div>
-                <div className="relative lg:col-span-5">
-                    <Scribble kind="loop" className="absolute -left-6 -top-6 z-[1] h-24 w-24" />
-                    <NotchCard corner="br" aspect="4 / 5" strokeClassName="text-paper-line" notch={null}>
-                        <Image src="/chethana.jpg" alt="Portrait of Chethana G" fill sizes="(min-width: 1024px) 360px, 90vw" className="object-cover" />
-                    </NotchCard>
-                    <p className="meta absolute -bottom-4 left-6 -rotate-6 border border-paper-line bg-paper-1 px-3 py-2">
-                        chethana@portfolio
-                    </p>
                 </div>
             </div>
             <Stack />

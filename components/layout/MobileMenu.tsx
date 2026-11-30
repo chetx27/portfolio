@@ -35,7 +35,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
         const target = hash ? document.getElementById(hash) : null;
         if (!target) return;
         event.preventDefault();
-        window.setTimeout(() => scrollTo(target), 40);
+        window.setTimeout(() => scrollTo(`#${hash}`), 40);
     };
 
     useEffect(() => {
