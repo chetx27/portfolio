@@ -19,8 +19,8 @@ export const CONTACT_LINKS = [
     handle: GENERAL_INFO.email,
     hint: 'Best for projects & collabs',
     href: `mailto:${GENERAL_INFO.email}?subject=${encodeURIComponent(GENERAL_INFO.emailSubject)}&body=${encodeURIComponent(GENERAL_INFO.emailBody)}`,
-    blockColor: '#e3eae4',
-    blockTextColor: '#0c100c',
+    blockColor: '#D1D1D1',
+    blockTextColor: '#000000',
     glow: 'rgba(227, 234, 228, 0.35)',
     copyValue: GENERAL_INFO.email,
     wide: true,
@@ -31,8 +31,8 @@ export const CONTACT_LINKS = [
     handle: '/in/chetx27',
     hint: 'Professional network',
     href: GENERAL_INFO.linkedin,
-    blockColor: '#738296',
-    blockTextColor: '#e3eae4',
+    blockColor: '#1A1A1A',
+    blockTextColor: '#FFFFFF',
     glow: 'rgba(115, 130, 150, 0.45)',
   },
   {
@@ -41,8 +41,8 @@ export const CONTACT_LINKS = [
     handle: `@${GENERAL_INFO.discordHandle}`,
     hint: 'Fastest way to yap',
     href: GENERAL_INFO.discord,
-    blockColor: '#485d60',
-    blockTextColor: '#e3eae4',
+    blockColor: '#000000',
+    blockTextColor: '#DFFF00',
     glow: 'rgba(72, 93, 96, 0.5)',
     copyValue: GENERAL_INFO.discordHandle,
   },
@@ -52,8 +52,8 @@ export const CONTACT_LINKS = [
     handle: '@chetx27',
     hint: 'Essays & long reads',
     href: GENERAL_INFO.medium,
-    blockColor: '#b5c7b7',
-    blockTextColor: '#0c100c',
+    blockColor: '#DFFF00',
+    blockTextColor: '#000000',
     glow: 'rgba(181, 199, 183, 0.4)',
   },
 ] as const;
@@ -90,8 +90,8 @@ export const MY_EXPERIENCE: IExperience[] = [
     logo: 'https://www.google.com/s2/favicons?domain=mckinsey.org&sz=128',
     employmentType: 'Full-time',
     location: 'Bengaluru · Remote',
-    blockColor: '#485d60',
-    blockTextColor: '#e3eae4',
+    blockColor: '#000000',
+    blockTextColor: '#DFFF00',
     roles: [
       {
         title: 'Forward Graduate',
@@ -106,8 +106,8 @@ export const MY_EXPERIENCE: IExperience[] = [
     logo: 'https://www.google.com/s2/favicons?domain=doradao.substack.com&sz=128',
     employmentType: 'Fellowship',
     location: 'Remote',
-    blockColor: '#b5c7b7',
-    blockTextColor: '#0c100c',
+    blockColor: '#DFFF00',
+    blockTextColor: '#000000',
     roles: [
       {
         title: 'Girls Who Yap Fellow 2026',
@@ -123,8 +123,8 @@ export const MY_EXPERIENCE: IExperience[] = [
     logo: 'https://www.google.com/s2/favicons?domain=ted.com&sz=128',
     employmentType: 'Full-time',
     location: 'Bengaluru · On-site',
-    blockColor: '#738296',
-    blockTextColor: '#e3eae4',
+    blockColor: '#1A1A1A',
+    blockTextColor: '#FFFFFF',
     roles: [
       {
         title: 'Media Team',
@@ -138,8 +138,8 @@ export const MY_EXPERIENCE: IExperience[] = [
     company: 'SheFi',
     logo: 'https://www.google.com/s2/favicons?domain=shefi.org&sz=128',
     employmentType: 'Full-time · 7 mos',
-    blockColor: '#b5c7b7',
-    blockTextColor: '#0c100c',
+    blockColor: '#DFFF00',
+    blockTextColor: '#000000',
     roles: [
       {
         title: 'SheFi Scholar 2026',
@@ -161,8 +161,8 @@ export const MY_EXPERIENCE: IExperience[] = [
     logo: 'https://www.google.com/s2/favicons?domain=girlscript.tech&sz=128',
     employmentType: 'Full-time',
     location: 'Bengaluru · Hybrid',
-    blockColor: '#485d60',
-    blockTextColor: '#e3eae4',
+    blockColor: '#000000',
+    blockTextColor: '#DFFF00',
     roles: [
       {
         title: 'Campus Ambassador',
@@ -178,8 +178,8 @@ export const MY_EXPERIENCE: IExperience[] = [
     logo: 'https://www.google.com/s2/favicons?domain=developers.google.com&sz=128',
     employmentType: 'Full-time · 1 yr 1 mo',
     location: 'Bengaluru · On-site',
-    blockColor: '#e3eae4',
-    blockTextColor: '#0c100c',
+    blockColor: '#D1D1D1',
+    blockTextColor: '#000000',
     roles: [
       {
         title: 'Curator',
@@ -382,8 +382,8 @@ export const BLOG_POSTS = [
     readTime: '4 min read',
     tags: ['Vibe Coding', 'Tech'],
     url: 'https://medium.com/@chetx27/so-is-vibecoding-actually-making-us-dumber-81d5f0a8a04b',
-    blockColor: '#485d60',
-    blockTextColor: '#e3eae4',
+    blockColor: '#000000',
+    blockTextColor: '#DFFF00',
   },
   {
     title: 'Why Is Gen Z Behind Every Trend? (And Why They\'re Also the First to Kill It)',
@@ -393,7 +393,7 @@ export const BLOG_POSTS = [
     readTime: '4 min read',
     tags: ['Gen Z', 'Culture'],
     url: 'https://medium.com/@chetx27/why-is-gen-z-behind-every-trend-and-why-theyre-also-the-first-to-kill-it-ab9fbd887ed8?sharedUserId=chetx27',
-    blockColor: '#738296',
-    blockTextColor: '#e3eae4',
+    blockColor: '#1A1A1A',
+    blockTextColor: '#FFFFFF',
   },
 ];

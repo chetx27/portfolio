@@ -47,13 +47,13 @@ const AboutMe = () => {
 
                 <div className="mt-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
                     <div className="md:col-span-3 slide-up-and-fade flex justify-center md:justify-start">
-                        <div className="relative w-[200px] h-[280px] md:w-[220px] md:h-[300px] shrink-0 overflow-hidden rounded-lg border border-border/50 bg-background-light/10">
+                        <div className="duotone-media-wrap relative w-[200px] h-[280px] md:w-[220px] md:h-[300px] shrink-0 overflow-hidden border-2 border-primary bg-secondary">
                             {!photoError ? (
                                 <Image
                                     src="/chethana.jpg"
                                     alt="Chethana G"
                                     fill
-                                    className="object-cover object-[center_15%]"
+                                    className="object-cover object-[center_15%] duotone-media"
                                     sizes="220px"
                                     priority
                                     onError={() => setPhotoError(true)}

@@ -32,7 +32,7 @@ const Blog = () => {
                     href={GENERAL_INFO.medium}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="blog-card group flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full p-6 md:p-8 mb-5 rounded-xl border border-primary/30 bg-primary/5 no-underline transition duration-200 hover:bg-primary/10 hover:border-primary"
+                    className="blog-card group flex flex-col sm:flex-row sm:items-center justify-between gap-4 w-full p-6 md:p-8 mb-5 border-primary bg-primary/10 no-underline transition duration-200 hover:bg-primary hover:text-black"
                 >
                     <div className="flex items-center gap-4">
                         <div className="size-12 rounded-full bg-foreground/10 flex items-center justify-center shrink-0">
@@ -69,7 +69,7 @@ function BlogCard({ post }: { post: (typeof BLOG_POSTS)[number] }) {
             href={post.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="blog-card group flex w-full flex-col p-6 md:p-8 min-h-[260px] rounded-xl no-underline transition duration-200 hover:scale-[1.01] hover:opacity-95"
+            className="blog-card group flex w-full flex-col p-6 md:p-8 min-h-[260px] no-underline transition duration-200 hover:scale-[1.01] hover:opacity-95"
             style={{
                 backgroundColor: post.blockColor,
                 color: post.blockTextColor,

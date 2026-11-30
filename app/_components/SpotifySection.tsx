@@ -36,11 +36,11 @@ const SpotifySection = () => {
     return (
         <section className="py-10 md:py-14 w-full" id="music">
             <div className="container w-full" ref={ref}>
-                <div className="relative rounded-2xl overflow-hidden border border-white/10 min-h-[280px] md:min-h-[320px]">
+                <div className="relative overflow-hidden border-2 border-primary min-h-[280px] md:min-h-[320px]">
                     <MoltenMetal
-                        color1="#485d60"
-                        color2="#b5c7b7"
-                        color3="#e3eae4"
+                        color1="#000000"
+                        color2="#DFFF00"
+                        color3="#D1D1D1"
                         speed={0.35}
                         scale={4}
                         detail={3}
@@ -54,7 +54,7 @@ const SpotifySection = () => {
 
                     <div className="relative z-[1] grid lg:grid-cols-12 gap-4 md:gap-5 p-4 md:p-6 min-h-[300px] md:min-h-[340px]">
                         {/* Left glass — copy + waveform + profile link */}
-                        <div className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-white/15 bg-white/[0.06] backdrop-blur-xl p-6 md:p-8 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]">
+                        <div className="lg:col-span-5 flex flex-col justify-between border-2 border-foreground/20 bg-black/60 p-6 md:p-8">
                             <div>
                                 <p className="text-[10px] uppercase tracking-[0.2em] text-primary/90 mb-3 font-medium">
                                     On Spotify
@@ -97,7 +97,7 @@ const SpotifySection = () => {
                         </div>
 
                         {/* Right glass — working embed (no user-page 404) */}
-                        <div className="lg:col-span-7 flex flex-col rounded-xl overflow-hidden border border-white/15 bg-white/[0.06] backdrop-blur-xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] min-h-[280px]">
+                        <div className="lg:col-span-7 flex flex-col overflow-hidden border-2 border-foreground/20 bg-black/60 min-h-[280px]">
                             <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
                                 <div className="flex items-center gap-2">
                                     <SpotifyIcon small />

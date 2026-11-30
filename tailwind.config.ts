@@ -54,11 +54,13 @@ export default {
                     '4': 'hsl(var(--chart-4))',
                     '5': 'hsl(var(--chart-5))',
                 },
+                neon: '#DFFF00',
+                industrial: '#D1D1D1',
             },
             borderRadius: {
                 lg: 'var(--radius)',
-                md: 'calc(var(--radius) - 2px)',
-                sm: 'calc(var(--radius) - 4px)',
+                md: 'var(--radius)',
+                sm: 'var(--radius)',
             },
             fontFamily: {
                 anton: ['var(--font-anton)'],

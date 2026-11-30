@@ -6,12 +6,12 @@ import { useRouter } from 'next/navigation';
 import { GENERAL_INFO, SOCIAL_LINKS } from '@/lib/data';
 
 const COLORS = [
-    'bg-yellow-500 text-black',
-    'bg-blue-500 text-white',
-    'bg-teal-500 text-black',
-    'bg-indigo-500 text-white',
     'bg-primary text-black',
-    'bg-pink-500 text-white',
+    'bg-foreground text-black',
+    'bg-primary text-black',
+    'bg-secondary text-black',
+    'bg-accent text-white',
+    'bg-primary text-black',
 ];
 
 const MENU_LINKS = [
@@ -30,16 +30,16 @@ const Navbar = () => {
 
     return (
         <>
-            <div className="sticky top-0 z-[4]">
+            <div className="sticky top-0 z-[4] border-b-2 border-primary bg-background/95 backdrop-blur-sm">
                 <button
                     className={cn(
-                        'group size-12 absolute top-5 right-5 md:right-10 z-[2]',
+                        'group size-12 absolute top-3 right-5 md:right-10 z-[5] pointer-events-auto',
                     )}
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
                 >
                     <span
                         className={cn(
-                            'inline-block w-3/5 h-0.5 bg-foreground rounded-full absolute left-1/2 -translate-x-1/2 top-1/2 duration-300 -translate-y-[5px] ',
+                            'inline-block w-3/5 h-0.5 bg-primary rounded-none absolute left-1/2 -translate-x-1/2 top-1/2 duration-300 -translate-y-[5px] ',
                             {
                                 'rotate-45 -translate-y-1/2': isMenuOpen,
                                 'md:group-hover:rotate-12': !isMenuOpen,
@@ -48,7 +48,7 @@ const Navbar = () => {
                     ></span>
                     <span
                         className={cn(
-                            'inline-block w-3/5 h-0.5 bg-foreground rounded-full absolute left-1/2 -translate-x-1/2 top-1/2 duration-300 translate-y-[5px] ',
+                            'inline-block w-3/5 h-0.5 bg-primary rounded-none absolute left-1/2 -translate-x-1/2 top-1/2 duration-300 translate-y-[5px] ',
                             {
                                 '-rotate-45 -translate-y-1/2': isMenuOpen,
                                 'md:group-hover:-rotate-12': !isMenuOpen,
@@ -77,7 +77,7 @@ const Navbar = () => {
             >
                 <div
                     className={cn(
-                        'fixed inset-0 scale-150 translate-x-1/2 rounded-[50%] bg-background-light duration-700 delay-150 z-[-1]',
+                        'fixed inset-0 scale-150 translate-x-1/2 rounded-[50%] bg-secondary duration-700 delay-150 z-[-1]',
                         {
                             'translate-x-0': isMenuOpen,
                         },
@@ -121,7 +121,7 @@ const Navbar = () => {
                                         >
                                             <span
                                                 className={cn(
-                                                    'size-3.5 bg-white/20 rounded-full flex items-center justify-center group-hover:scale-[200%] transition-all',
+                                                    'size-3.5 bg-black/20 rounded-sm flex items-center justify-center group-hover:scale-[200%] transition-all border border-black/30',
                                                     COLORS[idx],
                                                 )}
                                             >

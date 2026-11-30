@@ -21,6 +21,7 @@ function GlassProjectCard({ project, index, totalCards }: GlassProjectCardProps)
     const cardRef = useRef<HTMLDivElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const techSignal = project.techStack.join(' · ');
+    const panelIsGrey = index % 2 === 0;
 
     useEffect(() => {
         const card = cardRef.current;
@@ -66,49 +67,85 @@ function GlassProjectCard({ project, index, totalCards }: GlassProjectCardProps)
                     transformOrigin: 'top',
                 }}
             >
-                <div className="absolute -inset-1.5 rounded-[32px] bg-primary/10 opacity-60 blur-md max-md:hidden" />
-
-                <article className="glass-project-card relative overflow-hidden rounded-[30px] max-md:rounded-2xl border border-border/60 bg-background">
+                <article className="glass-project-card relative overflow-hidden border-2 border-primary bg-background">
                     <div className="grid min-h-[560px] max-md:min-h-0 lg:min-h-[640px] lg:grid-cols-[1.15fr_0.85fr]">
-                        <div className="relative min-h-[240px] sm:min-h-[300px] overflow-hidden border-b border-border/40 lg:min-h-full lg:border-b-0 lg:border-r lg:border-border/40">
+                        <div className="duotone-media-wrap relative min-h-[240px] sm:min-h-[300px] overflow-hidden border-b-2 border-primary lg:min-h-full lg:border-b-0 lg:border-r-2 lg:border-primary">
                             <Image
                                 src={project.longThumbnail}
                                 alt={project.title}
                                 fill
-                                className="object-cover object-top"
+                                className="object-cover object-top duotone-media"
                                 sizes="(max-width: 1024px) 98vw, 720px"
                                 priority={index === 0}
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-background/15 lg:to-background/80" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-background/40" />
 
-                            <span className="absolute left-5 top-5 sm:left-7 sm:top-7 rounded-full border border-primary/30 bg-background/80 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-primary backdrop-blur-md">
-                                _{(index + 1).toString().padStart(2, '0')}
+                            <span className="brutal-step-num absolute left-4 top-2 sm:left-6 sm:top-4 opacity-90">
+                                {(index + 1).toString().padStart(2, '0')}
                             </span>
                         </div>
 
-                        <div className="relative flex flex-col justify-center gap-5 sm:gap-7 p-6 sm:p-10 lg:p-12 bg-background-light/15">
+                        <div
+                            className={cn(
+                                'relative flex flex-col justify-center gap-5 sm:gap-7 p-6 sm:p-10 lg:p-12',
+                                panelIsGrey
+                                    ? 'bg-secondary text-secondary-foreground'
+                                    : 'bg-background text-foreground',
+                            )}
+                        >
                             <div className="relative">
-                                <p className="text-xs font-medium uppercase tracking-[0.32em] text-muted-foreground sm:text-[13px]">
+                                <p
+                                    className={cn(
+                                        'text-xs font-medium uppercase tracking-[0.32em] sm:text-[13px]',
+                                        panelIsGrey
+                                            ? 'text-black/60'
+                                            : 'text-muted-foreground',
+                                    )}
+                                >
                                     {project.year} · Selected work
                                 </p>
-                                <h3 className="mt-3 font-anton text-[clamp(2rem,6vw,4.25rem)] leading-[0.95] lowercase text-primary">
+                                <h3
+                                    className={cn(
+                                        'mt-3 font-anton text-[clamp(2rem,6vw,4.25rem)] leading-[0.95] lowercase',
+                                        panelIsGrey ? 'text-black' : 'text-primary',
+                                    )}
+                                >
                                     {project.title}
                                 </h3>
                             </div>
 
-                            <p className="relative max-w-[42ch] text-base leading-relaxed text-foreground sm:text-[17px]">
+                            <p
+                                className={cn(
+                                    'relative max-w-[42ch] text-base leading-relaxed sm:text-[17px]',
+                                    panelIsGrey ? 'text-black/85' : 'text-foreground',
+                                )}
+                            >
                                 {project.description}
                             </p>
 
-                            <p className="relative max-w-[44ch] text-sm leading-relaxed text-muted-foreground font-medium tracking-wide">
+                            <p
+                                className={cn(
+                                    'relative max-w-[44ch] text-sm leading-relaxed font-medium tracking-wide uppercase',
+                                    panelIsGrey ? 'text-black/70' : 'text-primary',
+                                )}
+                            >
                                 {techSignal}
                             </p>
 
                             {project.highlight && (
-                                <p className="relative max-w-[44ch] text-sm leading-relaxed text-muted-foreground border-l-2 border-primary/40 pl-4">
+                                <p
+                                    className={cn(
+                                        'relative max-w-[44ch] text-sm leading-relaxed border-l-4 border-primary pl-4',
+                                        panelIsGrey
+                                            ? 'text-black/75'
+                                            : 'text-muted-foreground',
+                                    )}
+                                >
                                     {project.highlight}
                                 </p>
                             )}
+
+                            <div className="brutal-divider-x w-full opacity-70" />
 
                             <div className="relative flex flex-wrap gap-2.5 pt-1">
                                 {project.sourceCode && (
@@ -116,7 +153,7 @@ function GlassProjectCard({ project, index, totalCards }: GlassProjectCardProps)
                                         href={project.sourceCode}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-primary-foreground transition duration-200 hover:scale-[1.02] hover:brightness-105"
+                                        className="brutal-btn inline-flex items-center gap-2 bg-foreground text-background px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider transition duration-200 hover:bg-primary hover:text-black"
                                     >
                                         <Github size={15} />
                                         GitHub
@@ -127,7 +164,7 @@ function GlassProjectCard({ project, index, totalCards }: GlassProjectCardProps)
                                         href={project.liveUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 rounded-full border border-border/60 px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-foreground transition duration-200 hover:scale-[1.02] hover:border-primary/50 hover:text-primary"
+                                        className="brutal-btn inline-flex items-center gap-2 border-2 border-foreground bg-transparent px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider transition duration-200 hover:bg-primary hover:text-black hover:border-primary"
                                     >
                                         Live demo
                                         <ArrowUpRight size={15} />
@@ -135,7 +172,7 @@ function GlassProjectCard({ project, index, totalCards }: GlassProjectCardProps)
                                 )}
                                 <TransitionLink
                                     href={`/projects/${project.slug}`}
-                                    className="inline-flex items-center gap-2 rounded-full border border-border/60 px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-foreground transition duration-200 hover:scale-[1.02] hover:border-primary/50 hover:text-primary"
+                                    className="brutal-btn inline-flex items-center gap-2 border-2 border-primary bg-primary text-primary-foreground px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider transition duration-200 hover:bg-foreground hover:text-background hover:border-foreground"
                                 >
                                     Case study
                                     <ArrowUpRight size={15} />

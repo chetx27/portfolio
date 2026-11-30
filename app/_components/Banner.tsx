@@ -68,7 +68,7 @@ const Banner = () => {
                     </Button>
 
                     <div className="flex items-center gap-2 mt-3">
-                        <span className="size-3 rounded-full bg-white"></span>
+                        <span className="size-3 bg-primary rotate-45"></span>
                         <span className="text-sm text-muted-foreground">
                             Bengaluru · Open to opportunities
                         </span>
