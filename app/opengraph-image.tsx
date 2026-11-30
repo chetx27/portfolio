@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'chethanaportfolio';
+export const alt = 'Chethana G';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -14,13 +14,16 @@ export default function OpenGraphImage() {
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'flex-end',
-                    background: '#050505',
-                    color: '#F4F3EF',
-                    padding: 64,
+                    background: '#ECE9E1',
+                    color: '#14130F',
+                    padding: 72,
                 }}
             >
-                <div style={{ display: 'flex', fontSize: 84, letterSpacing: -1 }}>CHETHANA</div>
-                <div style={{ display: 'flex', marginTop: 16, color: '#DFFF00', fontSize: 40 }}>BUILT WEIRD. SHIPS CLEAN.</div>
+                <div style={{ width: 180, height: 4, background: '#E8410F', marginBottom: 28 }} />
+                <div style={{ fontSize: 84, letterSpacing: -2, lineHeight: 0.9 }}>Chethana G.</div>
+                <div style={{ marginTop: 24, fontSize: 24, letterSpacing: 1, textTransform: 'uppercase' }}>
+                    Computer vision, signal pipelines, full stack
+                </div>
             </div>
         ),
         { ...size },
