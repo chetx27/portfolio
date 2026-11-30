@@ -37,7 +37,7 @@ const ParticleBackground = () => {
                     ref={(el) => {
                         particlesRef.current.push(el!);
                     }}
-                    className="absolute rounded-none bg-primary/80"
+                    className="absolute rounded-full bg-white"
                 />
             ))}
         </div>

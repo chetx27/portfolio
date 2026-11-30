@@ -126,7 +126,7 @@ function ContactRow({
 }: {
     link: ContactLink;
     copied: boolean;
-    onCopy: (id: string, value: string) => void;
+    onCopy: (_id: string, _value: string) => void;
 }) {
     const canCopy = 'copyValue' in link && Boolean(link.copyValue);
 

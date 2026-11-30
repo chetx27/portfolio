@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const theme = {
-    dark: ['#000000', '#1a1a1a', '#3d3d3d', '#9aa000', '#DFFF00'],
+    dark: ['#0c100c', '#485d60', '#738296', '#b5c7b7', '#e3eae4'],
 };
 
 function CalendarSkeleton() {
@@ -166,7 +166,7 @@ const GithubActivity = () => {
                         </a>
                     </p>
                 </div>
-                <div className="github-reveal relative overflow-x-auto border-2 border-primary bg-secondary/10 p-4 md:p-6">
+                <div className="github-reveal relative overflow-x-auto rounded-xl border border-border bg-background-light/20 backdrop-blur-sm p-4 md:p-6">
                     <GitHubCalendarWrapper />
                 </div>
             </div>

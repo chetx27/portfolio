@@ -1,10 +1,10 @@
 'use client';
-import ArrowAnimation from '@/components/ArrowAnimation';
 import Button from '@/components/Button';
 import { GENERAL_INFO } from '@/lib/data';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
+import { ChevronDown } from 'lucide-react';
 import React from 'react';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -34,70 +34,99 @@ const Banner = () => {
 
     return (
         <section className="relative overflow-hidden" id="banner">
-            <ArrowAnimation />
             <div
-                className="container h-[100svh] min-h-[530px] max-md:pb-10 flex justify-between items-center max-md:flex-col"
+                className="container relative flex min-h-[calc(100svh-4rem)] flex-col justify-between py-10 md:py-14"
                 ref={containerRef}
             >
-                <div className="max-md:grow max-md:flex flex-col justify-center items-start max-w-[544px]">
-                    <h1 className="banner-title slide-up-and-fade leading-[.95] text-[clamp(2.75rem,12vw,80px)] font-anton">
-                        <span className="text-primary">BUILDER</span>
-                        <br />{' '}
-                        <span className="ml-2 sm:ml-4 text-[0.58em] sm:text-[0.68em] tracking-tight">
-                            AI · FULL STACK · WEB3
-                        </span>
-                    </h1>
-                    <p className="banner-description slide-up-and-fade mt-6 text-lg text-muted-foreground leading-relaxed">
-                        Hi! I&apos;m{' '}
-                        <span className="font-medium text-foreground">
-                            Chethana G
-                        </span>
-                        . I engineer intelligent systems — computer vision,
-                        signal pipelines, geospatial models — and ship them
-                        through interfaces that actually feel good to use.
-                    </p>
-                    <Button
-                        as="link"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        href={`mailto:${GENERAL_INFO.email}`}
-                        variant="primary"
-                        className="mt-9 banner-button slide-up-and-fade"
-                    >
-                        Let&apos;s Talk
-                    </Button>
+                {/* Top meta row */}
+                <div className="slide-up-and-fade flex flex-wrap items-center justify-between gap-3 text-[11px] uppercase tracking-[0.24em] text-muted-foreground">
+                    <span>Bengaluru · Open to opportunities</span>
+                    <span className="hidden sm:inline">Builder · AIML · Full stack · Web3</span>
+                </div>
 
-                    <div className="flex items-center gap-2 mt-3">
-                        <span className="size-3 bg-primary rotate-45"></span>
-                        <span className="text-sm text-muted-foreground">
-                            Bengaluru · Open to opportunities
-                        </span>
+                {/* Hero — brand-first like Bulse */}
+                <div className="my-auto max-w-5xl pt-8 pb-10">
+                    <p className="slide-up-and-fade font-serif text-xl sm:text-2xl md:text-3xl text-muted-foreground italic leading-snug max-w-[28ch]">
+                        This isn&apos;t your typical developer portfolio.
+                    </p>
+
+                    <h1 className="slide-up-and-fade mt-6 font-anton text-[clamp(3.5rem,16vw,9.5rem)] leading-[0.88] tracking-tight">
+                        <span className="text-primary">Chethana</span>
+                    </h1>
+
+                    <div className="slide-up-and-fade mt-8 max-w-xl space-y-5">
+                        <p className="text-lg sm:text-xl text-foreground leading-relaxed">
+                            Don&apos;t{' '}
+                            <span className="font-semibold text-primary">
+                                play safe
+                            </span>
+                            . I engineer intelligent systems — computer vision,
+                            signal pipelines, geospatial models — and ship them
+                            through interfaces that actually feel good to use.
+                        </p>
+
+                        <div className="dot-divider-x max-w-[200px]" />
+
+                        <div className="flex flex-wrap items-center gap-4 pt-1">
+                            <Button
+                                as="link"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                href={`mailto:${GENERAL_INFO.email}`}
+                                variant="primary"
+                                className="banner-button !rounded-md"
+                            >
+                                Let&apos;s Talk
+                            </Button>
+                            <a
+                                href="#selected-projects"
+                                className="text-sm uppercase tracking-[0.2em] text-muted-foreground hover:text-primary transition-colors"
+                            >
+                                See work ↓
+                            </a>
+                        </div>
                     </div>
                 </div>
 
-                <div className="md:absolute bottom-[10%] right-[4%] flex md:flex-col gap-4 md:gap-8 text-center md:text-right">
-                    <div className="slide-up-and-fade">
-                        <h5 className="text-3xl sm:text-4xl font-anton text-primary mb-1.5">
-                            3+
-                        </h5>
-                        <p className="text-muted-foreground">
-                            Years of Experience
-                        </p>
+                {/* Bottom: stats + scroll */}
+                <div className="slide-up-and-fade flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+                    <div className="flex flex-wrap gap-8 sm:gap-12">
+                        <div>
+                            <p className="font-anton text-3xl sm:text-4xl text-primary leading-none">
+                                3+
+                            </p>
+                            <p className="mt-1.5 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                                Years building
+                            </p>
+                        </div>
+                        <div>
+                            <p className="font-anton text-3xl sm:text-4xl text-primary leading-none">
+                                5+
+                            </p>
+                            <p className="mt-1.5 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                                Selected projects
+                            </p>
+                        </div>
+                        <div>
+                            <p className="font-anton text-3xl sm:text-4xl text-primary leading-none">
+                                48
+                            </p>
+                            <p className="mt-1.5 text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                                Public repos
+                            </p>
+                        </div>
                     </div>
-                    <div className="slide-up-and-fade">
-                        <h5 className="text-3xl sm:text-4xl font-anton text-primary mb-1.5">
-                            5+
-                        </h5>
-                        <p className="text-muted-foreground">
-                            Selected Projects
-                        </p>
-                    </div>
-                    <div className="slide-up-and-fade">
-                        <h5 className="text-3xl sm:text-4xl font-anton text-primary mb-1.5">
-                            48
-                        </h5>
-                        <p className="text-muted-foreground">Public Repos</p>
-                    </div>
+
+                    <a
+                        href="#about-me"
+                        className="group inline-flex flex-col items-center gap-1 self-center sm:self-end text-[10px] uppercase tracking-[0.28em] text-muted-foreground hover:text-primary transition-colors"
+                    >
+                        Scroll
+                        <ChevronDown
+                            size={18}
+                            className="animate-bounce text-primary group-hover:translate-y-0.5"
+                        />
+                    </a>
                 </div>
             </div>
         </section>

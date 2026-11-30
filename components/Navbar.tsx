@@ -6,12 +6,13 @@ import { useRouter } from 'next/navigation';
 import { GENERAL_INFO, SOCIAL_LINKS } from '@/lib/data';
 
 const COLORS = [
-    'bg-primary text-black',
-    'bg-foreground text-black',
-    'bg-primary text-black',
-    'bg-secondary text-black',
-    'bg-accent text-white',
-    'bg-primary text-black',
+    'bg-primary text-primary-foreground',
+    'bg-secondary text-secondary-foreground',
+    'bg-accent text-accent-foreground',
+    'bg-primary text-primary-foreground',
+    'bg-foreground text-background',
+    'bg-secondary text-secondary-foreground',
+    'bg-primary text-primary-foreground',
 ];
 
 const MENU_LINKS = [
@@ -24,39 +25,79 @@ const MENU_LINKS = [
     { name: 'Contact', url: '/#contact' },
 ];
 
+const TOP_LINKS = [
+    { name: 'About', url: '/#about-me' },
+    { name: 'Projects', url: '/#selected-projects' },
+    { name: 'Writing', url: '/#blog' },
+    { name: 'Contact', url: '/#contact' },
+];
+
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const router = useRouter();
 
     return (
         <>
-            <div className="sticky top-0 z-[4] border-b-2 border-primary bg-background/95 backdrop-blur-sm">
-                <button
-                    className={cn(
-                        'group size-12 absolute top-3 right-5 md:right-10 z-[5] pointer-events-auto',
-                    )}
-                    onClick={() => setIsMenuOpen(!isMenuOpen)}
-                >
-                    <span
-                        className={cn(
-                            'inline-block w-3/5 h-0.5 bg-primary rounded-none absolute left-1/2 -translate-x-1/2 top-1/2 duration-300 -translate-y-[5px] ',
-                            {
-                                'rotate-45 -translate-y-1/2': isMenuOpen,
-                                'md:group-hover:rotate-12': !isMenuOpen,
-                            },
-                        )}
-                    ></span>
-                    <span
-                        className={cn(
-                            'inline-block w-3/5 h-0.5 bg-primary rounded-none absolute left-1/2 -translate-x-1/2 top-1/2 duration-300 translate-y-[5px] ',
-                            {
-                                '-rotate-45 -translate-y-1/2': isMenuOpen,
-                                'md:group-hover:-rotate-12': !isMenuOpen,
-                            },
-                        )}
-                    ></span>
-                </button>
-            </div>
+            {/* Bulse-style top bar — original palette */}
+            <header className="sticky top-0 z-[4] border-b border-border/50 bg-background/90 backdrop-blur-md">
+                <div className="container flex h-14 md:h-16 items-center justify-between gap-4">
+                    <button
+                        type="button"
+                        onClick={() => router.push('/')}
+                        className="font-anton text-xl md:text-2xl tracking-tight text-foreground hover:text-primary transition-colors"
+                    >
+                        Chethana
+                    </button>
+
+                    <nav className="hidden md:flex items-center gap-8">
+                        {TOP_LINKS.map((link) => (
+                            <button
+                                key={link.name}
+                                type="button"
+                                onClick={() => router.push(link.url)}
+                                className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground hover:text-primary transition-colors"
+                            >
+                                {link.name}
+                            </button>
+                        ))}
+                    </nav>
+
+                    <div className="flex items-center gap-2">
+                        <a
+                            href={`mailto:${GENERAL_INFO.email}`}
+                            className="nav-cta hidden sm:inline-flex"
+                        >
+                            Let&apos;s Talk
+                            <MoveUpRight size={12} />
+                        </a>
+                        <button
+                            type="button"
+                            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                            className={cn('group relative size-11 shrink-0')}
+                            onClick={() => setIsMenuOpen(!isMenuOpen)}
+                        >
+                            <span
+                                className={cn(
+                                    'inline-block w-3/5 h-0.5 bg-foreground absolute left-1/2 -translate-x-1/2 top-1/2 duration-300 -translate-y-[5px]',
+                                    {
+                                        'rotate-45 -translate-y-1/2': isMenuOpen,
+                                        'md:group-hover:rotate-12': !isMenuOpen,
+                                    },
+                                )}
+                            />
+                            <span
+                                className={cn(
+                                    'inline-block w-3/5 h-0.5 bg-foreground absolute left-1/2 -translate-x-1/2 top-1/2 duration-300 translate-y-[5px]',
+                                    {
+                                        '-rotate-45 -translate-y-1/2': isMenuOpen,
+                                        'md:group-hover:-rotate-12': !isMenuOpen,
+                                    },
+                                )}
+                            />
+                        </button>
+                    </div>
+                </div>
+            </header>
 
             <div
                 className={cn(
@@ -66,7 +107,7 @@ const Navbar = () => {
                     },
                 )}
                 onClick={() => setIsMenuOpen(false)}
-            ></div>
+            />
 
             <div
                 className={cn(
@@ -77,12 +118,12 @@ const Navbar = () => {
             >
                 <div
                     className={cn(
-                        'fixed inset-0 scale-150 translate-x-1/2 rounded-[50%] bg-secondary duration-700 delay-150 z-[-1]',
+                        'fixed inset-0 scale-150 translate-x-1/2 rounded-[50%] bg-background-light duration-700 delay-150 z-[-1]',
                         {
                             'translate-x-0': isMenuOpen,
                         },
                     )}
-                ></div>
+                />
 
                 <div className="grow flex md:items-center w-full max-w-[300px] mx-8 sm:mx-auto">
                     <div className="flex gap-10 lg:justify-between max-lg:flex-col w-full">
@@ -121,7 +162,7 @@ const Navbar = () => {
                                         >
                                             <span
                                                 className={cn(
-                                                    'size-3.5 bg-black/20 rounded-sm flex items-center justify-center group-hover:scale-[200%] transition-all border border-black/30',
+                                                    'size-3.5 bg-white/20 rounded-full flex items-center justify-center group-hover:scale-[200%] transition-all',
                                                     COLORS[idx],
                                                 )}
                                             >

@@ -44,7 +44,7 @@ export function Terminal({
 
     return (
         <div
-            className={`border-2 border-primary bg-black overflow-hidden font-mono text-sm text-primary ${className}`}
+            className={`rounded-lg border border-border bg-[#0a0e0a] overflow-hidden font-mono text-sm ${className}`}
         >
             <div className="flex items-center gap-2 px-3 py-2 border-b border-border/60 bg-background-light/30">
                 <span className="size-2.5 rounded-full bg-[#ff5f57]" />

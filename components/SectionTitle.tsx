@@ -33,10 +33,9 @@ const SectionTitle = ({ icon, title, className, classNames }: Props) => {
                     )}
                 />
             )}
-            <div className="brutal-divider-x flex-1 max-w-[120px] opacity-80 hidden sm:block" />
             <h2
                 className={cn(
-                    'text-sm md:text-base uppercase leading-none tracking-[0.28em] text-primary',
+                    'text-xl uppercase leading-none',
                     classNames?.title,
                 )}
             >

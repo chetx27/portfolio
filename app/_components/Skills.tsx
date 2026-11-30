@@ -88,10 +88,10 @@ const Skills = () => {
                                     <span
                                         key={skill}
                                         className={cn(
-                                            'slide-up inline-flex items-center border-2 border-primary/50',
-                                            'bg-black px-4 py-2 text-sm md:text-base',
-                                            'text-primary transition-colors duration-200',
-                                            'hover:bg-primary hover:text-black hover:border-primary',
+                                            'slide-up inline-flex items-center rounded-full border border-border/60',
+                                            'bg-background-light/20 px-4 py-2 text-sm md:text-base',
+                                            'text-foreground transition-colors duration-200',
+                                            'hover:border-primary/40 hover:bg-primary/5',
                                         )}
                                     >
                                         {skill}
