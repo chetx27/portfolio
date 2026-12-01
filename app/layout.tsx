@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
-import { Cursor } from '@/components/instrument/Cursor';
 import { Footer } from '@/components/instrument/Footer';
 import { GridOverlay } from '@/components/instrument/GridOverlay';
 import { Header } from '@/components/instrument/Header';
@@ -77,6 +76,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
 
     return (
         <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+            <head>
+                <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" />
+            </head>
             <body>
                 <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('js')` }} />
                 <a className="skip" href="#main">
@@ -85,7 +87,6 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
                 <SmoothScroll>
                     <Header />
-                    <Cursor />
                     <GridOverlay />
                     <main id="main">{children}</main>
                     <Footer />
