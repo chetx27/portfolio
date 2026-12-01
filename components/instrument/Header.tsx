@@ -1,90 +1,56 @@
 'use client';
 
-import { LocalTime } from '@/components/instrument/LocalTime';
 import { MobileMenu } from '@/components/instrument/MobileMenu';
-import { site } from '@/content/site';
 import { useEffect, useState } from 'react';
 
+function timecode(frames: number) {
+    const ff = String(frames % 24).padStart(2, '0');
+    const total = Math.floor(frames / 24);
+    const ss = String(total % 60).padStart(2, '0');
+    const mm = String(Math.floor(total / 60) % 60).padStart(2, '0');
+    const hh = String(Math.floor(total / 3600)).padStart(2, '0');
+    return `${hh}:${mm}:${ss}:${ff}`;
+}
+
 export function Header() {
-    const [edged, setEdged] = useState(false);
-    const [hidden, setHidden] = useState(false);
     const [open, setOpen] = useState(false);
-    const [active, setActive] = useState<string | null>(null);
+    const [clock, setClock] = useState('00:00:00:00');
     const [progress, setProgress] = useState(0);
-    const [focused, setFocused] = useState(false);
 
     useEffect(() => {
-        let last = window.scrollY;
-        const onScroll = () => {
-            const y = window.scrollY;
-            setEdged(y > 8);
-            const max = document.documentElement.scrollHeight - window.innerHeight;
-            setProgress(max > 0 ? y / max : 0);
-            if (!open && !focused) setHidden(y > last && y > 80);
-            else setHidden(false);
-            last = y;
+        let frames = 0;
+        let last = 0;
+        let raf = 0;
+        const loop = (now: number) => {
+            if (now - last > 1000 / 24) {
+                frames += 1;
+                last = now;
+                setClock(timecode(frames));
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                setProgress(max > 0 ? window.scrollY / max : 0);
+            }
+            raf = window.requestAnimationFrame(loop);
         };
-        onScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
-    }, [open, focused]);
-
-    useEffect(() => {
-        const nodes = site.nav
-            .map((item) => document.getElementById(item.href.split('#')[1] ?? ''))
-            .filter((node): node is HTMLElement => Boolean(node));
-        const observer = new IntersectionObserver(
-            (entries) => {
-                const visible = entries
-                    .filter((entry) => entry.isIntersecting)
-                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-                if (visible?.target.id) setActive(visible.target.id);
-            },
-            { rootMargin: '-45% 0px -50% 0px', threshold: [0.1, 0.25, 0.5] },
-        );
-        nodes.forEach((node) => observer.observe(node));
-        return () => observer.disconnect();
+        raf = window.requestAnimationFrame(loop);
+        return () => window.cancelAnimationFrame(raf);
     }, []);
 
     return (
         <>
-            <header
-                className={`site-header${edged ? ' is-edged' : ''}${hidden ? ' is-hidden' : ''}`}
-                onFocus={() => setFocused(true)}
-                onBlur={() => setFocused(false)}
-            >
-                <div className="header-grid">
-                    <a className="wordmark" href="#top">
-                        Chethana <span className="dot">G.</span>
-                    </a>
-                    <LocalTime className="mono header-time" />
-                    <nav className="header-nav" aria-label="Primary">
-                        {site.nav.map((item) => {
-                            const id = item.href.split('#')[1];
-                            return (
-                                <a key={item.href} className="nav-link" href={item.href} aria-current={active === id ? 'location' : undefined}>
-                                    <span className="nav-mark" aria-hidden="true" />
-                                    <span className="nav-roll">
-                                        <span>{item.label}</span>
-                                        <span>{item.label}</span>
-                                    </span>
-                                    <sup className="nav-num">{item.index}</sup>
-                                </a>
-                            );
-                        })}
-                    </nav>
-                    <button
-                        type="button"
-                        className="text-btn menu-toggle"
-                        aria-expanded={open}
-                        aria-controls="mobile-menu"
-                        onClick={() => setOpen((value) => !value)}
-                    >
-                        {open ? 'Close' : 'Menu'}
-                    </button>
-                </div>
-                <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} />
+            <header className="hud hud-top">
+                <a className="mark" href="#identity">
+                    CG.
+                </a>
+                <button type="button" className="text-btn" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((value) => !value)}>
+                    {open ? 'Close' : 'Menu'}
+                </button>
             </header>
+            <div className="hud hud-bottom" aria-hidden="true">
+                <span>{clock}</span>
+                <span className="hud-progress">
+                    <span style={{ transform: `scaleX(${progress})` }} />
+                </span>
+            </div>
             <MobileMenu open={open} onClose={() => setOpen(false)} />
         </>
     );
