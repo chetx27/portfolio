@@ -1,73 +1,51 @@
-import { Hairline, SectionHeader, TextLink } from '@/components/instrument/primitives';
 import { site } from '@/content/site';
+import { experience } from '@/content/experience';
+import { formatRange } from '@/content/format';
 import Image from 'next/image';
 
 export function About() {
     return (
-        <section id="about" className="section">
-            <div className="shell">
-                <SectionHeader index="02" label="About" title="About" />
-                <div className="grid-12" style={{ marginTop: 'var(--space-8)', alignItems: 'start' }}>
-                    <div className="portrait-wrap about-photo">
-                        <div className="portrait">
-                            <Image src={site.portrait} alt={site.portraitAlt} fill sizes="(min-width: 1024px) 28vw, 100vw" />
-                        </div>
-                        <p className="mono-xs" style={{ marginTop: 'var(--space-3)' }}>
-                            {site.portraitCaption}
-                        </p>
+        <section id="about" className="chapter">
+            <div className="kicker">
+                <span>05</span>
+                <span>About</span>
+            </div>
+            <h2 className="display">About</h2>
+            <div className="about-grid">
+                <figure>
+                    <div className="fig-portrait">
+                        <Image src={site.portrait} alt={site.portraitAlt} fill sizes="(min-width: 900px) 36vw, 100vw" />
                     </div>
-                    <div className="about-copy">
-                        <p className="d2">{site.aboutLead}</p>
-                        <p className="lede" style={{ marginTop: 'var(--space-6)' }}>
-                            {site.description}
-                        </p>
-                        <div style={{ marginTop: 'var(--space-7)' }}>
-                            <Hairline />
-                            {site.facts.map((fact) => (
-                                <div key={fact.label}>
-                                    <div className="fact-row">
-                                        <p className="mono-xs">{fact.label}</p>
-                                        <p style={{ gridColumn: '3 / -1' }}>{fact.value}</p>
-                                    </div>
-                                    <Hairline />
-                                </div>
-                            ))}
-                            <div className="fact-row">
-                                <p className="mono-xs">Elsewhere</p>
-                                <p style={{ gridColumn: '3 / -1', display: 'flex', gap: 'var(--space-4)', flexWrap: 'wrap' }}>
-                                    <TextLink href={site.socials[0].url}>GitHub</TextLink>
-                                    <TextLink href={site.socials[1].url}>LinkedIn</TextLink>
-                                    <TextLink href={site.socials[3].url}>Medium</TextLink>
+                    <figcaption className="figcap">{site.portraitCaption}</figcaption>
+                </figure>
+                <div>
+                    <p className="lede" style={{ marginTop: 0 }}>
+                        {site.description}
+                    </p>
+                    <h3 className="mono" style={{ marginTop: 36 }}>
+                        Experience
+                    </h3>
+                    {experience.map((entry) =>
+                        entry.roles.map((role) => (
+                            <div key={`${entry.org}-${role.title}`} className="exp-row">
+                                <span>{formatRange(role.start, role.end)}</span>
+                                <p>
+                                    <strong>{entry.org}</strong>
+                                    <br />
+                                    <span className="quiet">
+                                        {role.title}
+                                        {entry.location || entry.mode ? ` · ${[entry.location, entry.mode].filter(Boolean).join(', ')}` : ''}
+                                    </span>
                                 </p>
                             </div>
-                            <Hairline />
-                        </div>
-                        <div style={{ marginTop: 'var(--space-8)' }}>
-                            <p className="mono-xs">Stack</p>
-                            <p className="lede" style={{ marginTop: 'var(--space-3)', color: 'var(--ink-2)' }}>
-                                {site.stackIntro}
-                            </p>
-                            <div style={{ marginTop: 'var(--space-5)' }}>
-                                <Hairline />
-                                {site.stack.map((row) => (
-                                    <div key={row.group}>
-                                        <div className="stack-row">
-                                            <p className="mono">{row.group}</p>
-                                            <p className="stack-items d2">
-                                                {row.items.map((item, index) => (
-                                                    <span key={item}>
-                                                        {index > 0 ? <span style={{ color: 'var(--ink-2)' }}> / </span> : null}
-                                                        <span className="stack-item">{item}</span>
-                                                    </span>
-                                                ))}
-                                            </p>
-                                        </div>
-                                        <Hairline />
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
+                        )),
+                    )}
+                    <h3 className="mono" style={{ marginTop: 36 }}>
+                        Tools
+                    </h3>
+                    <p className="tools" style={{ color: 'var(--mute)', fontFamily: '"JetBrains Mono", ui-monospace, monospace', letterSpacing: '0.08em', textTransform: 'uppercase', fontSize: 12 }}>
+                        {site.stack.flatMap((row) => row.items).join('  /  ')}
+                    </p>
                 </div>
             </div>
         </section>
