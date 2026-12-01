@@ -1,65 +1,130 @@
 'use client';
 
-import { Hairline, SectionHeader } from '@/components/instrument/primitives';
-import { work } from '@/content/work';
+import { work, type WorkProject } from '@/content/work';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef } from 'react';
+
+const CROPS = ['12% center', '38% center', '62% center', '88% center'];
+
+function WorkStrip({ project }: { project: WorkProject }) {
+    const track = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const node = track.current;
+        if (!node || reduce) return;
+        let frame = 0;
+        let running = true;
+        let x = 0;
+
+        const loop = () => {
+            if (!running) return;
+            const half = node.scrollWidth / 2;
+            if (half > 0) {
+                x = (x + 0.55) % half;
+                node.style.transform = `translate3d(${-x}px, 0, -80px) rotateY(-22deg)`;
+            }
+            frame = window.requestAnimationFrame(loop);
+        };
+
+        const observer = new IntersectionObserver(([entry]) => {
+            running = entry.isIntersecting;
+            if (running) frame = window.requestAnimationFrame(loop);
+            else window.cancelAnimationFrame(frame);
+        });
+        observer.observe(node);
+        frame = window.requestAnimationFrame(loop);
+        return () => {
+            running = false;
+            window.cancelAnimationFrame(frame);
+            observer.disconnect();
+        };
+    }, []);
+
+    const cards = [...CROPS, ...CROPS];
+    return (
+        <div className="work-stage">
+            <p className="figcap">
+                Fig. {project.index} — {project.title}
+            </p>
+            <div className="work-track" ref={track}>
+                {cards.map((position, index) => (
+                    <figure key={`${project.slug}-${index}`} className="work-panel">
+                        <div className="work-shot">
+                            <Image
+                                src={project.cover}
+                                alt=""
+                                fill
+                                sizes="240px"
+                                style={{ objectPosition: position }}
+                            />
+                        </div>
+                    </figure>
+                ))}
+            </div>
+        </div>
+    );
+}
+
+function ProjectCopy({ project }: { project: WorkProject }) {
+    return (
+        <div className="work-copy">
+            <p className="mono">
+                {project.index} / 0{work.length}
+            </p>
+            <h3>{project.title}</h3>
+            <p className="mono work-meta">
+                {project.year}
+                {'  /  '}
+                {project.role}
+            </p>
+            <p className="lede">{project.tagline}</p>
+            <p className="mono work-links">
+                <Link href={`/work/${project.slug}`}>Open the story</Link>
+                {project.links.live ? (
+                    <a href={project.links.live} target="_blank" rel="noreferrer noopener">
+                        Live ↗
+                    </a>
+                ) : null}
+                {project.links.github ? (
+                    <a href={project.links.github} target="_blank" rel="noreferrer noopener">
+                        GitHub ↗
+                    </a>
+                ) : null}
+            </p>
+        </div>
+    );
+}
 
 export function WorkIndex() {
-    const [hot, setHot] = useState<string | null>(null);
-    const preview = useRef<HTMLDivElement>(null);
-    const pos = useRef({ x: 0, y: 0, cx: 0, cy: 0 });
-
-    const move = (event: PointerEvent) => {
-        pos.current.x = event.clientX + 28;
-        pos.current.y = event.clientY + 28;
-        const node = preview.current;
-        if (!node) return;
-        pos.current.cx += (pos.current.x - pos.current.cx) * 0.12;
-        pos.current.cy += (pos.current.y - pos.current.cy) * 0.12;
-        node.style.transform = `translate3d(${pos.current.cx}px, ${pos.current.cy}px, 0)`;
-    };
-
-    const active = work.find((project) => project.slug === hot);
-
     return (
-        <section id="work" className="section">
-            <div className="shell">
-                <SectionHeader index="01" label="Work" title="Selected work" count={`(0${work.length})`} />
-                <div className={`work-list${hot ? ' is-hot' : ''}`} style={{ marginTop: 'var(--space-7)' }} onPointerMove={move} onPointerLeave={() => setHot(null)}>
-                    <Hairline />
-                    {work.map((project) => (
-                        <div key={project.slug}>
-                            <Link
-                                className={`work-row${hot === project.slug ? ' is-hot' : ''}`}
-                                href={`/work/${project.slug}`}
-                                data-cursor="View"
-                                onPointerEnter={() => setHot(project.slug)}
-                            >
-                                <span className="mono-xs">{project.index}</span>
-                                <span className="title d1">{project.title}</span>
-                                <span className="meta">
-                                    <span className="lede" style={{ color: 'var(--ink-2)', display: 'block' }}>
-                                        {project.tagline}
-                                    </span>
-                                    <span className="mono-xs" style={{ display: 'block', marginTop: 'var(--space-3)' }}>
-                                        {project.stack.join(' / ')}
-                                    </span>
-                                </span>
-                                <span className="year mono-xs">{project.year}</span>
-                                <span className="mobile-cover">
-                                    <Image src={project.cover} alt="" fill sizes="100vw" style={{ objectFit: project.fit }} />
-                                </span>
-                            </Link>
-                            <Hairline />
-                        </div>
-                    ))}
+        <section id="work" aria-label="Selected work">
+            <div className="chapter work-slide">
+                <div className="work-intro">
+                    <div className="work-head">
+                        <h2>
+                            Selected
+                            <br />
+                            work<span className="work-dot" aria-hidden="true" />
+                        </h2>
+                        <p>Three built systems. Open any of them for the full story.</p>
+                    </div>
+                    <nav className="work-rail" aria-label="Projects">
+                        {work.map((project) => (
+                            <a key={project.slug} href={`#project-${project.slug}`}>
+                                {project.index} {project.title}
+                            </a>
+                        ))}
+                    </nav>
                 </div>
             </div>
-            <div ref={preview} className={`hover-preview${active ? ' is-on' : ''}`} style={{ opacity: active ? 1 : 0 }} aria-hidden="true">
-                {active ? <Image src={active.cover} alt="" fill sizes="360px" style={{ objectFit: active.fit }} /> : null}
-            </div>
+            {work.map((project, index) => (
+                <article key={project.slug} id={`project-${project.slug}`} className={`work-piece${index % 2 ? ' flip' : ''}`}>
+                    <ProjectCopy project={project} />
+                    <WorkStrip project={project} />
+                </article>
+            ))}
         </section>
     );
 }
