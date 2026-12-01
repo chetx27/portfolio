@@ -37,11 +37,6 @@
     * {
         @apply border-border;
     }
-    @media (min-width: 768px) {
-        * {
-            cursor: none;
-        }
-    }
     body {
         @apply bg-background text-foreground font-space antialiased overflow-x-hidden;
     }
