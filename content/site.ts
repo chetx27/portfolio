@@ -18,7 +18,7 @@ export const site = {
     eyebrow: 'Portfolio 2026',
     disciplines: 'AI systems / Full stack / Web3',
     statement:
-        'I engineer intelligent systems — computer vision, signal pipelines, geospatial models — and ship them through interfaces that feel good to use.',
+        'Full stack developer merging code and design. Builds beautiful, functional solutions that solve real problems.',
     statementEmphasis: 'feel good',
     aboutLead: 'I build technically ambitious systems — then make them feel effortless to use.',
     contactLine: 'Full stack developer merging code and design.',
