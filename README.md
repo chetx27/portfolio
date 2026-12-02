@@ -1,4 +1,4 @@
-## Chethana G — Portfolio
+## Chethana G - Portfolio
 
 Full stack developer | UI/UX focused | Building things that solve real problems.
 
@@ -74,7 +74,3 @@ npm run start
 **Email:** chethana.workspace@gmail.com  
 **GitHub:** [@chetx27](https://github.com/chetx27)  
 **LinkedIn:** [@chetx27](https://linkedin.com/in/chetx27)
-
-## License
-
-Open source — feel free to fork and use as inspiration.
