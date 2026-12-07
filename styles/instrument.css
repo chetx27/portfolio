@@ -1276,6 +1276,109 @@ img { max-width: 100%; display: block; }
 .case-main li { padding: 10px 0; border-top: 1px solid var(--line); }
 .work-row { grid-template-columns: 80px 1fr; align-items: end; padding-top: 24px; }
 
+/* Cursor tracer (matches video) */
+@media (hover: hover) and (pointer: fine) {
+    html.has-tracer,
+    html.has-tracer * {
+        cursor: none !important;
+    }
+}
+.tracer-cross {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 90;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    opacity: 0;
+    transition: opacity 0.16s linear;
+}
+.tracer-cross.is-on { opacity: 1; }
+.tracer-h,
+.tracer-v {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    background: #ffffff;
+    transition: transform 0.2s var(--ease);
+}
+.tracer-h {
+    width: 14px;
+    height: 1px;
+    transform: translate(-50%, -50%);
+}
+.tracer-v {
+    width: 1px;
+    height: 14px;
+    transform: translate(-50%, -50%);
+}
+.tracer-cross.is-hit .tracer-h { transform: translate(-50%, -50%) rotate(45deg); }
+.tracer-cross.is-hit .tracer-v { transform: translate(-50%, -50%) rotate(45deg); }
+
+.tracer-coords {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 88;
+    pointer-events: none;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgba(237, 236, 241, 0.62);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.15s linear;
+}
+.tracer-coords.is-on { opacity: 1; }
+
+.tracer-open {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 91;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    background: #ffffff;
+    color: #09060e;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 0.16s linear;
+}
+.tracer-open.is-on { opacity: 1; }
+.tracer-sq {
+    width: 6px;
+    height: 6px;
+    background: var(--lavender);
+    flex-shrink: 0;
+}
+
+.selbox-float {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 85;
+    inset: auto;
+    border: 1px solid rgba(233, 230, 239, 0.85);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s linear, transform 0.18s var(--ease), width 0.18s var(--ease), height 0.18s var(--ease);
+}
+.selbox-float.is-on { opacity: 1; }
+.selbox-float span { white-space: nowrap; }
+
 @media (prefers-reduced-motion: reduce) {
     .hero-pin { height: 100svh; }
     .hero-next { display: none; }
