@@ -108,7 +108,7 @@ function Mark({ name }: { name: (typeof TOOLS)[number]['name'] }) {
 
 export const WorkOrbit = forwardRef<HTMLDivElement>(function WorkOrbit(_, forwarded) {
     const cards = useRef<Array<HTMLDivElement | null>>([]);
-    const scene = useRef<HTMLDivElement>(null);
+    const scene = useRef<HTMLDivElement | null>(null);
     const setScene = (node: HTMLDivElement | null) => {
         scene.current = node;
         if (typeof forwarded === 'function') forwarded(node);

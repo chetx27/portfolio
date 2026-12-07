@@ -24,14 +24,14 @@ export function Hero() {
     useEffect(() => {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        const apply = (progress: number) => {
+        const apply = (progress: number, curtain: number) => {
             const eased = reduce ? 0 : settle(progress);
             const wide = window.innerWidth >= 800;
             const figureNode = figure.current;
             if (figureNode) {
                 const x = eased * (wide ? 14 : 2);
-                const y = eased * (wide ? 12 : 6);
-                const scale = 1 - eased * (wide ? 0.36 : 0.2);
+                const y = eased * (wide ? 12 : 6) - curtain * (wide ? 36 : 16);
+                const scale = 1 - eased * (wide ? 0.36 : 0.2) - curtain * 0.12;
                 figureNode.style.transform = `translate(calc(-50% + ${x}vw), ${y}vh) scale(${scale})`;
                 const whiteIn = clamp((eased - 0.12) / 0.7);
                 const photo = figureNode.querySelector<HTMLElement>('.orbit-photo');
@@ -45,9 +45,10 @@ export function Hero() {
                 intro.current.style.transform = `translateY(${-leave * 12}vh)`;
             }
             const arrive = clamp((eased - 0.5) / 0.38);
+            const titleLift = clamp((curtain - 0.45) / 0.55);
             if (next.current) {
                 next.current.style.opacity = String(arrive);
-                next.current.style.transform = `translateY(calc(-50% + ${(1 - arrive) * 5}vh))`;
+                next.current.style.transform = `translateY(calc(-50% + ${(1 - arrive) * 5}vh - ${titleLift * 18}vh))`;
             }
             if (floor.current) floor.current.style.opacity = String(eased);
             const dockLeave = 1 - clamp(eased / 0.42);
@@ -61,8 +62,10 @@ export function Hero() {
             const node = pin.current;
             if (!node) return;
             const total = node.offsetHeight - window.innerHeight;
+            const hold = window.innerHeight;
+            const anim = Math.max(total - hold, 1);
             const passed = Math.min(Math.max(-node.getBoundingClientRect().top, 0), Math.max(total, 0));
-            apply(total > 0 ? passed / total : 0);
+            apply(Math.min(1, passed / anim), clamp((passed - anim) / hold));
         };
 
         onScroll();
@@ -78,6 +81,7 @@ export function Hero() {
     return (
         <section id="identity" ref={pin} className="hero-pin">
             <div className="hero-sticky">
+                <div className="hero-hold">
                 <div className="orbit-grid" aria-hidden="true" />
                 <div className="orbit-floor" ref={floor} aria-hidden="true" />
                 <div className="hero-intro" ref={intro}>
@@ -100,6 +104,7 @@ export function Hero() {
                             Write to me
                         </a>
                     </div>
+                </div>
                 </div>
             </div>
         </section>
