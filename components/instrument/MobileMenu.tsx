@@ -5,11 +5,13 @@ import { useEffect } from 'react';
 
 const LINKS = [
     { label: 'Work', href: '/#work', index: '02' },
-    { label: 'Manifesto', href: '/#manifesto', index: '03' },
-    { label: 'Practice', href: '/#practice', index: '04' },
-    { label: 'About', href: '/#about', index: '05' },
-    { label: 'Writing', href: '/#writing', index: '06' },
-    { label: 'Contact', href: '/#contact', index: '07' },
+    { label: 'Experience', href: '/#experience', index: '03' },
+    { label: 'Manifesto', href: '/#manifesto', index: '04' },
+    { label: 'Practice', href: '/#practice', index: '05' },
+    { label: 'About', href: '/#about', index: '06' },
+    { label: 'Editing', href: '/#editing', index: '07' },
+    { label: 'Writing', href: '/#writing', index: '08' },
+    { label: 'Contact', href: '/#contact', index: '09' },
 ];
 
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {

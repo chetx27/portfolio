@@ -1,5 +1,7 @@
 import { About } from '@/components/instrument/About';
 import { Contact } from '@/components/instrument/Contact';
+import { EditingWork } from '@/components/instrument/EditingWork';
+import { Experience } from '@/components/instrument/Experience';
 import { Hero } from '@/components/instrument/Hero';
 import { Manifesto } from '@/components/instrument/Manifesto';
 import { Practice } from '@/components/instrument/Practice';
@@ -16,9 +18,11 @@ export default async function Page() {
         <>
             <Hero />
             <WorkIndex />
+            <Experience />
             <Manifesto />
             <Practice />
             <About />
+            <EditingWork />
             <Writing posts={posts} />
             <Contact />
         </>
