@@ -7,7 +7,7 @@ export function About() {
     return (
         <section id="about" className="chapter">
             <div className="kicker">
-                <span>05</span>
+                <span>06</span>
                 <span>About</span>
             </div>
             <h2 className="display">About</h2>

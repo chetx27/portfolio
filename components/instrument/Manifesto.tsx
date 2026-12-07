@@ -4,7 +4,7 @@ export function Manifesto() {
     return (
         <section id="manifesto" className="chapter manifesto">
             <p className="kicker">
-                <span>03</span>
+                <span>04</span>
                 <span>Manifesto</span>
             </p>
             <h2 style={{ marginTop: 28 }}>

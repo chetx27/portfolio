@@ -24,7 +24,7 @@ export function Contact() {
     return (
         <section id="contact" className="chapter">
             <div className="kicker">
-                <span>07</span>
+                <span>09</span>
                 <span>Contact</span>
             </div>
             <h2 className="display">Write to me</h2>

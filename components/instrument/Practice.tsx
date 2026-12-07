@@ -11,7 +11,7 @@ export function Practice() {
     return (
         <section id="practice" className="chapter">
             <div className="kicker">
-                <span>04</span>
+                <span>05</span>
                 <span>Practice</span>
             </div>
             <h2 className="display">What I do</h2>
