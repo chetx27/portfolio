@@ -640,6 +640,155 @@ img { max-width: 100%; display: block; }
     color: var(--fg-dim);
 }
 .piece-links a:not(.view-case):hover { color: var(--fg); }
+.media-col { min-width: 0; }
+.media-wrap { position: relative; }
+.figcap {
+    margin: 0 0 10px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+}
+.media-frame {
+    position: relative;
+    display: block;
+    height: min(68vh, 620px);
+    overflow: visible;
+    border: 1px solid var(--line);
+    background: #100c18;
+    color: inherit;
+    transform-style: preserve-3d;
+    transition: transform 0.28s var(--ease), clip-path 0.8s var(--ease);
+}
+.coverflow { perspective: 1600px; }
+.flow-stage,
+.flow-snap { position: absolute; inset: 36px 0 64px; overflow: hidden; }
+.slide-viewport { position: absolute; inset: 0; overflow: hidden; }
+.media-frame.slideshow { overflow: visible; }
+@media (hover: hover) and (pointer: fine) {
+    .coverflow { cursor: none; }
+}
+.flow-card {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: 200px;
+    height: 356px;
+    margin: -178px 0 0 -100px;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s linear;
+}
+.flow-face,
+.flow-reflect { position: relative; overflow: hidden; border-radius: 10px; }
+.flow-face { height: 74%; background: #0b0911; }
+.flow-face img,
+.flow-reflect img,
+.slide img,
+.column img,
+.browser-shot img { object-fit: cover; }
+.flow-card-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(9, 6, 14, 0.45) 0%, rgba(9, 6, 14, 0.18) 42%, rgba(9, 6, 14, 0.92) 100%);
+    pointer-events: none;
+}
+.flow-card-overlay {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+.flow-card-tag {
+    align-self: flex-start;
+    padding: 3px 6px;
+    border: 1px solid rgba(237, 236, 241, 0.28);
+    background: rgba(12, 5, 19, 0.72);
+    color: var(--fg);
+    font-size: 9px;
+}
+.flow-card-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.flow-card-copy strong {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+    line-height: 1.1;
+}
+.flow-card-metric {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10px;
+    color: var(--lavender);
+    letter-spacing: 0.04em;
+}
+.flow-card-copy p {
+    margin: 2px 0 0;
+    font-size: 11px;
+    line-height: 1.3;
+    color: rgba(237, 236, 241, 0.78);
+}
+.flow-card.is-center .flow-face {
+    border: 1px solid rgba(233, 230, 239, 0.26);
+}
+.flow-reflect {
+    height: 28%;
+    margin-top: 8px;
+    opacity: 0.25;
+    transform: scaleY(-1);
+    mask-image: linear-gradient(#000 0%, transparent 40%);
+}
+.flow-footer {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.flow-caption {
+    margin: 0;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+}
+.media-frame:not(.coverflow):not(.browser-frame) .flow-caption,
+.browser-frame > .flow-caption {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+}
+.flow-controls {
+    display: inline-flex;
+    gap: 6px;
+    z-index: 4;
+}
+.flow-btn {
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    background: rgba(12, 5, 19, 0.78);
+    color: var(--fg);
+    cursor: pointer;
+    transition: border-color 0.2s linear, opacity 0.2s linear;
+}
+.flow-btn:hover:not(:disabled) {
+    border-color: var(--lavender);
+}
+.flow-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
 .cd h4 { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lavender); font-weight: 500; }
 .cd p { margin: 0; color: var(--fg-2); }
 
