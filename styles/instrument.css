@@ -1029,6 +1029,163 @@ img { max-width: 100%; display: block; }
 .slide-pause:hover { border-color: var(--lavender); }
 @keyframes work-fill { to { transform: scaleX(1); } }
 
+/* Project 03: Interactive browser showcase */
+.browser-frame {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    background: #0b0912;
+}
+.browser-chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(237, 236, 241, 0.03);
+}
+.browser-dots {
+    display: inline-flex;
+    gap: 6px;
+}
+.browser-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(237, 236, 241, 0.24);
+}
+.browser-dots span:first-child { background: var(--lavender); }
+.browser-url {
+    font-size: 10px;
+    color: var(--fg-dim);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.browser-tabs {
+    display: inline-flex;
+    gap: 4px;
+    z-index: 4;
+}
+.browser-tab {
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    color: var(--fg-dim);
+    font-size: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s linear, color 0.2s linear, background-color 0.2s linear;
+}
+.browser-tab:hover { color: var(--fg); }
+.browser-tab.is-active {
+    border-color: var(--lavender);
+    background: rgba(180, 161, 251, 0.16);
+    color: var(--fg);
+}
+.browser-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    margin-bottom: 42px;
+}
+.browser-shot {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+.browser-spectrum {
+    height: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    box-sizing: border-box;
+    background: radial-gradient(circle at 50% 25%, rgba(180, 161, 251, 0.12), #090710 70%);
+}
+.spectrum-cities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.city-pill {
+    display: inline-flex;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    background: rgba(237, 236, 241, 0.03);
+    color: var(--fg-dim);
+    cursor: pointer;
+    font-size: 10px;
+}
+.city-pill.is-active {
+    border-color: var(--lavender);
+    background: rgba(180, 161, 251, 0.14);
+    color: var(--fg);
+}
+.spectrum-readout {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    background: rgba(12, 5, 19, 0.65);
+}
+.spectrum-readout div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.spectrum-readout .mono-xs { font-size: 9px; color: var(--fg-dim); }
+.spectrum-readout strong { font-size: 14px; font-weight: 700; color: var(--fg); }
+.spectrum-readout strong.is-accent { color: var(--lavender); }
+.spectrum-bars {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 8px;
+    align-items: end;
+    height: 46%;
+    padding: 8px 4px 0;
+}
+.spectrum-bars span {
+    display: block;
+    background: var(--lavender);
+    transition: height 0.35s var(--ease);
+}
+.browser-alerts {
+    height: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-sizing: border-box;
+    background: #090710;
+}
+.alerts-head {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 10px;
+}
+.alerts-head .is-accent { color: var(--lavender); }
+.alerts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.alert-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    background: rgba(237, 236, 241, 0.02);
+}
+.alert-time { color: var(--lavender); font-size: 10px; }
+.alert-item strong { display: block; color: var(--fg); font-size: 10px; }
+.alert-item p { margin: 4px 0 0; font-size: 13px; color: var(--fg-2); }
 .cd h4 { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lavender); font-weight: 500; }
 .cd p { margin: 0; color: var(--fg-2); }
 
