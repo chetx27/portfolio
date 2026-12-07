@@ -14,6 +14,11 @@
     --canvas: #edecf1;
     --silhouette: #e8e6f0;
     --lavender: #b4a1fb;
+    --bg-01: #0c0513;
+    --bg-02: #080b1a;
+    --fg: #e9e6ef;
+    --fg-dim: rgba(233, 230, 239, 0.55);
+    --accent: var(--lavender);
     --mute: #a4a2a9;
     --mute-2: #9b98a8;
     --fg-2: rgba(237, 236, 241, 0.74);
@@ -262,7 +267,7 @@ img { max-width: 100%; display: block; }
 
 .hero-pin {
     position: relative;
-    height: 240vh;
+    height: calc(240vh + 100svh);
     background: var(--night-edge);
 }
 .hero-sticky {
@@ -270,6 +275,10 @@ img { max-width: 100%; display: block; }
     top: 0;
     height: 100svh;
     overflow: hidden;
+}
+.hero-hold {
+    position: relative;
+    height: 100%;
     background:
         radial-gradient(ellipse at 70% 42%, rgba(80, 52, 140, 0.22), transparent 42%),
         var(--night-edge);
