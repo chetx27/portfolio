@@ -2684,7 +2684,8 @@ img { max-width: 100%; display: block; }
     .piece-links { clip-path: none; opacity: 1; transform: none; }
     .slide-progress span.run,
     .stack-track,
-    .ribbon-track { animation: none; }
+    .ribbon-track,
+    .notebook-track { animation: none; }
 }
 
 @media (max-width: 800px) {
@@ -2715,6 +2716,7 @@ img { max-width: 100%; display: block; }
     .work-rail { gap: 16px; overflow-x: auto; justify-content: flex-start; }
     .work-copy h3 { font-size: clamp(32px, 9vw, 48px); }
     .media-frame { height: 420px; cursor: auto; }
+    .notebook-card { width: 176px; height: 290px; transform: none; }
     .spec-row { grid-template-columns: 76px 1fr; }
     .spec-detail { display: none; }
     .spectrum-readout { grid-template-columns: repeat(2, 1fr); }
