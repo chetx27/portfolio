@@ -80,21 +80,16 @@ export function MemoryNotebook() {
                     onClick={() => setSelectedIdx(null)}
                 >
                     <div className="notebook-dialog" onClick={(event) => event.stopPropagation()}>
-                        <div className="exp-window-bar">
-                            <div className="exp-window-dots" aria-hidden="true">
-                                <span className="dot-accent" />
-                                <span />
-                                <span />
-                            </div>
-                            <p className="exp-window-title mono-xs">
-                                {`NOTEBOOK // ${selectedMemory.index} OF ${String(memories.length).padStart(2, '0')} — ${selectedMemory.place}`}
-                            </p>
+                        <div className="notebook-dialog-top">
+                            <span className="mono-xs">
+                                {`${selectedMemory.index} / ${String(memories.length).padStart(2, '0')} — ${selectedMemory.place}`}
+                            </span>
                             <button
                                 type="button"
-                                className="exp-window-toggle mono-xs"
+                                className="notebook-close mono-xs"
                                 onClick={() => setSelectedIdx(null)}
                             >
-                                Close [Esc]
+                                Close
                             </button>
                         </div>
 
