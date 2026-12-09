@@ -2045,6 +2045,55 @@ img { max-width: 100%; display: block; }
     transition: color 0.2s linear;
 }
 .contact-email:hover { color: var(--lavender); }
+.contact-platforms {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 36px;
+}
+.platform-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid var(--hud-line);
+    background: rgba(16, 12, 24, 0.58);
+    color: var(--fg);
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.platform-card:hover,
+.platform-card:focus-visible {
+    background: var(--canvas);
+    color: var(--ink);
+    border-color: var(--canvas);
+    transform: translateY(-2px);
+}
+.platform-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--lavender);
+    font-size: 11px;
+}
+.platform-card:hover .platform-card-top,
+.platform-card:focus-visible .platform-card-top {
+    color: var(--ink);
+}
+.platform-card-name {
+    font-size: clamp(20px, 1.9vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+}
+.platform-card-handle {
+    font-size: 11px;
+    color: var(--fg-dim);
+}
+.platform-card:hover .platform-card-handle,
+.platform-card:focus-visible .platform-card-handle {
+    color: rgba(11, 9, 17, 0.68);
+}
 
 /* Signature Particle-to-Solid Footer (01:01 - 01:03) */
 .signature-footer {
