@@ -1616,6 +1616,107 @@ img { max-width: 100%; display: block; }
     to { transform: translateX(-50%); }
 }
 
+/* About Section with Kinetic Reel + Bio Pills + Framed Portrait (00:44 - 00:55) */
+.about-chapter {
+    background: var(--bg-02);
+}
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 52px;
+    margin-top: 28px;
+    align-items: start;
+}
+.about-headline {
+    margin: 0;
+    font-weight: 800;
+    font-size: clamp(26px, 2.8vw, 42px);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+}
+.about-reel {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 16px;
+    align-items: center;
+    margin-top: 28px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+.about-reel-prefix {
+    color: var(--fg-dim);
+    font-size: 10px;
+}
+.about-reel-lines {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+.about-reel-item {
+    padding: 3px 10px;
+    font-weight: 900;
+    font-size: clamp(24px, 3vw, 40px);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: rgba(237, 236, 241, 0.25);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.about-reel-item.is-active {
+    background: var(--canvas);
+    color: var(--ink);
+}
+.about-narrative {
+    margin: 26px 0 0;
+    max-width: 58ch;
+    color: var(--fg-2);
+    font-size: 15px;
+    line-height: 1.7;
+}
+.bio-pill {
+    display: inline-block;
+    padding: 1px 7px;
+    margin: 0 2px;
+    border: 1px solid var(--hud-line);
+    color: var(--fg);
+    font-size: 14px;
+}
+.about-columns {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 28px;
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+}
+.about-columns h3 {
+    margin: 0 0 12px;
+    color: var(--fg-dim);
+}
+.about-disc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--fg);
+}
+.about-tools-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+.about-actions {
+    margin-top: 28px;
+}
 
 .shell { width: min(100%, var(--max)); margin-inline: auto; padding-inline: var(--frame); }
 .mono, .mono-xs {
