@@ -73,17 +73,22 @@ export function CursorTracer() {
         };
 
         const loop = () => {
+            crossPos.x += (targetPos.x - crossPos.x) * 0.38;
+            crossPos.y += (targetPos.y - crossPos.y) * 0.38;
+            coordsPos.x += (targetPos.x - coordsPos.x) * 0.26;
+            coordsPos.y += (targetPos.y - coordsPos.y) * 0.26;
+            pillPos.x += (targetPos.x - pillPos.x) * 0.18;
+            pillPos.y += (targetPos.y - pillPos.y) * 0.18;
+
             if (crossRef.current) {
-                crossRef.current.style.transform = `translate3d(${targetPos.x}px, ${targetPos.y}px, 0)`;
+                crossRef.current.style.transform = `translate3d(${crossPos.x.toFixed(2)}px, ${crossPos.y.toFixed(2)}px, 0)`;
             }
             if (coordsRef.current) {
-                coordsRef.current.style.transform = `translate3d(${targetPos.x + 12}px, ${targetPos.y + 10}px, 0)`;
+                coordsRef.current.style.transform = `translate3d(${(coordsPos.x + 12).toFixed(2)}px, ${(coordsPos.y + 10).toFixed(2)}px, 0)`;
                 coordsRef.current.textContent = `X ${formatCoord(targetPos.x)} Y ${formatCoord(targetPos.y)}`;
             }
             if (pillRef.current) {
-                pillPos.x += (targetPos.x - pillPos.x) * 0.22;
-                pillPos.y += (targetPos.y - pillPos.y) * 0.22;
-                pillRef.current.style.transform = `translate3d(${pillPos.x + 14}px, ${pillPos.y + 14}px, 0) scale(${isOpen ? 1 : 0.86})`;
+                pillRef.current.style.transform = `translate3d(${(pillPos.x + 14).toFixed(2)}px, ${(pillPos.y + 14).toFixed(2)}px, 0) scale(${isOpen ? 1 : 0.86})`;
             }
             raf = window.requestAnimationFrame(loop);
         };
