@@ -87,11 +87,14 @@ export function Hero() {
                 <div className="hero-intro" ref={intro}>
                     <p className="im">I&apos;m</p>
                     <h1 className="stage-name">Chethana</h1>
+                    <p className="hero-role mono-xs">Builder / Developer · Aspiring Tech Engineer</p>
                 </div>
                 <h2 className="orbit-title hero-next" ref={next}>
-                    AI/ WEB3 /
+                    BUILDER /
                     <br />
-                    Full stack dev
+                    DEVELOPER /
+                    <br />
+                    TECH ENGINEER
                 </h2>
                 <WorkOrbit ref={figure} />
                 <div className="hero-dock" ref={dock}>
