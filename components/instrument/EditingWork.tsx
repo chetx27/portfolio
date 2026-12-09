@@ -32,7 +32,7 @@ export function EditingWork() {
             </div>
 
             <div className="reel-gallery">
-                {editingWork.slice(0, 1).map((item, idx) => {
+                {editingWork.map((item, idx) => {
                     const isHot = hoveredSlug === item.slug;
                     return (
                         <article
