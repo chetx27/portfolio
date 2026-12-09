@@ -90,11 +90,11 @@ export function Hero() {
                     <p className="hero-role mono-xs">AI / Web3 / Full Stack Dev</p>
                 </div>
                 <h2 className="orbit-title hero-next" ref={next}>
-                    BUILDER /
+                    AI /
                     <br />
-                    DEVELOPER /
+                    WEB3 /
                     <br />
-                    TECH ENGINEER
+                    FULL STACK DEV
                 </h2>
                 <WorkOrbit ref={figure} />
                 <div className="hero-dock" ref={dock}>
