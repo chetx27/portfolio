@@ -4,7 +4,7 @@ import { MAILTO, site } from '@/content/site';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
-const REEL_ITEMS = ['WEB APPS', 'AI PIPELINES', 'VISUAL STORIES'] as const;
+const REEL_ITEMS = ['AI SYSTEMS', 'WEB3 APPS', 'VISUAL STORIES'] as const;
 
 const DISCIPLINES = [
     'FULL-STACK WEB DEV',
@@ -66,7 +66,7 @@ export function About() {
             <div className="about-grid">
                 <div className="about-copy-col">
                     <h2 className="about-headline">
-                        Hi, I&apos;m Chethana. A builder, developer, and aspiring tech engineer based in Bengaluru.
+                        Hi, I&apos;m Chethana. Working across AI, Web3, and full stack engineering from Bengaluru.
                     </h2>
 
                     <div className="about-reel" aria-label="Core craft">
