@@ -1,15 +1,17 @@
 'use client';
 
 import { GlitchText } from '@/components/instrument/GlitchText';
-import { experience, type ExperienceEntry } from '@/content/experience';
+import { experience, linkedInHighlights, type ExperienceEntry } from '@/content/experience';
 import { formatRange } from '@/content/format';
-
+import Image from 'next/image';
+import { useState } from 'react';
 
 function isCurrent(entry: ExperienceEntry): boolean {
     return entry.roles.some((role) => role.end === null);
 }
 
 export function Experience() {
+    const [hoveredPost, setHoveredPost] = useState<string | null>(null);
 
     return (
         <section id="experience" className="chapter experience-chapter" aria-label="Experience">
@@ -70,6 +72,41 @@ export function Experience() {
                     ))}
                 </div>
 
+                <aside className="exp-posts-col" aria-label="LinkedIn Highlights">
+                    <p className="mono-xs exp-posts-label">LINKEDIN HIGHLIGHTS</p>
+                    <div className="exp-posts-stack">
+                        {linkedInHighlights.map((post) => (
+                            <a
+                                key={post.url}
+                                href={post.url}
+                                target="_blank"
+                                rel="noreferrer noopener"
+                                className="linkedin-card"
+                                data-cursor="open"
+                                data-cursor-label="POST"
+                                data-selbox
+                                data-sel-padx="8"
+                                data-sel-pady="6"
+                                onPointerEnter={() => setHoveredPost(post.url)}
+                                onPointerLeave={() => setHoveredPost((prev) => (prev === post.url ? null : prev))}
+                            >
+                                <div className="linkedin-card-media">
+                                    <Image src={post.image} alt={post.title} fill sizes="(max-width: 900px) 100vw, 420px" />
+                                </div>
+                                <div className="linkedin-card-body">
+                                    <span className="mono-xs" style={{ color: 'var(--lavender)' }}>
+                                        {post.org}
+                                    </span>
+                                    <h4>
+                                        <GlitchText text={post.title} play={hoveredPost === post.url} speed={18} />
+                                    </h4>
+                                    <p>{post.summary}</p>
+                                    <span className="linkedin-card-cta mono-xs">Read post on LinkedIn ↗</span>
+                                </div>
+                            </a>
+                        ))}
+                    </div>
+                </aside>
             </div>
         </section>
     );
