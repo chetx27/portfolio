@@ -7,6 +7,8 @@ export function formatMonth(iso: string): string {
     return `${label} ${year}`;
 }
 
-export function formatRange(start: string, end: string | null): string {
+export function formatRange(start?: string, end?: string | null): string {
+    if (!start) return end ? formatMonth(end) : 'CURRENT';
+    if (end === undefined) return formatMonth(start);
     return `${formatMonth(start)} — ${end ? formatMonth(end) : 'PRESENT'}`;
 }
