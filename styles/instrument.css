@@ -1624,6 +1624,61 @@ img { max-width: 100%; display: block; }
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
 }
+
+/* My Notebook // Full-Width Continuous Photo Conveyor */
+.notebook-chapter {
+    position: relative;
+    z-index: 5;
+    padding: 88px 0 96px;
+    border-top: 1px solid var(--line);
+    background: var(--bg-01);
+    overflow: hidden;
+}
+.notebook-head {
+    padding: 0 var(--frame);
+    margin-bottom: 44px;
+    text-align: center;
+}
+.notebook-heading {
+    margin: 0;
+    font-weight: 800;
+    font-size: clamp(46px, 6.8vw, 108px);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    color: var(--fg);
+}
+.notebook-script {
+    font-family: var(--font-serif), Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--lavender);
+}
+.notebook-full-stage {
+    width: 100%;
+    overflow: hidden;
+    padding: 12px 0;
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.notebook-track {
+    display: flex;
+    width: max-content;
+    align-items: flex-start;
+    animation: notebook-glide 38s linear infinite;
+}
+.notebook-full-stage:hover .notebook-track {
+    animation-play-state: paused;
+}
+@keyframes notebook-glide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+.notebook-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    padding-right: 28px;
+}
 .notebook-modal {
     position: fixed;
     inset: 0;
