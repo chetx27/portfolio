@@ -196,7 +196,7 @@ export function Footer() {
             </div>
 
             <div className="signature-sub">
-                <p className="signature-role">BUILDER &amp; DEVELOPER · ASPIRING TECH ENGINEER</p>
+                <p className="signature-role">AI · WEB3 · FULL STACK DEV</p>
                 <p className="mono-xs">CLEAN CODE · SHARP CRAFT</p>
             </div>
 
