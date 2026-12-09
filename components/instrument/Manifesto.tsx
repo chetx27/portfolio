@@ -141,8 +141,8 @@ export function Manifesto() {
                             <span className="m-strike" style={{ transform: `scaleX(${strikeRatio})` }} />
                         </div>
                         <div className="m-morph-new" style={{ opacity: clamp((p - 0.46) / 0.06) }}>
-                            <p className="m-morph-kicker">BUILDER &amp; DEVELOPER</p>
-                            <div className="m-morph-box">TECH</div>
+                            <p className="m-morph-kicker">AI / WEB3</p>
+                            <div className="m-morph-box">FULL STACK</div>
                             <h2 className="m-display">ENGINEER</h2>
                         </div>
                     </div>
