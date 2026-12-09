@@ -2108,13 +2108,6 @@ img { max-width: 100%; display: block; }
     justify-content: center;
     overflow: hidden;
 }
-.signature-badge {
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 10px;
-}
 .signature-canvas {
     display: block;
     max-width: 100%;
