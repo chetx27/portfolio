@@ -47,6 +47,8 @@ export function CursorTracer() {
         if (!enabled) return;
 
         const targetPos = { x: -100, y: -100 };
+        const crossPos = { x: -100, y: -100 };
+        const coordsPos = { x: -100, y: -100 };
         const pillPos = { x: -100, y: -100 };
         let visible = false;
         let isOpen = false;
@@ -110,6 +112,10 @@ export function CursorTracer() {
             targetPos.y = event.clientY;
             if (!visible) {
                 visible = true;
+                crossPos.x = event.clientX;
+                crossPos.y = event.clientY;
+                coordsPos.x = event.clientX;
+                coordsPos.y = event.clientY;
                 pillPos.x = event.clientX;
                 pillPos.y = event.clientY;
                 setActive(true);
