@@ -37,7 +37,7 @@ export function Contact() {
                     <div className="ribbon-track">
                         {[0, 1].map((dup) => (
                             <span key={dup}>
-                                WEB DEV &nbsp;·&nbsp; FULL STACK &nbsp;·&nbsp; AI SYSTEMS &nbsp;·&nbsp; VIDEO EDITING &nbsp;·&nbsp; MEDIA LEAD &nbsp;·&nbsp;{' '}
+                                AI SYSTEMS &nbsp;·&nbsp; WEB3 &nbsp;·&nbsp; FULL STACK &nbsp;·&nbsp; VISUAL STORYTELLING &nbsp;·&nbsp;{' '}
                             </span>
                         ))}
                     </div>
@@ -46,7 +46,7 @@ export function Contact() {
                     <div className="ribbon-track is-reverse">
                         {[0, 1].map((dup) => (
                             <span key={dup}>
-                                AVAILABLE FOR WORK &nbsp;✦&nbsp; BENGALURU &nbsp;✦&nbsp; AVAILABLE FOR WORK &nbsp;✦&nbsp;{' '}
+                                OPEN TO COLLABORATIONS &nbsp;✦&nbsp; BUILDING FOR THE WEB &nbsp;✦&nbsp; SHIPPING CRAFT &nbsp;✦&nbsp;{' '}
                             </span>
                         ))}
                     </div>
