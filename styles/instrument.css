@@ -1679,6 +1679,42 @@ img { max-width: 100%; display: block; }
     gap: 28px;
     padding-right: 28px;
 }
+.notebook-slide-card {
+    flex: none;
+    width: clamp(240px, 24vw, 340px);
+    padding: 0;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.35s var(--ease);
+}
+.notebook-slide-card:hover,
+.notebook-slide-card:focus-visible {
+    transform: translateY(-8px);
+}
+.notebook-photo-box {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #100c18;
+    border: 1px solid rgba(237, 236, 241, 0.14);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.25s var(--ease);
+}
+.notebook-slide-card:hover .notebook-photo-box,
+.notebook-slide-card:focus-visible .notebook-photo-box {
+    border-color: var(--lavender);
+}
+.notebook-photo-box img,
+.notebook-dialog-media img {
+    object-fit: cover;
+    transition: transform 0.55s var(--ease);
+}
+.notebook-slide-card:hover .notebook-photo-box img {
+    transform: scale(1.04);
+}
 .notebook-modal {
     position: fixed;
     inset: 0;
