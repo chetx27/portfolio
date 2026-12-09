@@ -1910,6 +1910,68 @@ img { max-width: 100%; display: block; }
 }
 .contact-links-bar a:hover { color: var(--fg); }
 
+/* Signature Particle-to-Solid Footer (01:01 - 01:03) */
+.signature-footer {
+    background: var(--bg-02);
+    padding: 40px var(--frame) 0;
+}
+.signature-stage {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.signature-badge {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+}
+.signature-canvas {
+    display: block;
+    max-width: 100%;
+}
+.signature-fallback {
+    margin: 0;
+    font-weight: 900;
+    font-size: clamp(48px, 11vw, 152px);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: var(--fg);
+}
+.signature-sub {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-top: 10px;
+    padding-bottom: 28px;
+    text-align: center;
+}
+.signature-role {
+    margin: 0;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--fg);
+}
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 0 64px;
+    border-top: 1px solid var(--line);
+    color: var(--mute);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.site-footer p { margin: 0; }
 
 .shell { width: min(100%, var(--max)); margin-inline: auto; padding-inline: var(--frame); }
 .mono, .mono-xs {
