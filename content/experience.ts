@@ -1,7 +1,7 @@
 export type ExperienceRole = {
     title: string;
-    start: string;
-    end: string | null;
+    start?: string;
+    end?: string | null;
     description?: string;
     tags?: string[];
 };
@@ -15,6 +15,67 @@ export type ExperienceEntry = {
 
 export const experience: ExperienceEntry[] = [
     {
+        org: 'Samsung Innovation Campus',
+        location: 'Bengaluru',
+        roles: [
+            {
+                title: 'Trainee',
+                end: null,
+                description:
+                    'Hands-on engineering track focused on applied algorithms, Python systems, and structured technical problem-solving.',
+                tags: ['Engineering', 'Python'],
+            },
+        ],
+    },
+    {
+        org: 'GDG Cambridge Institute of Technology',
+        location: 'Bengaluru',
+        roles: [
+            {
+                title: 'Media Content Lead',
+                start: '2024-10-01',
+                end: '2025-10-01',
+                description:
+                    'Directed GDG CIT visual content strategy — producing launch reels, event coverage, and community media campaigns.',
+                tags: ['Media Lead', 'Content Strategy', 'Reels'],
+            },
+            {
+                title: 'Event Lead',
+                start: '2025-10-01',
+                description:
+                    'Planned developer sessions, speaker programming, and community operations across campus technical events.',
+                tags: ['Community', 'Operations'],
+            },
+        ],
+    },
+    {
+        org: 'TEDxCITBengaluru',
+        location: 'Bengaluru',
+        roles: [
+            {
+                title: 'Media Team',
+                start: '2025-01-01',
+                end: null,
+                description:
+                    'Filming, rhythmic editing, color grading, and stage storytelling for speaker campaigns and live event visuals.',
+                tags: ['Video Editing', 'Stage Visuals', 'Color'],
+            },
+        ],
+    },
+    {
+        org: 'Inter-Collegiate Fest',
+        location: 'Bengaluru',
+        roles: [
+            {
+                title: 'Digital Marketing Lead',
+                start: '2025-02-01',
+                description:
+                    'Led digital marketing campaigns, promotional video edits, and cross-campus social distribution to drive event turnout.',
+                tags: ['Digital Marketing', 'Campaigns', 'Social'],
+            },
+        ],
+    },
+    {
         org: 'McKinsey.org',
         location: 'Bengaluru',
         mode: 'Remote',
@@ -22,42 +83,15 @@ export const experience: ExperienceEntry[] = [
             {
                 title: 'Forward Graduate',
                 start: '2026-04-01',
-                end: null,
                 description:
                     'Selected for McKinsey.org Forward, a leadership program focused on problem-solving, systems thinking, and building solutions for real-world challenges.',
-            },
-        ],
-    },
-    {
-        org: 'Dora DAO',
-        mode: 'Remote',
-        roles: [
-            {
-                title: 'Girls Who Yap Fellow 2026',
-                start: '2026-07-01',
-                end: null,
-                description:
-                    'Building AI projects in public — documenting the process, sharing learnings, and contributing to an open builder community.',
-                tags: ['AI', 'Building in public'],
-            },
-        ],
-    },
-    {
-        org: 'TEDxCITBengaluru',
-        location: 'Bengaluru',
-        mode: 'On-site',
-        roles: [
-            {
-                title: 'Media Team',
-                start: '2025-10-01',
-                end: null,
-                description:
-                    'Producing visual content and media assets for TEDx events — filming, editing, and shaping how ideas are presented on stage and online.',
+                tags: ['Systems Thinking', 'Leadership'],
             },
         ],
     },
     {
         org: 'SheFi',
+        mode: 'Remote',
         roles: [
             {
                 title: 'SheFi Scholar 2026',
@@ -72,42 +106,6 @@ export const experience: ExperienceEntry[] = [
                 end: '2025-12-01',
                 description: 'Foundational Web3 education covering smart contracts, on-chain identity, and decentralized systems.',
                 tags: ['Web3', 'Blockchain'],
-            },
-        ],
-    },
-    {
-        org: 'GirlScript Summer of Code',
-        location: 'Bengaluru',
-        mode: 'Hybrid',
-        roles: [
-            {
-                title: 'Campus Ambassador',
-                start: '2025-07-01',
-                end: '2025-10-01',
-                description: 'Drove open-source participation on campus — workshops, GSSoC promotion, community outreach.',
-                tags: ['Open-source', 'Social media'],
-            },
-        ],
-    },
-    {
-        org: 'GDG Cambridge Institute of Technology',
-        location: 'Bengaluru',
-        mode: 'On-site',
-        roles: [
-            {
-                title: 'Curator',
-                start: '2025-09-01',
-                end: '2025-10-01',
-                description:
-                    'Curated developer events and speaker lineups for GDG CIT — planning sessions, coordinating logistics, and shaping event programming.',
-            },
-            {
-                title: 'Social Media Lead',
-                start: '2024-10-01',
-                end: '2025-10-01',
-                description:
-                    "Led GDG CIT's social presence for a year — content strategy, event promotion, and growing the local developer community online.",
-                tags: ['Social media'],
             },
         ],
     },
