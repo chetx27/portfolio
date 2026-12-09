@@ -4,6 +4,21 @@ import { GlitchText } from '@/components/instrument/GlitchText';
 import { MAILTO, site } from '@/content/site';
 import { useState } from 'react';
 
+const PLATFORM_CARDS = [
+    { idx: '01', label: 'GitHub', handle: 'chetx27', href: 'https://github.com/chetx27', external: true },
+    { idx: '02', label: 'LinkedIn', handle: '/in/chetx27', href: 'https://www.linkedin.com/in/chetx27/', external: true },
+    { idx: '03', label: 'Medium', handle: '@chetx27', href: 'https://medium.com/@chetx27', external: true },
+    { idx: '04', label: 'Discord', handle: '@chetx27', href: 'https://discord.com/users/chetx27', external: true },
+    {
+        idx: '05',
+        label: 'Spotify',
+        handle: 'Playlist',
+        href: 'https://open.spotify.com/user/olwfu6bl1rglx7q45fjf1b643?si=a30d15303f474047',
+        external: true,
+    },
+    { idx: '06', label: 'Direct Email', handle: 'Send mail', href: MAILTO, external: false },
+];
+
 export function Contact() {
     const [copied, setCopied] = useState(false);
     const [hoverLink, setHoverLink] = useState<string | null>(null);
@@ -22,13 +37,6 @@ export function Contact() {
         setCopied(true);
         window.setTimeout(() => setCopied(false), 1800);
     };
-
-    const contactLinks = [
-        { idx: '01', label: 'GitHub', href: 'https://github.com/chetx27', external: true },
-        { idx: '02', label: 'LinkedIn', href: 'https://www.linkedin.com/in/chetx27/', external: true },
-        { idx: '03', label: 'Medium', href: 'https://medium.com/@chetx27', external: true },
-        { idx: '04', label: 'Write an email', href: MAILTO, external: false },
-    ];
 
     return (
         <section id="contact" className="contact-chapter" aria-label="Contact">
@@ -68,11 +76,6 @@ export function Contact() {
                     <p className="contact-note">{site.contactLine}</p>
                 </div>
 
-                <div className="contact-status-pill mono-xs">
-                    <span className="status-dot" aria-hidden="true" />
-                    <span>AVAILABLE FOR NEW PROJECTS &amp; ROLES</span>
-                </div>
-
                 <button
                     type="button"
                     className="contact-email"
@@ -89,22 +92,30 @@ export function Contact() {
                     {copied ? 'Copied' : ''}
                 </p>
 
-                <nav className="contact-links-bar" aria-label="Social and email links">
-                    {contactLinks.map((item) => (
+                <nav className="contact-platforms" aria-label="All platforms and contact links">
+                    {PLATFORM_CARDS.map((item) => (
                         <a
                             key={item.label}
                             href={item.href}
                             target={item.external ? '_blank' : undefined}
                             rel={item.external ? 'noreferrer noopener' : undefined}
+                            className="platform-card"
+                            data-cursor="open"
+                            data-cursor-label="OPEN"
                             data-selbox
-                            data-sel-padx="8"
+                            data-sel-padx="6"
                             data-sel-pady="6"
                             onPointerEnter={() => setHoverLink(item.label)}
                             onPointerLeave={() => setHoverLink((prev) => (prev === item.label ? null : prev))}
                         >
-                            <span className="mono-xs">{item.idx}</span>
-                            <GlitchText text={item.label} play={hoverLink === item.label} speed={22} />
-                            <span aria-hidden="true">↗</span>
+                            <div className="platform-card-top mono-xs">
+                                <span>{item.idx}</span>
+                                <span aria-hidden="true">↗</span>
+                            </div>
+                            <strong className="platform-card-name">
+                                <GlitchText text={item.label} play={hoverLink === item.label} speed={20} />
+                            </strong>
+                            <span className="platform-card-handle mono-xs">{item.handle}</span>
                         </a>
                     ))}
                 </nav>
