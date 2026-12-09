@@ -2587,7 +2587,8 @@ img { max-width: 100%; display: block; }
     .slide-progress span.run,
     .stack-track,
     .ribbon-track,
-    .notebook-track { animation: none; }
+    .notebook-track,
+    .reel-play-pulse { animation: none; }
 }
 
 @media (max-width: 800px) {
