@@ -28,10 +28,7 @@ export function StackMarquee() {
                         <div key={dup} className="stack-group" aria-hidden={dup === 1}>
                             {STACK_ITEMS.map((item) => (
                                 <span key={`${dup}-${item}`} className="stack-item">
-                                    <span className="stack-glyph" aria-hidden="true">
-                                        ◩
-                                    </span>
-                                    <span>{item}</span>
+                                    {item}
                                 </span>
                             ))}
                         </div>
