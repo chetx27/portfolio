@@ -8,6 +8,7 @@ import { useState } from 'react';
 function shortOrg(org: string): string {
     if (org === 'GirlScript Summer of Code') return 'GSSoC';
     if (org === 'GDG Cambridge Institute of Technology') return 'GDG CIT';
+    if (org === 'Inter-Collegiate Fest') return 'Fest Lead';
     return org;
 }
 
@@ -31,7 +32,7 @@ export function Experience() {
     return (
         <section id="experience" className="chapter experience-chapter" aria-label="Experience">
             <div className="kicker">
-                <span className="kicker-box">03</span>
+                <span className="kicker-box">04</span>
                 <span>Experience</span>
             </div>
 
