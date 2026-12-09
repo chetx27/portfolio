@@ -1787,6 +1787,50 @@ img { max-width: 100%; display: block; }
     gap: 12px;
 }
 
+/* Dual Ribbon Marquee + Contact Section (00:56 - 01:02) */
+.contact-chapter {
+    background: var(--bg-01);
+    border-top: 1px solid var(--line);
+    overflow: hidden;
+}
+.ribbon-wrap {
+    padding: 36px 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+}
+.ribbon {
+    overflow: hidden;
+    white-space: nowrap;
+}
+.ribbon-track {
+    display: inline-flex;
+    width: max-content;
+    animation: stack-scroll 26s linear infinite;
+}
+.ribbon-track.is-reverse {
+    animation-direction: reverse;
+    animation-duration: 32s;
+}
+.ribbon-solid span {
+    font-weight: 900;
+    font-size: clamp(32px, 5vw, 68px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--fg);
+}
+.ribbon-outline {
+    transform: rotate(-1.2deg);
+}
+.ribbon-outline span {
+    font-weight: 900;
+    font-size: clamp(28px, 4.4vw, 60px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(237, 236, 241, 0.36);
+}
 
 .shell { width: min(100%, var(--max)); margin-inline: auto; padding-inline: var(--frame); }
 .mono, .mono-xs {
