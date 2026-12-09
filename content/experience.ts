@@ -13,6 +13,7 @@ export type ExperienceEntry = {
     roles: ExperienceRole[];
 };
 
+
 export const experience: ExperienceEntry[] = [
     {
         org: 'Samsung Innovation Campus',
@@ -24,6 +25,20 @@ export const experience: ExperienceEntry[] = [
                 description:
                     'Hands-on engineering track focused on applied algorithms, Python systems, and structured technical problem-solving.',
                 tags: ['Engineering', 'Python'],
+            },
+        ],
+    },
+    {
+        org: 'TEDxCITBengaluru',
+        location: 'Bengaluru',
+        roles: [
+            {
+                title: 'Media Team',
+                start: '2025-01-01',
+                end: '2026-11-01',
+                description:
+                    'Filming, rhythmic editing, color grading, and stage storytelling for speaker campaigns and live event visuals.',
+                tags: ['Video Editing', 'Stage Visuals', 'Color'],
             },
         ],
     },
@@ -45,33 +60,6 @@ export const experience: ExperienceEntry[] = [
                 description:
                     'Planned developer sessions, speaker programming, and community operations across campus technical events.',
                 tags: ['Community', 'Operations'],
-            },
-        ],
-    },
-    {
-        org: 'TEDxCITBengaluru',
-        location: 'Bengaluru',
-        roles: [
-            {
-                title: 'Media Team',
-                start: '2025-01-01',
-                end: null,
-                description:
-                    'Filming, rhythmic editing, color grading, and stage storytelling for speaker campaigns and live event visuals.',
-                tags: ['Video Editing', 'Stage Visuals', 'Color'],
-            },
-        ],
-    },
-    {
-        org: 'Inter-Collegiate Fest',
-        location: 'Bengaluru',
-        roles: [
-            {
-                title: 'Digital Marketing Lead',
-                start: '2025-02-01',
-                description:
-                    'Led digital marketing campaigns, promotional video edits, and cross-campus social distribution to drive event turnout.',
-                tags: ['Digital Marketing', 'Campaigns', 'Social'],
             },
         ],
     },
@@ -110,3 +98,4 @@ export const experience: ExperienceEntry[] = [
         ],
     },
 ];
+
