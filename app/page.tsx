@@ -4,6 +4,7 @@ import { EditingWork } from '@/components/instrument/EditingWork';
 import { Experience } from '@/components/instrument/Experience';
 import { Hero } from '@/components/instrument/Hero';
 import { Manifesto } from '@/components/instrument/Manifesto';
+import { MemoryNotebook } from '@/components/instrument/MemoryNotebook';
 import { Practice } from '@/components/instrument/Practice';
 import { StackMarquee } from '@/components/instrument/StackMarquee';
 import { WorkIndex } from '@/components/instrument/WorkIndex';
@@ -22,6 +23,7 @@ export default async function Page() {
             <Manifesto />
             <Practice />
             <StackMarquee />
+            <MemoryNotebook />
             <Experience />
             <About />
             <EditingWork />
