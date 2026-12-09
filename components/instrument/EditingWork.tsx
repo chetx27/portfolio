@@ -14,7 +14,7 @@ export function EditingWork() {
     return (
         <section id="editing" className="chapter editing-chapter" aria-label="Editing work">
             <div className="kicker">
-                <span className="kicker-box">07</span>
+                <span className="kicker-box">06</span>
                 <span>Other side than coding</span>
             </div>
 
@@ -26,11 +26,11 @@ export function EditingWork() {
                         work<span className="work-dot" aria-hidden="true" />
                     </h2>
                     <p className="editing-sub mono-xs">
-                        <GlitchText text="OFF THE KEYBOARD // CUTS, RHYTHM, COLOR & VISUAL STORIES" play={hoveredIndex !== null} speed={16} />
+                        <GlitchText text="OFF THE KEYBOARD // CUTS, RHYTHM, COLOR & REELS" play={hoveredIndex !== null} speed={16} />
                     </p>
                 </div>
                 <p className="lede" style={{ marginTop: 0 }}>
-                    Outside writing code and vision pipelines, I work as an editor — cutting reels, grading frames, and pacing visual stories.
+                    Outside writing code, I shape pacing, color, and rhythm — cutting reels across TEDxCITBengaluru, GDG CIT, and fest campaigns.
                 </p>
             </div>
 
@@ -45,7 +45,7 @@ export function EditingWork() {
                                 aria-pressed={selected}
                                 className={`edit-card${selected ? ' is-selected' : ''}`}
                                 data-cursor="open"
-                                data-cursor-label="PREVIEW"
+                                data-cursor-label={item.externalUrl ? 'WATCH' : 'PREVIEW'}
                                 data-selbox
                                 data-sel-padx="8"
                                 data-sel-pady="6"
@@ -85,13 +85,44 @@ export function EditingWork() {
                     <div className="edit-screen">
                         {current.videoUrl ? (
                             <video src={current.videoUrl} controls playsInline className="edit-video" />
+                        ) : current.externalUrl ? (
+                            <a
+                                href={current.externalUrl}
+                                target="_blank"
+                                rel="noreferrer noopener"
+                                className="edit-placeholder edit-reel-link"
+                                data-cursor="open"
+                                data-cursor-label="OPEN REEL"
+                            >
+                                <div className="edit-safe-frame" aria-hidden="true">
+                                    <span className="edit-rec mono-xs">
+                                        <i /> {current.index} — {current.title}
+                                    </span>
+                                    <span className="mono-xs">{'INSTAGRAM REEL // LIVE'}</span>
+                                </div>
+                                <div className="edit-waveform" aria-hidden="true">
+                                    {TIMELINE_BARS.map((height, idx) => (
+                                        <span
+                                            key={idx}
+                                            style={{
+                                                height: `${height}%`,
+                                                opacity: idx % 3 === 0 ? 0.92 : 0.44,
+                                            }}
+                                        />
+                                    ))}
+                                </div>
+                                <div className="edit-reel-cta">
+                                    <span className="edit-placeholder-note mono-xs">CLICK TO OPEN REEL ON INSTAGRAM ↗</span>
+                                    <span className="meta-badge">REEL {current.index}</span>
+                                </div>
+                            </a>
                         ) : (
                             <div className="edit-placeholder">
                                 <div className="edit-safe-frame" aria-hidden="true">
                                     <span className="edit-rec mono-xs">
                                         <i /> {current.index} — {current.title}
                                     </span>
-                                    <span className="mono-xs">{'16:9 // TIMELINE READY'}</span>
+                                    <span className="mono-xs">{'16:9 // 9:16 READY'}</span>
                                 </div>
                                 <div className="edit-waveform" aria-hidden="true">
                                     {TIMELINE_BARS.map((height, idx) => (
@@ -105,9 +136,7 @@ export function EditingWork() {
                                     ))}
                                 </div>
                                 <p className="edit-placeholder-note mono-xs">
-                                    {current.status === 'ACTIVE'
-                                        ? 'TEDxCITBengaluru media & stage edits — attach reel URL when ready'
-                                        : 'Slot reserved for your upcoming edit reel / MP4 link'}
+                                    Slot reserved for upcoming GDG, TEDx &amp; fest reel links
                                 </p>
                             </div>
                         )}
@@ -128,7 +157,7 @@ export function EditingWork() {
                                 data-sel-padx="6"
                                 data-sel-pady="4"
                             >
-                                <span>Watch edit ↗</span>
+                                <span>Watch reel ↗</span>
                             </a>
                         ) : null}
                     </div>
