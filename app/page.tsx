@@ -5,6 +5,7 @@ import { Experience } from '@/components/instrument/Experience';
 import { Hero } from '@/components/instrument/Hero';
 import { Manifesto } from '@/components/instrument/Manifesto';
 import { Practice } from '@/components/instrument/Practice';
+import { StackMarquee } from '@/components/instrument/StackMarquee';
 import { WorkIndex } from '@/components/instrument/WorkIndex';
 import { Writing } from '@/components/instrument/Writing';
 import { getMediumPosts } from '@/lib/medium';
@@ -18,9 +19,10 @@ export default async function Page() {
         <>
             <Hero />
             <WorkIndex />
-            <Experience />
             <Manifesto />
             <Practice />
+            <StackMarquee />
+            <Experience />
             <About />
             <EditingWork />
             <Writing posts={posts} />

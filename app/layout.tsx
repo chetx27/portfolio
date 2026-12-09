@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
-import { Footer } from '@/components/instrument/Footer';
 import { CursorTracer } from '@/components/instrument/CursorTracer';
+import { Footer } from '@/components/instrument/Footer';
 import { GridOverlay } from '@/components/instrument/GridOverlay';
 import { Header } from '@/components/instrument/Header';
 import { SmoothScroll } from '@/components/instrument/SmoothScroll';
