@@ -2369,18 +2369,70 @@ img { max-width: 100%; display: block; }
     gap: 6px;
     margin-top: 10px;
 }
-.exp-window-nav {
-    display: flex;
-    gap: 10px;
+.exp-posts-col {
+    position: sticky;
+    top: 88px;
 }
-.exp-window-nav button {
-    padding: 4px 10px;
-    border: 1px solid var(--line);
+.exp-posts-label {
+    margin: 0 0 14px;
+    color: var(--fg-dim);
+    letter-spacing: 0.14em;
+}
+.exp-posts-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.linkedin-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--hud-line);
+    background: #0a0612;
+    overflow: hidden;
+    transition: border-color 0.25s var(--ease), transform 0.28s var(--ease);
+}
+.linkedin-card:hover,
+.linkedin-card:focus-visible {
+    border-color: var(--lavender);
+    transform: translateY(-4px);
+}
+.linkedin-card-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #100c18;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+}
+.linkedin-card-media img {
+    object-fit: cover;
+    transition: transform 0.55s var(--ease);
+}
+.linkedin-card:hover .linkedin-card-media img {
+    transform: scale(1.04);
+}
+.linkedin-card-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.linkedin-card-body h4 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+}
+.linkedin-card-body p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
     color: var(--fg-2);
 }
-.exp-window-nav button:hover {
-    border-color: var(--lavender);
-    color: var(--fg);
+.linkedin-card-cta {
+    margin-top: 6px;
+    color: var(--lavender);
+    font-size: 11px;
 }
 
 /* Editing work ("Other side than coding") */
