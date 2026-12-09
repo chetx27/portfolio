@@ -41,11 +41,12 @@ const SERVICES: ServiceRow[] = [
     {
         num: '03',
         title: 'VIDEO EDITING & REELS',
-        description: 'Beat-synced cuts, stage storytelling, pacing, and color grading — including TEDxCITBengaluru Media Team.',
+        description: 'Beat-synced cuts, stage storytelling, pacing, and color grading across TEDxCITBengaluru and fest reels.',
         tags: 'TEDX MEDIA TEAM, PACING, COLOR GRADE, REELS',
         href: '#editing',
-        previewTitle: 'TEDx & Event Cuts',
+        previewTitle: 'TEDx & Fest Cuts',
         previewSubtitle: 'PACING · COLOR · 24 FPS REELS',
+        image: '/memories/01-chiguru.webp',
         tone: '#1e1330',
     },
     {
@@ -56,17 +57,19 @@ const SERVICES: ServiceRow[] = [
         href: '#experience',
         previewTitle: 'GDG CIT Media',
         previewSubtitle: 'CONTENT LEAD · SPEAKER STORIES',
+        image: '/memories/06-gdg-team.webp',
         tone: '#101828',
     },
     {
         num: '05',
-        title: 'DIGITAL MARKETING & FESTS',
-        description: 'Launch campaigns, social growth funnels, and cross-campus promotion as Inter-Collegiate Fest Digital Marketing Lead.',
-        tags: 'FEST CAMPAIGNS, LAUNCH REELS, GROWTH',
-        href: '#experience',
-        previewTitle: 'Fest Campaigns',
-        previewSubtitle: 'DIGITAL MARKETING · REACH & TURNOUT',
-        tone: '#211426',
+        title: 'UI/UX & INTERACTIVE MOTION',
+        description: 'High-craft web interfaces, scroll choreography, and responsive design systems across desktop and mobile.',
+        tags: 'FIGMA, GSAP, LENIS, CSS MOTION',
+        href: '#work',
+        previewTitle: 'tarang4all',
+        previewSubtitle: 'SIGNAL DASHBOARD · UI SYSTEM',
+        image: '/projects/long/tarang4all.png',
+        tone: '#1b1428',
     },
 ];
 
@@ -87,7 +90,7 @@ export function Practice() {
                     </h2>
                 </div>
                 <p className="practice-lede">
-                    Web development, AI pipelines, and media direction — everything I build, edit, and ship across engineering and creative teams.
+                    AI, Web3, full stack engineering, and media direction — everything I build, edit, and ship across tech and creative teams.
                 </p>
             </div>
 
