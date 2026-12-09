@@ -2419,7 +2419,7 @@ img { max-width: 100%; display: block; }
     font-size: 11px;
 }
 
-/* Editing work ("Other side than coding") */
+/* Editing Work — Animated Vertical Reel Showcase */
 .editing-chapter {
     background: var(--bg-02);
 }
@@ -2433,6 +2433,54 @@ img { max-width: 100%; display: block; }
 .editing-sub {
     margin: 16px 0 0;
     color: var(--lavender);
+}
+.reel-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+.reel-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    background: rgba(16, 12, 24, 0.6);
+    overflow: hidden;
+    transition: border-color 0.25s var(--ease), transform 0.35s var(--ease);
+}
+.reel-card:hover,
+.reel-card.is-hot {
+    border-color: var(--lavender);
+    transform: translateY(-6px);
+}
+.reel-frame {
+    position: relative;
+    aspect-ratio: 9 / 14;
+    background: #07050c;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+}
+.reel-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.reel-cover-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+.reel-cover-link img {
+    object-fit: cover;
+    filter: saturate(0.85) contrast(1.06);
+    transition: transform 0.65s var(--ease), filter 0.35s var(--ease);
+}
+.reel-card:hover .reel-cover-link img {
+    transform: scale(1.06);
+    filter: saturate(1.05) contrast(1.1);
 }
 @media (prefers-reduced-motion: reduce) {
     .hero-pin { height: 100svh; }
