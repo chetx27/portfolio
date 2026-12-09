@@ -2291,17 +2291,54 @@ img { max-width: 100%; display: block; }
 .selbox-float.is-on { opacity: 1; }
 .selbox-float span { white-space: nowrap; }
 
-/* Experience + Interactive Window */
+/* Experience Timeline + LinkedIn Highlight Cards */
 .experience-chapter {
     background: var(--bg-01);
 }
 .exp-head {
     margin-top: 18px;
 }
-    margin-top: 16px;
+.exp-grid-clean {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 36px 48px;
+    margin-top: 40px;
+    align-items: start;
+}
+.exp-timeline {
     display: flex;
     flex-direction: column;
+    border-bottom: 1px solid var(--line);
+}
+.exp-entry-card {
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+}
+.exp-entry-head {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
     gap: 14px;
+    align-items: start;
+}
+.exp-entry-title h3 {
+    margin: 0;
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+}
+.exp-entry-title .mono-xs {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+    color: var(--fg-dim);
+}
+.exp-roles-stack {
+    margin-top: 14px;
+    padding-left: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 .exp-role-detail {
     padding: 12px 14px;
@@ -2331,6 +2368,7 @@ img { max-width: 100%; display: block; }
     flex-wrap: wrap;
     gap: 6px;
     margin-top: 10px;
+}
 .exp-window-nav {
     display: flex;
     gap: 10px;
