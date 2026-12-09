@@ -295,6 +295,11 @@ img { max-width: 100%; display: block; }
 .hero-intro .stage-name { mix-blend-mode: normal; }
 .hero-intro .im { margin: 0 0 6px; }
 .hero-intro .stage-name { font-size: clamp(76px, 12.6vw, 188px); }
+.hero-role {
+    margin: 14px 0 0;
+    color: var(--fg);
+    letter-spacing: 0.14em;
+}
 .hero-next { opacity: 0; font-size: clamp(40px, 6.6vw, 104px); }
 .hero-dock {
     position: absolute;
