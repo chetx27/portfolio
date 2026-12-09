@@ -8,7 +8,7 @@ export type EditingItem = {
     tools: string[];
     spec: string;
     description: string;
-    status: 'ACTIVE' | 'AWAITING REEL';
+    status: 'LIVE REEL' | 'AWAITING REEL';
     videoUrl?: string;
     externalUrl?: string;
 };
@@ -16,41 +16,43 @@ export type EditingItem = {
 export const editingWork: EditingItem[] = [
     {
         index: '01',
-        slug: 'tedx-cit-media',
-        title: 'TEDxCITBengaluru Media',
-        category: 'Stage & Event Visuals',
-        year: '2025 — Present',
-        role: 'Media Team — Filming, editing & stage storytelling',
-        tools: ['Pacing & Cuts', 'Color Grade', 'Stage Reels', 'Social Edits'],
-        spec: '24 FPS // EVENT CUT',
+        slug: 'stage-event-reel-01',
+        title: 'Event & Stage Visuals — Cut 01',
+        category: 'Instagram Reel // Stage & Media',
+        year: '2025',
+        role: 'Editor & Visual Storyteller — Filming, pacing & stage cuts',
+        tools: ['Pacing & Cuts', 'Color Grade', 'Stage Reels', 'Sound Sync'],
+        spec: 'REEL 01 // IG CUT',
         description:
-            'Producing visual content and media assets for TEDxCITBengaluru — filming, cutting, and shaping how speaker ideas land both on stage and online.',
-        status: 'ACTIVE',
+            'High-energy visual reel combining tight beat cuts, framing, and stage momentum for live event storytelling.',
+        status: 'LIVE REEL',
+        externalUrl: 'https://www.instagram.com/reel/DIG1KnJzXNP/?evlk=MXMya3VrZHFsNTZiZw==',
     },
     {
         index: '02',
-        slug: 'motion-rhythm-cuts',
-        title: 'Rhythm & Motion Edits',
-        category: 'Short-Form / Velocity Cuts',
-        year: '2026',
-        role: 'Video Editor — Beat-synced cuts & kinetic typography',
-        tools: ['Beat Sync', 'Speed Ramps', 'Sound Design', 'Transitions'],
-        spec: 'SLOT 02 // READY FOR REEL',
+        slug: 'rhythm-motion-reel-02',
+        title: 'Rhythm & Motion Edit — Cut 02',
+        category: 'Instagram Reel // Velocity Cut',
+        year: '2025',
+        role: 'Video Editor — Beat-synced transitions & kinetic pacing',
+        tools: ['Beat Sync', 'Speed Ramps', 'Transitions', 'Audio Mix'],
+        spec: 'REEL 02 // VELOCITY CUT',
         description:
-            'Fast-paced edits built around audio transients, clean typography, and tight rhythmic transitions. Ready to mount your next edit link or MP4 reel.',
-        status: 'AWAITING REEL',
+            'Fast-paced social reel engineered around audio transients, crisp visual rhythm, and clean transition flow.',
+        status: 'LIVE REEL',
+        externalUrl: 'https://www.instagram.com/reel/DfCqHP4pVUH/?cnvx=dDYybHI4NXU5cGh1',
     },
     {
         index: '03',
-        slug: 'visual-story-grades',
-        title: 'Visual Essays & Grades',
-        category: 'Atmosphere & Color',
+        slug: 'more-reels-slot',
+        title: 'GDG, TEDx & Fest Cuts — More Soon',
+        category: 'Upcoming Drops // Campaign & Event Reels',
         year: '2026',
-        role: 'Editor & Colorist — Narrative pacing & look development',
-        tools: ['Color Grading', 'Narrative Cut', 'Audio Mix', '16:9 / 9:16'],
-        spec: 'SLOT 03 // READY FOR REEL',
+        role: 'Media Content Lead & Digital Marketing Lead',
+        tools: ['GDG CIT', 'TEDxCITBengaluru', 'Fest Campaigns', '16:9 / 9:16'],
+        spec: 'SLOT 03 // READY FOR NEXT LINKS',
         description:
-            'Slower, mood-driven cuts focused on framing, sound texture, and tonal consistency. Drop your reel URL or video file into content/editing.ts to play inline.',
+            'Reserved slot for upcoming GDG, TEDx, and inter-collegiate fest campaign edits as additional reel links are added.',
         status: 'AWAITING REEL',
     },
 ];
