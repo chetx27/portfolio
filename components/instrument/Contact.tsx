@@ -55,7 +55,7 @@ export function Contact() {
 
             <div className="chapter contact-inner">
                 <div className="kicker">
-                    <span className="kicker-box">08</span>
+                    <span className="kicker-box">09</span>
                     <span>Contact</span>
                 </div>
 

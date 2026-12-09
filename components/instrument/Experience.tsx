@@ -32,7 +32,7 @@ export function Experience() {
     return (
         <section id="experience" className="chapter experience-chapter" aria-label="Experience">
             <div className="kicker">
-                <span className="kicker-box">04</span>
+                <span className="kicker-box">05</span>
                 <span>Experience</span>
             </div>
 

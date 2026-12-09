@@ -6,11 +6,12 @@ import { useEffect } from 'react';
 const LINKS = [
     { label: 'Work', href: '/#work', index: '02' },
     { label: 'What I do', href: '/#practice', index: '03' },
-    { label: 'Experience', href: '/#experience', index: '04' },
-    { label: 'About', href: '/#about', index: '05' },
-    { label: 'Editing', href: '/#editing', index: '06' },
-    { label: 'Writing', href: '/#writing', index: '07' },
-    { label: 'Contact', href: '/#contact', index: '08' },
+    { label: 'Notebook', href: '/#notebook', index: '04' },
+    { label: 'Experience', href: '/#experience', index: '05' },
+    { label: 'About', href: '/#about', index: '06' },
+    { label: 'Editing', href: '/#editing', index: '07' },
+    { label: 'Writing', href: '/#writing', index: '08' },
+    { label: 'Contact', href: '/#contact', index: '09' },
 ];
 
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {

@@ -4,7 +4,7 @@ export function Writing({ posts }: { posts: Post[] }) {
     return (
         <section id="writing" className="chapter">
             <div className="kicker">
-                <span className="kicker-box">07</span>
+                <span className="kicker-box">08</span>
                 <span>Writing</span>
             </div>
             <h2 className="display">Writing</h2>

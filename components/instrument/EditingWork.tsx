@@ -14,7 +14,7 @@ export function EditingWork() {
     return (
         <section id="editing" className="chapter editing-chapter" aria-label="Editing work">
             <div className="kicker">
-                <span className="kicker-box">06</span>
+                <span className="kicker-box">07</span>
                 <span>Other side than coding</span>
             </div>
 

@@ -59,7 +59,7 @@ export function About() {
     return (
         <section id="about" className="chapter about-chapter" aria-label="About">
             <div className="kicker">
-                <span className="kicker-box">05</span>
+                <span className="kicker-box">06</span>
                 <span>About</span>
             </div>
 
