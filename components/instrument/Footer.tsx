@@ -16,27 +16,7 @@ type Particle = {
 export function Footer() {
     const wrapRef = useRef<HTMLDivElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
-    const [clock, setClock] = useState('BLR --:--');
     const [reduced, setReduced] = useState(false);
-
-    useEffect(() => {
-        const updateClock = () => {
-            try {
-                const formatted = new Intl.DateTimeFormat('en-IN', {
-                    timeZone: 'Asia/Kolkata',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    hour12: false,
-                }).format(new Date());
-                setClock(`BLR ${formatted}`);
-            } catch {
-                setClock('BLR IST');
-            }
-        };
-        updateClock();
-        const timer = window.setInterval(updateClock, 30000);
-        return () => window.clearInterval(timer);
-    }, []);
 
     useEffect(() => {
         const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -61,8 +41,8 @@ export function Footer() {
         const mouse = { x: -9999, y: -9999, active: false };
 
         const buildParticles = () => {
-            const width = Math.max(320, Math.floor(wrap.clientWidth));
-            const height = Math.max(120, Math.floor(width * 0.145));
+            const width = Math.max(280, Math.floor(wrap.clientWidth));
+            const height = Math.max(100, Math.floor(width * 0.145));
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = width * dpr;
             canvas.height = height * dpr;
@@ -75,7 +55,7 @@ export function Footer() {
             const octx = off.getContext('2d');
             if (!octx) return;
 
-            const fontSize = Math.floor(width * 0.128);
+            const fontSize = Math.floor(width * 0.125);
             octx.fillStyle = '#edecf1';
             octx.font = `900 ${fontSize}px Satoshi, Geist, sans-serif`;
             octx.textBaseline = 'middle';
@@ -83,22 +63,21 @@ export function Footer() {
             const text = 'CHETHANA G';
             octx.fillText(text, width * 0.485, height * 0.54);
 
-            // Measure square dot position right after text
             const metrics = octx.measureText(text);
-            const dotSize = Math.max(8, Math.round(fontSize * 0.14));
+            const dotSize = Math.max(7, Math.round(fontSize * 0.14));
             const dotX = width * 0.485 + metrics.width / 2 + dotSize * 0.45;
             const dotY = height * 0.54 + fontSize * 0.22;
 
             const img = octx.getImageData(0, 0, width, height).data;
-            const step = width < 640 ? 4 : 5;
+            const step = width < 640 ? 3 : 5;
             const next: Particle[] = [];
 
             for (let y = 0; y < height; y += step) {
                 for (let x = 0; x < width; x += step) {
                     const alpha = img[(y * width + x) * 4 + 3];
                     if (alpha > 120) {
-                        const scatterX = (Math.random() - 0.5) * width * 0.55;
-                        const scatterY = (Math.random() - 0.5) * height * 1.8;
+                        const scatterX = (Math.random() - 0.5) * width * 0.5;
+                        const scatterY = (Math.random() - 0.5) * height * 1.6;
                         next.push({
                             tx: x,
                             ty: y,
@@ -106,14 +85,13 @@ export function Footer() {
                             y: y + scatterY,
                             vx: 0,
                             vy: 0,
-                            size: width < 640 ? 2.2 : 2.8,
+                            size: width < 640 ? 2 : 2.8,
                             accent: false,
                         });
                     }
                 }
             }
 
-            // Lavender square accent dot
             for (let dy = 0; dy < dotSize; dy += step) {
                 for (let dx = 0; dx < dotSize; dx += step) {
                     const px = Math.round(dotX + dx);
@@ -121,11 +99,11 @@ export function Footer() {
                     next.push({
                         tx: px,
                         ty: py,
-                        x: px + (Math.random() - 0.5) * 160,
-                        y: py + (Math.random() - 0.5) * 160,
+                        x: px + (Math.random() - 0.5) * 140,
+                        y: py + (Math.random() - 0.5) * 140,
                         vx: 0,
                         vy: 0,
-                        size: width < 640 ? 2.4 : 3.1,
+                        size: width < 640 ? 2.2 : 3.1,
                         accent: true,
                     });
                 }
@@ -208,7 +186,6 @@ export function Footer() {
     return (
         <footer className="signature-footer">
             <div ref={wrapRef} className="signature-stage">
-                <span className="kicker-box signature-badge mono-xs">CG</span>
                 {reduced ? (
                     <p className="signature-fallback">
                         CHETHANA G<span className="work-dot" aria-hidden="true" />
@@ -225,7 +202,6 @@ export function Footer() {
 
             <div className="site-footer">
                 <p>© 2026 Chethana G.</p>
-                <span>{clock}</span>
                 <a href="#identity" data-selbox data-sel-padx="6" data-sel-pady="4">
                     Back to top ↑
                 </a>
