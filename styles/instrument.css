@@ -1758,6 +1758,62 @@ img { max-width: 100%; display: block; }
     mask-image: linear-gradient(#000 0%, transparent 45%);
     pointer-events: none;
 }
+.notebook-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(4, 3, 8, 0.84);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+.notebook-dialog {
+    width: min(100%, 820px);
+    border: 1px solid var(--hud-line);
+    background: #0a0612;
+    box-shadow: 0 32px 96px rgba(0, 0, 0, 0.72);
+}
+.notebook-dialog-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: #050309;
+    border-bottom: 1px solid var(--line);
+}
+.notebook-dialog-media img {
+    object-fit: contain;
+}
+.notebook-dialog-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 18px 20px;
+}
+.notebook-dialog-foot h4 {
+    margin: 6px 0 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--fg);
+}
+.notebook-dialog-foot p {
+    margin: 8px 0 0;
+    max-width: 54ch;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--fg-2);
+}
+.notebook-dialog-foot .exp-window-nav button {
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    color: var(--fg);
+    cursor: pointer;
+}
+.notebook-dialog-foot .exp-window-nav button:hover {
+    border-color: var(--lavender);
+}
 
 /* About Section with Kinetic Reel + Bio Pills + Framed Portrait (00:44 - 00:55) */
 .about-chapter {
