@@ -93,9 +93,17 @@ img { max-width: 100%; display: block; }
 .hud-top { top: 0; height: 64px; }
 .hud-bottom {
     bottom: 0;
-    height: 48px;
-    color: var(--fg-2);
-    gap: 16px;
+    height: 18px;
+    padding: 0;
+    pointer-events: none;
+}
+.hud-progress-only .hud-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: rgba(237, 236, 241, 0.14);
 }
 .mark {
     font-family: Satoshi, 'Helvetica Neue', Arial, sans-serif;
