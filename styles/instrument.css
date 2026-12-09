@@ -1831,6 +1831,85 @@ img { max-width: 100%; display: block; }
     color: transparent;
     -webkit-text-stroke: 1px rgba(237, 236, 241, 0.36);
 }
+.contact-inner {
+    padding-top: 48px;
+}
+.contact-head {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 28px;
+    align-items: end;
+    margin-top: 24px;
+}
+.contact-display {
+    margin: 0;
+    font-weight: 900;
+    font-size: clamp(48px, 7.8vw, 118px);
+    line-height: 0.86;
+    letter-spacing: -0.05em;
+}
+.contact-note {
+    margin: 0 0 8px;
+    max-width: 34ch;
+    color: var(--fg-dim);
+    font-size: 14px;
+    line-height: 1.5;
+}
+.contact-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 36px;
+    padding: 5px 10px;
+    border: 1px solid var(--hud-line);
+    color: var(--fg);
+    font-size: 10px;
+}
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--lavender);
+    display: inline-block;
+}
+.contact-email {
+    display: block;
+    margin-top: 18px;
+    padding: 4px 0;
+    font-weight: 900;
+    font-size: clamp(24px, 4.4vw, 64px);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    text-transform: lowercase;
+    color: var(--fg);
+    text-align: left;
+    word-break: break-word;
+    transition: color 0.2s linear;
+}
+.contact-email:hover { color: var(--lavender); }
+.contact-links-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.contact-links-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 4px;
+    color: var(--fg-2);
+    transition: color 0.2s linear;
+}
+.contact-links-bar a:hover { color: var(--fg); }
+
 
 .shell { width: min(100%, var(--max)); margin-inline: auto; padding-inline: var(--frame); }
 .mono, .mono-xs {
