@@ -13,6 +13,14 @@ export type ExperienceEntry = {
     roles: ExperienceRole[];
 };
 
+export type LinkedInHighlight = {
+    index: string;
+    title: string;
+    org: string;
+    summary: string;
+    image: string;
+    url: string;
+};
 
 export const experience: ExperienceEntry[] = [
     {
@@ -99,3 +107,21 @@ export const experience: ExperienceEntry[] = [
     },
 ];
 
+export const linkedInHighlights: LinkedInHighlight[] = [
+    {
+        index: '01',
+        title: 'Leading Media & Community at GDG CIT',
+        org: 'GDG CIT // LINKEDIN POST',
+        summary: 'Sharing the journey as Media Content Lead and Event Lead — building developer culture and event storytelling on campus.',
+        image: '/memories/06-gdg-team.webp',
+        url: 'https://lnkd.in/p/dPFkPTcD',
+    },
+    {
+        index: '02',
+        title: 'Shipping at ETHMumbai Hackathon',
+        org: 'ETHMUMBAI // LINKEDIN POST',
+        summary: 'Reflections from building Web3 prototypes live on the hackathon floor in Mumbai alongside fellow hackers.',
+        image: '/memories/02-ethmumbai-team.webp',
+        url: 'https://lnkd.in/p/dg38rbZB',
+    },
+];
