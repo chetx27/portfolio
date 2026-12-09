@@ -1430,6 +1430,94 @@ img { max-width: 100%; display: block; }
     color: rgba(11, 9, 17, 0.78);
 }
 
+/* What I Do — Interactive Hover Invert + Floating Card (00:30 - 00:41) */
+.practice-chapter {
+    background: var(--bg-01);
+}
+.practice-head {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 32px;
+    align-items: end;
+}
+.practice-lede {
+    margin: 0 0 8px;
+    max-width: 38ch;
+    color: var(--fg-dim);
+    font-size: 14px;
+    line-height: 1.5;
+}
+.practice-list {
+    margin-top: 48px;
+    border-bottom: 1px solid var(--line);
+}
+.service-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 72px 1.15fr 1fr 48px;
+    gap: 24px;
+    align-items: center;
+    padding: 28px 18px;
+    border-top: 1px solid var(--line);
+    color: var(--fg);
+    background: transparent;
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.service-row.is-active,
+.service-row:hover,
+.service-row:focus-visible {
+    background: var(--canvas);
+    color: var(--ink);
+}
+.service-num {
+    color: var(--fg-dim);
+}
+.service-row.is-active .service-num,
+.service-row:hover .service-num,
+.service-row:focus-visible .service-num {
+    color: rgba(11, 9, 17, 0.6);
+}
+.service-title {
+    margin: 0;
+    font-weight: 900;
+    font-size: clamp(26px, 3.2vw, 48px);
+    letter-spacing: -0.04em;
+    line-height: 0.96;
+}
+.service-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.service-meta p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--fg-2);
+}
+.service-tags {
+    color: var(--fg-dim);
+    font-size: 10px;
+}
+.service-row.is-active .service-meta p,
+.service-row:hover .service-meta p,
+.service-row:focus-visible .service-meta p {
+    color: rgba(11, 9, 17, 0.78);
+}
+.service-row.is-active .service-tags,
+.service-row:hover .service-tags,
+.service-row:focus-visible .service-tags {
+    color: rgba(11, 9, 17, 0.56);
+}
+.service-arrow {
+    font-size: 26px;
+    text-align: right;
+    transition: transform 0.25s var(--ease);
+}
+.service-row.is-active .service-arrow,
+.service-row:hover .service-arrow {
+    transform: translate(3px, -3px);
+}
 
 .shell { width: min(100%, var(--max)); margin-inline: auto; padding-inline: var(--frame); }
 .mono, .mono-xs {
