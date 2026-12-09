@@ -7,12 +7,12 @@ import { useEffect, useRef, useState } from 'react';
 const REEL_ITEMS = ['AI SYSTEMS', 'WEB3 APPS', 'VISUAL STORIES'] as const;
 
 const DISCIPLINES = [
-    'FULL-STACK WEB DEV',
+    'FULL STACK WEB DEV',
     'AI & COMPUTER VISION',
-    'INTERACTIVE MOTION UI',
+    'WEB3 & SMART CONTRACTS',
     'VIDEO EDITING & REELS',
     'MEDIA & CONTENT LEAD',
-    'DIGITAL MARKETING',
+    'INTERACTIVE MOTION UI',
 ];
 
 const TOOL_CHIPS = [
@@ -86,12 +86,12 @@ export function About() {
                     </div>
 
                     <p className="about-narrative">
-                        I work as a <span className="bio-pill">builder &amp; developer</span> and{' '}
-                        <span className="bio-pill">aspiring tech engineer</span>, focused on{' '}
+                        I work across <span className="bio-pill">AI / Web3</span> and{' '}
+                        <span className="bio-pill">full stack dev</span>, focused on{' '}
                         <span className="bio-pill">AI &amp; Machine Learning</span> at Cambridge Institute of Technology (CIT).
-                        Beyond writing code, I shape <span className="bio-pill">visual stories</span> as Media Content Lead at GDG
-                        CIT, on the TEDxCITBengaluru Media Team, and as Inter-Collegiate Fest Digital Marketing Lead — building
-                        systems and edits that <span className="bio-pill">feel effortless</span>.
+                        Beyond writing code, I direct <span className="bio-pill">visual stories</span> as Media Content Lead at GDG
+                        CIT and on the TEDxCITBengaluru Media Team — building systems and edits that{' '}
+                        <span className="bio-pill">feel effortless</span>.
                     </p>
 
                     <div className="about-columns">
