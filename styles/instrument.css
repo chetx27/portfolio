@@ -2302,7 +2302,8 @@ img { max-width: 100%; display: block; }
     border: 1px solid rgba(233, 230, 239, 0.85);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.15s linear, transform 0.18s var(--ease), width 0.18s var(--ease), height 0.18s var(--ease);
+    will-change: transform, width, height, opacity;
+    transition: opacity 0.16s linear, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), width 0.24s cubic-bezier(0.22, 1, 0.36, 1), height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .selbox-float.is-on { opacity: 1; }
 .selbox-float span { white-space: nowrap; }
