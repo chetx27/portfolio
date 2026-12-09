@@ -1338,6 +1338,98 @@ img { max-width: 100%; display: block; }
     border: 1px solid var(--lavender);
     background: rgba(180, 161, 251, 0.16);
 }
+.m-wipe {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: var(--canvas);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--frame);
+    text-align: center;
+}
+.m-wipe-ghosts {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    pointer-events: none;
+    user-select: none;
+}
+.m-wipe-ghosts span {
+    font-weight: 900;
+    font-size: clamp(26px, 4.4vw, 66px);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(11, 9, 17, 0.14);
+}
+.m-wipe-ghosts span.is-solid {
+    color: rgba(11, 9, 17, 0.08);
+    -webkit-text-stroke: 0;
+}
+.m-wipe-final {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.m-make-it {
+    margin: 0 0 6px;
+    font-weight: 800;
+    font-size: clamp(24px, 3vw, 44px);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+}
+.m-good {
+    margin: 0;
+    font-weight: 900;
+    font-size: clamp(82px, 14vw, 200px);
+    line-height: 0.84;
+    letter-spacing: -0.06em;
+    color: var(--ink);
+}
+.m-good-dot {
+    display: inline-block;
+    width: 0.14em;
+    height: 0.14em;
+    margin-left: 0.06em;
+    background: var(--lavender);
+    vertical-align: 0.12em;
+}
+.m-squiggle {
+    width: clamp(220px, 34vw, 420px);
+    height: auto;
+    margin-top: 8px;
+}
+.manifesto-static {
+    background: var(--canvas);
+    color: var(--ink);
+}
+.manifesto-static-body {
+    margin-top: 40px;
+}
+.manifesto-counter { color: rgba(11, 9, 17, 0.6); }
+.manifesto-big {
+    margin: 14px 0 0;
+    font-weight: 900;
+    font-size: clamp(44px, 7vw, 108px);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+}
+.manifesto-sub {
+    margin: 20px 0 0;
+    font-size: 20px;
+    color: rgba(11, 9, 17, 0.78);
+}
+
 
 .shell { width: min(100%, var(--max)); margin-inline: auto; padding-inline: var(--frame); }
 .mono, .mono-xs {
