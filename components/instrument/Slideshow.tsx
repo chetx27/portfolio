@@ -6,37 +6,37 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
-const HOLD = 2200;
+const HOLD = 2400;
 
 const PIPELINE_COLUMNS = [
     {
-        role: '01 // INPUT',
-        name: 'WEBCAM\nFEED',
-        spec: '60 FPS · OPENCV',
+        role: '01 // CAPTURE',
+        name: 'WEBCAM\nFRAME',
+        spec: 'OPENCV VIDEO LOOP',
         bg: '#f2f1ed',
         fg: '#0b0911',
         muted: 'rgba(11, 9, 17, 0.58)',
     },
     {
         role: '02 // TRACKING',
-        name: 'HAND\nMESH',
-        spec: '21 LANDMARKS',
+        name: '21-POINT\nLANDMARKS',
+        spec: 'MEDIAPIPE HANDS',
         bg: '#0b0911',
         fg: '#edecf1',
         muted: 'rgba(237, 236, 241, 0.58)',
     },
     {
-        role: '03 // ENGINE',
-        name: 'GESTURE\nSTATE',
-        spec: '<20MS LATENCY',
+        role: '03 // MAPPING',
+        name: 'GESTURE\nCLASSIFIER',
+        spec: 'INTENT FILTERING',
         bg: '#1c1826',
         fg: '#edecf1',
         muted: 'rgba(237, 236, 241, 0.58)',
     },
     {
-        role: '04 // OUTPUT',
-        name: 'DESKTOP\nCONTROL',
-        spec: 'NO EXTRA HW',
+        role: '04 // ACTION',
+        name: 'OS\nCONTROL',
+        spec: 'POINTER · CLICK · SCROLL',
         bg: '#b4a1fb',
         fg: '#0b0911',
         muted: 'rgba(11, 9, 17, 0.65)',
@@ -44,11 +44,13 @@ const PIPELINE_COLUMNS = [
 ];
 
 const GESTURE_MAP = [
-    { gesture: 'Point', action: 'Cursor tracking', detail: 'Index tip smooth-mapped to screen' },
-    { gesture: 'Pinch', action: 'Primary click', detail: 'Thumb-index threshold debounce' },
-    { gesture: 'Two-finger', action: 'Scroll & drag', detail: 'Vertical velocity inertia' },
-    { gesture: 'Open palm', action: 'Clutch pause', detail: 'Safe neutral hold state' },
+    { gesture: 'Point', action: 'Cursor tracking', detail: 'Index tip smooth-mapped to desktop pointer' },
+    { gesture: 'Pinch', action: 'Primary click', detail: 'Thumb-index contact threshold trigger' },
+    { gesture: 'Two-finger', action: 'Scroll & drag', detail: 'Continuous vertical scroll control' },
+    { gesture: 'Open palm', action: 'Neutral clutch', detail: 'Pauses tracking to prevent accidental input' },
 ];
+
+const SLIDE_LABELS = ['Vision Pipeline', 'Architecture Split', 'Gesture Bindings', 'System Visual'];
 
 export function Slideshow({
     project,
@@ -69,13 +71,6 @@ export function Slideshow({
     const [narrow, setNarrow] = useState(false);
     const [size, setSize] = useState({ w: 0, h: 0 });
     const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-
-    const slideLabels = [
-        `${project.title} / Overview`,
-        `${project.title} / Pipeline`,
-        `${project.title} / Gestures`,
-        `${project.title} / System`,
-    ];
 
     useEffect(() => {
         const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -99,9 +94,9 @@ export function Slideshow({
 
     useEffect(() => {
         if (reduce || !playing || !visible) return;
-        const timer = window.setTimeout(() => setIndex((value) => (value + 1) % slideLabels.length), HOLD);
+        const timer = window.setTimeout(() => setIndex((value) => (value + 1) % SLIDE_LABELS.length), HOLD);
         return () => window.clearTimeout(timer);
-    }, [index, playing, visible, reduce, slideLabels.length]);
+    }, [index, playing, visible, reduce]);
 
     const measure = () => {
         const rect = frame.current?.getBoundingClientRect();
@@ -152,17 +147,17 @@ export function Slideshow({
                         setTilt({ rx: 0, ry: 0 });
                     }}
                     onClick={(event) => {
-                        if ((event.target as HTMLElement | null)?.closest('button')) return;
+                        if ((event.target as HTMLElement | null)?.closest('button, a')) return;
                         router.push(`/work/${project.slug}`);
                     }}
                     onKeyDown={(event) => {
                         if (event.key === 'ArrowRight') {
                             event.preventDefault();
-                            setIndex((v) => (v + 1) % slideLabels.length);
+                            setIndex((v) => (v + 1) % SLIDE_LABELS.length);
                         }
                         if (event.key === 'ArrowLeft') {
                             event.preventDefault();
-                            setIndex((v) => (v - 1 + slideLabels.length) % slideLabels.length);
+                            setIndex((v) => (v - 1 + SLIDE_LABELS.length) % SLIDE_LABELS.length);
                         }
                         if (event.key === 'Enter') {
                             router.push(`/work/${project.slug}`);
@@ -170,18 +165,58 @@ export function Slideshow({
                     }}
                 >
                     <div className="slide-viewport">
-                        {/* Slide 0: Hero Banner */}
-                        <div className={`slide slide-hero${index === 0 ? ' on' : ''}`} aria-hidden={index !== 0}>
+                        {/* Slide 0: Interactive 21-pt Hand Landmark Vision Visual + GitHub Link */}
+                        <div className={`slide slide-vision${index === 0 ? ' on' : ''}`} aria-hidden={index !== 0}>
                             <div className="slide-hero-grid" aria-hidden="true" />
-                            <div className="slide-hero-inner">
-                                <span className="slide-hero-kicker mono-xs">COMPUTER VISION // ACCESSIBILITY</span>
-                                <h4>TRINETRA AI</h4>
-                                <p>Real-time webcam gesture recognition mapped directly to OS pointer, click &amp; scroll actions.</p>
-                                <div className="slide-hero-pills mono-xs">
-                                    <span>PYTHON</span>
-                                    <span>OPENCV</span>
-                                    <span>MEDIAPIPE</span>
-                                    <span>21-PT HAND MESH</span>
+                            <div className="vision-layout">
+                                <div className="vision-diagram" aria-hidden="true">
+                                    <svg viewBox="0 0 220 220" className="vision-hand-svg">
+                                        <g stroke="rgba(180,161,251,0.55)" strokeWidth="1.5" fill="none">
+                                            <polyline points="110,190 72,155 48,128 34,104" />
+                                            <polyline points="110,190 92,135 84,96 80,62 78,34" />
+                                            <polyline points="110,190 110,130 110,88 110,50 110,22" />
+                                            <polyline points="110,190 130,136 138,96 144,64 148,38" />
+                                            <polyline points="110,190 148,148 164,118 176,92 184,70" />
+                                        </g>
+                                        {[
+                                            [110, 190], [72, 155], [48, 128], [34, 104],
+                                            [92, 135], [84, 96], [80, 62], [78, 34],
+                                            [110, 130], [110, 88], [110, 50], [110, 22],
+                                            [130, 136], [138, 96], [144, 64], [148, 38],
+                                            [148, 148], [164, 118], [176, 92], [184, 70],
+                                        ].map(([cx, cy], nodeIdx) => (
+                                            <circle
+                                                key={nodeIdx}
+                                                cx={cx}
+                                                cy={cy}
+                                                r={nodeIdx === 0 || nodeIdx === 11 ? 4.2 : 3}
+                                                fill={nodeIdx % 4 === 3 ? '#b4a1fb' : '#edecf1'}
+                                            />
+                                        ))}
+                                    </svg>
+                                </div>
+                                <div className="vision-copy">
+                                    <span className="slide-hero-kicker mono-xs">HANDS-FREE DESKTOP ACCESSIBILITY</span>
+                                    <p className="vision-lead">
+                                        Turns any commodity webcam into a real-time OS pointer and gesture controller without specialized hardware.
+                                    </p>
+                                    <div className="slide-hero-pills mono-xs">
+                                        <span>WEBCAM</span>
+                                        <span>OPENCV</span>
+                                        <span>MEDIAPIPE</span>
+                                        <span>OS HOOKS</span>
+                                    </div>
+                                    {project.links.github ? (
+                                        <a
+                                            href={project.links.github}
+                                            target="_blank"
+                                            rel="noreferrer noopener"
+                                            className="vision-gh-link mono-xs"
+                                            onClick={(event) => event.stopPropagation()}
+                                        >
+                                            github.com/chetx27/TrinetraAI ↗
+                                        </a>
+                                    ) : null}
                                 </div>
                             </div>
                         </div>
@@ -209,7 +244,7 @@ export function Slideshow({
                             ))}
                         </div>
 
-                        {/* Slide 2: High-contrast Spec & Gesture Map (like Satoshi slide in video) */}
+                        {/* Slide 2: Gesture Vocabulary Spec */}
                         <div className={`slide slide-spec${index === 2 ? ' on' : ''}`} aria-hidden={index !== 2}>
                             <div className="slide-spec-head">
                                 <span className="spec-glyph">Cv</span>
@@ -234,10 +269,10 @@ export function Slideshow({
                             <Image src={project.cover} alt={project.coverAlt} fill sizes="640px" style={{ objectPosition: 'center center' }} />
                         </div>
 
-                        <p className="slide-chip">{slideLabels[index]}</p>
+                        <p className="slide-chip">{SLIDE_LABELS[index]}</p>
 
                         <div className="slide-dots" aria-label="Slide selector">
-                            {slideLabels.map((label, slideIdx) => (
+                            {SLIDE_LABELS.map((label, slideIdx) => (
                                 <button
                                     key={label}
                                     type="button"

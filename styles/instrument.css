@@ -950,11 +950,11 @@ img { max-width: 100%; display: block; }
 }
 .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.25s linear; pointer-events: none; }
 .slide.on { opacity: 1; pointer-events: auto; }
-.slide-hero {
+.slide-vision {
     display: flex;
     align-items: center;
-    padding: 36px;
-    background: radial-gradient(circle at 75% 30%, rgba(180, 161, 251, 0.22), #080b1a 68%);
+    padding: 28px 34px;
+    background: radial-gradient(circle at 24% 38%, rgba(180, 161, 251, 0.18), #080b1a 68%);
     box-sizing: border-box;
 }
 .slide-hero-grid {
@@ -965,41 +965,67 @@ img { max-width: 100%; display: block; }
         linear-gradient(to bottom, rgba(237, 236, 241, 0.05) 1px, transparent 1px);
     background-size: 48px 48px;
 }
-.slide-hero-inner {
+.vision-layout {
     position: relative;
     z-index: 2;
-    max-width: 44ch;
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+}
+.vision-diagram {
+    border: 1px solid var(--hud-line);
+    background: rgba(12, 5, 19, 0.72);
+    padding: 12px;
+    border-radius: 6px;
+}
+.vision-hand-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.vision-copy {
+    min-width: 0;
 }
 .slide-hero-kicker {
     color: var(--lavender);
     display: block;
     margin-bottom: 10px;
 }
-.slide-hero-inner h4 {
+.vision-lead {
     margin: 0;
-    font-size: clamp(36px, 5vw, 68px);
-    font-weight: 900;
-    letter-spacing: -0.05em;
-    line-height: 0.9;
-    color: #fff;
-}
-.slide-hero-inner p {
-    margin: 14px 0 0;
-    font-size: 15px;
-    line-height: 1.5;
-    color: var(--fg-2);
+    font-size: clamp(16px, 1.9vw, 22px);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--fg);
 }
 .slide-hero-pills {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 20px;
+    margin-top: 16px;
 }
 .slide-hero-pills span {
     padding: 4px 8px;
     border: 1px solid var(--hud-line);
     color: var(--fg);
     font-size: 10px;
+}
+.vision-gh-link {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 14px;
+    border: 1px solid var(--lavender);
+    background: rgba(180, 161, 251, 0.14);
+    color: var(--fg);
+    font-size: 11px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.vision-gh-link:hover {
+    background: var(--lavender);
+    color: var(--bg-01);
 }
 .columns { display: flex; align-items: stretch; background: var(--bg-02); }
 .column {
