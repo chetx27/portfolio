@@ -6,28 +6,69 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
-type CityNode = {
+type BroadcastCity = {
     city: string;
-    freq: string;
-    snr: string;
-    status: string;
-    bars: number[];
+    region: string;
+    focus: string;
+    summary: string;
+    wave: number[];
 };
 
-const CITIES: CityNode[] = [
-    { city: 'Bengaluru', freq: '91.9 MHz', snr: '34.2 dB', status: 'LOCKED', bars: [34, 62, 48, 88, 72, 45, 92, 58, 66, 40, 82, 54] },
-    { city: 'Mumbai', freq: '98.3 MHz', snr: '31.8 dB', status: 'ANOMALY', bars: [42, 74, 96, 68, 52, 84, 90, 44, 70, 86, 60, 48] },
-    { city: 'New Delhi', freq: '104.0 MHz', snr: '29.5 dB', status: 'LOCKED', bars: [28, 50, 64, 46, 78, 55, 62, 38, 72, 58, 44, 66] },
-    { city: 'Chennai', freq: '93.5 MHz', snr: '33.1 dB', status: 'LOCKED', bars: [40, 56, 72, 60, 82, 48, 68, 76, 52, 64, 74, 46] },
+const CITIES: BroadcastCity[] = [
+    {
+        city: 'Mumbai',
+        region: 'West Broadcast Cluster',
+        focus: 'Carrier & Anomaly Tracking',
+        summary: 'Continuous broadcast audio stream analyzed for sudden modulation shifts and interference.',
+        wave: [32, 68, 84, 54, 42, 90, 76, 48, 66, 80, 52, 38, 72, 60],
+    },
+    {
+        city: 'New Delhi',
+        region: 'North Broadcast Cluster',
+        focus: 'Multi-Channel Pattern Scan',
+        summary: 'Concurrent stream ingestion separating clean voice/music signals from irregular channel bursts.',
+        wave: [26, 48, 62, 44, 78, 56, 64, 38, 72, 58, 42, 68, 50, 34],
+    },
+    {
+        city: 'Chennai',
+        region: 'South Broadcast Cluster',
+        focus: 'Regional Stream Continuity',
+        summary: 'Real-time signal monitoring highlighting silence drops, drift events, and cross-band noise.',
+        wave: [40, 56, 72, 60, 82, 48, 68, 76, 52, 64, 74, 46, 58, 42],
+    },
+    {
+        city: 'Hyderabad',
+        region: 'Deccan Broadcast Cluster',
+        focus: 'AI Pattern Classification',
+        summary: 'ML classifier tagging recurring broadcast patterns without manual human scanning.',
+        wave: [36, 62, 48, 86, 70, 44, 92, 58, 66, 40, 82, 54, 68, 46],
+    },
 ];
 
-const ALERTS = [
-    { time: 'LIVE', city: 'Mumbai // RX-02', note: 'Carrier drift detected on 98.3 MHz (+14 kHz offset)' },
-    { time: '02m', city: 'Bengaluru // RX-01', note: 'Band sweep completed · 47 receivers reporting nominal' },
-    { time: '07m', city: 'New Delhi // RX-04', note: 'ML pattern match: harmonic spur classified & logged' },
+const PIPELINE_STEPS = [
+    {
+        step: '01',
+        name: 'Signal Ingest',
+        detail: 'Captures live regional radio streams continuously across Indian cities.',
+    },
+    {
+        step: '02',
+        name: 'Feature Extraction',
+        detail: 'Transforms raw audio streams into visual waveform and spectral patterns.',
+    },
+    {
+        step: '03',
+        name: 'ML Pattern Layer',
+        detail: 'Flags unusual broadcast shifts and anomalies automatically without manual listening.',
+    },
+    {
+        step: '04',
+        name: 'Interactive Dashboard',
+        detail: 'Visualizes live multi-city feeds and AI detections in a Next.js + TypeScript interface.',
+    },
 ];
 
-const VIEWS = ['Signal Map', 'Spectrum', 'AI Alerts'] as const;
+const VIEWS = ['Overview', 'City Streams', 'AI Pipeline'] as const;
 
 export function ShowcaseWindow({
     project,
@@ -72,7 +113,7 @@ export function ShowcaseWindow({
 
     useEffect(() => {
         if (reduce || !playing || !visible) return;
-        const timer = window.setTimeout(() => setView((v) => (v + 1) % VIEWS.length), 3000);
+        const timer = window.setTimeout(() => setView((v) => (v + 1) % VIEWS.length), 3200);
         return () => window.clearTimeout(timer);
     }, [view, playing, visible, reduce]);
 
@@ -125,7 +166,7 @@ export function ShowcaseWindow({
                         setTilt({ rx: 0, ry: 0 });
                     }}
                     onClick={(event) => {
-                        if ((event.target as HTMLElement | null)?.closest('button')) return;
+                        if ((event.target as HTMLElement | null)?.closest('button, a')) return;
                         router.push(`/work/${project.slug}`);
                     }}
                     onKeyDown={(event) => {
@@ -148,8 +189,8 @@ export function ShowcaseWindow({
                             <span />
                             <span />
                         </div>
-                        <span className="browser-url mono-xs">tarang4all.vercel.app // {VIEWS[view]}</span>
-                        <div className="browser-tabs" role="tablist" aria-label="Dashboard views">
+                        <span className="browser-url mono-xs">tarang4all.vercel.app</span>
+                        <div className="browser-tabs" role="tablist" aria-label="Project views">
                             {VIEWS.map((label, idx) => (
                                 <button
                                     key={label}
@@ -194,54 +235,36 @@ export function ShowcaseWindow({
                                                 setCityIndex(idx);
                                             }}
                                         >
-                                            <span>{node.city}</span>
-                                            <span>{node.freq}</span>
+                                            {node.city}
                                         </button>
                                     ))}
                                 </div>
-                                <div className="spectrum-readout">
-                                    <div>
-                                        <span className="mono-xs">ACTIVE NODE</span>
-                                        <strong>{activeCity.city}</strong>
-                                    </div>
-                                    <div>
-                                        <span className="mono-xs">CENTER FREQ</span>
-                                        <strong>{activeCity.freq}</strong>
-                                    </div>
-                                    <div>
-                                        <span className="mono-xs">SIGNAL / NOISE</span>
-                                        <strong>{activeCity.snr}</strong>
-                                    </div>
-                                    <div>
-                                        <span className="mono-xs">STATE</span>
-                                        <strong className="is-accent">{activeCity.status}</strong>
-                                    </div>
+                                <div className="city-story">
+                                    <span className="mono-xs" style={{ color: 'var(--lavender)' }}>
+                                        {activeCity.region}
+                                    </span>
+                                    <h4>{activeCity.focus}</h4>
+                                    <p>{activeCity.summary}</p>
                                 </div>
                                 <div className="spectrum-bars" aria-hidden="true">
-                                    {activeCity.bars.map((height, idx) => (
-                                        <span key={idx} style={{ height: `${height}%`, opacity: idx % 3 === 0 ? 0.95 : 0.55 }} />
+                                    {activeCity.wave.map((height, idx) => (
+                                        <span key={idx} style={{ height: `${height}%`, opacity: idx % 3 === 0 ? 0.95 : 0.52 }} />
                                     ))}
                                 </div>
                             </div>
                         ) : null}
 
                         {view === 2 ? (
-                            <div className="browser-alerts">
-                                <div className="alerts-head mono-xs">
-                                    <span>ML PATTERN LAYER // 47 RECEIVERS ONLINE</span>
-                                    <span className="is-accent">STREAMING</span>
-                                </div>
-                                <div className="alerts-list">
-                                    {ALERTS.map((alert) => (
-                                        <div key={alert.city} className="alert-item">
-                                            <span className="alert-time mono-xs">{alert.time}</span>
-                                            <div>
-                                                <strong className="mono-xs">{alert.city}</strong>
-                                                <p>{alert.note}</p>
-                                            </div>
+                            <div className="browser-pipeline">
+                                {PIPELINE_STEPS.map((item) => (
+                                    <div key={item.step} className="pipeline-step">
+                                        <span className="pipeline-num mono-xs">{item.step}</span>
+                                        <div>
+                                            <strong>{item.name}</strong>
+                                            <p>{item.detail}</p>
                                         </div>
-                                    ))}
-                                </div>
+                                    </div>
+                                ))}
                             </div>
                         ) : null}
                     </div>
