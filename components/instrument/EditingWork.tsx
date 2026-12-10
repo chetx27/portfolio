@@ -27,7 +27,7 @@ export function EditingWork() {
                     </p>
                 </div>
                 <p className="lede" style={{ marginTop: 0 }}>
-                    Outside writing code, I shape pacing, sound, and color across college fests, TEDxCITBengaluru, and social reels.
+                    Outside writing code, I shape pacing, sound, and color across college fests, TEDxCIT, and social reels.
                 </p>
             </div>
 
@@ -68,9 +68,6 @@ export function EditingWork() {
                                     >
                                         <Image src={item.coverImage} alt={item.title} fill sizes="(max-width: 800px) 100vw, 320px" />
                                         <span className="reel-sheen" aria-hidden="true" />
-                                        <span className="reel-play-pulse" aria-hidden="true">
-                                            <span>▶</span>
-                                        </span>
                                         <span className="reel-ig-pill mono-xs">WATCH ON INSTAGRAM ↗</span>
                                     </a>
                                 ) : (
