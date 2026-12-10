@@ -41,7 +41,7 @@ const SERVICES: ServiceRow[] = [
     {
         num: '03',
         title: 'VIDEO EDITING & REELS',
-        description: 'Beat-synced cuts, stage storytelling, pacing, and color grading across TEDxCITBengaluru and fest reels.',
+        description: 'Beat-synced cuts, stage storytelling, pacing, and color grading across TEDxCIT and fest reels.',
         tags: 'TEDX MEDIA TEAM, PACING, COLOR GRADE, REELS',
         href: '#editing',
         previewTitle: 'TEDx & Fest Cuts',
