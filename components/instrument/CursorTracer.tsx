@@ -10,17 +10,10 @@ type SelBox = {
     on: boolean;
 };
 
-function formatCoord(value: number): string {
-    return String(Math.max(0, Math.round(value))).padStart(4, '0');
-}
-
 export function CursorTracer() {
-    const crossRef = useRef<HTMLDivElement>(null);
-    const coordsRef = useRef<HTMLDivElement>(null);
     const pillRef = useRef<HTMLDivElement>(null);
     const [enabled, setEnabled] = useState(false);
     const [active, setActive] = useState(false);
-    const [interactive, setInteractive] = useState(false);
     const [openMode, setOpenMode] = useState(false);
     const [openLabel, setOpenLabel] = useState('OPEN');
     const [selBox, setSelBox] = useState<SelBox>({ x: 0, y: 0, w: 0, h: 0, on: false });
@@ -28,16 +21,11 @@ export function CursorTracer() {
     useEffect(() => {
         const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const sync = () => {
-            const ok = fine.matches && !reduced.matches;
-            setEnabled(ok);
-            document.documentElement.classList.toggle('has-tracer', ok);
-        };
+        const sync = () => setEnabled(fine.matches && !reduced.matches);
         sync();
         fine.addEventListener('change', sync);
         reduced.addEventListener('change', sync);
         return () => {
-            document.documentElement.classList.remove('has-tracer');
             fine.removeEventListener('change', sync);
             reduced.removeEventListener('change', sync);
         };
@@ -47,8 +35,6 @@ export function CursorTracer() {
         if (!enabled) return;
 
         const targetPos = { x: -100, y: -100 };
-        const crossPos = { x: -100, y: -100 };
-        const coordsPos = { x: -100, y: -100 };
         const pillPos = { x: -100, y: -100 };
         let visible = false;
         let isOpen = false;
@@ -73,20 +59,9 @@ export function CursorTracer() {
         };
 
         const loop = () => {
-            crossPos.x += (targetPos.x - crossPos.x) * 0.38;
-            crossPos.y += (targetPos.y - crossPos.y) * 0.38;
-            coordsPos.x += (targetPos.x - coordsPos.x) * 0.26;
-            coordsPos.y += (targetPos.y - coordsPos.y) * 0.26;
-            pillPos.x += (targetPos.x - pillPos.x) * 0.18;
-            pillPos.y += (targetPos.y - pillPos.y) * 0.18;
+            pillPos.x += (targetPos.x - pillPos.x) * 0.2;
+            pillPos.y += (targetPos.y - pillPos.y) * 0.2;
 
-            if (crossRef.current) {
-                crossRef.current.style.transform = `translate3d(${crossPos.x.toFixed(2)}px, ${crossPos.y.toFixed(2)}px, 0)`;
-            }
-            if (coordsRef.current) {
-                coordsRef.current.style.transform = `translate3d(${(coordsPos.x + 12).toFixed(2)}px, ${(coordsPos.y + 10).toFixed(2)}px, 0)`;
-                coordsRef.current.textContent = `X ${formatCoord(targetPos.x)} Y ${formatCoord(targetPos.y)}`;
-            }
             if (pillRef.current) {
                 pillRef.current.style.transform = `translate3d(${(pillPos.x + 14).toFixed(2)}px, ${(pillPos.y + 14).toFixed(2)}px, 0) scale(${isOpen ? 1 : 0.86})`;
             }
@@ -101,9 +76,6 @@ export function CursorTracer() {
                 setOpenLabel(openEl.dataset.cursorLabel || 'OPEN');
             }
 
-            const hit = el?.closest('a, button, summary, [role="button"], [data-cursor], [data-selbox]');
-            setInteractive(Boolean(hit));
-
             const selTarget = el?.closest<HTMLElement>('[data-selbox]');
             if (selTarget !== hoveredSel) {
                 hoveredSel = selTarget ?? null;
@@ -117,10 +89,6 @@ export function CursorTracer() {
             targetPos.y = event.clientY;
             if (!visible) {
                 visible = true;
-                crossPos.x = event.clientX;
-                crossPos.y = event.clientY;
-                coordsPos.x = event.clientX;
-                coordsPos.y = event.clientY;
                 pillPos.x = event.clientX;
                 pillPos.y = event.clientY;
                 setActive(true);
@@ -134,7 +102,6 @@ export function CursorTracer() {
             hoveredSel = null;
             setActive(false);
             setOpenMode(false);
-            setInteractive(false);
             setSelBox((prev) => ({ ...prev, on: false }));
         };
 
@@ -163,21 +130,6 @@ export function CursorTracer() {
 
     return (
         <>
-            <div
-                ref={crossRef}
-                className={`tracer-cross${active ? ' is-on' : ''}${interactive ? ' is-hit' : ''}`}
-                aria-hidden="true"
-            >
-                <span className="tracer-h" />
-                <span className="tracer-v" />
-            </div>
-            <div
-                ref={coordsRef}
-                className={`tracer-coords${active && !openMode ? ' is-on' : ''}`}
-                aria-hidden="true"
-            >
-                X 0000 Y 0000
-            </div>
             <div
                 ref={pillRef}
                 className={`tracer-open${active && openMode ? ' is-on' : ''}`}

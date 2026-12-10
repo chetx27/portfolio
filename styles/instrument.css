@@ -2143,65 +2143,7 @@ img { max-width: 100%; display: block; }
 .case-main li { padding: 10px 0; border-top: 1px solid var(--line); }
 .work-row { grid-template-columns: 80px 1fr; align-items: end; padding-top: 24px; }
 
-/* Cursor tracer (matches video) */
-@media (hover: hover) and (pointer: fine) {
-    html.has-tracer,
-    html.has-tracer * {
-        cursor: none !important;
-    }
-}
-.tracer-cross {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 90;
-    width: 16px;
-    height: 16px;
-    margin: -8px 0 0 -8px;
-    pointer-events: none;
-    mix-blend-mode: difference;
-    opacity: 0;
-    transition: opacity 0.16s linear;
-}
-.tracer-cross.is-on { opacity: 1; }
-.tracer-h,
-.tracer-v {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    background: #ffffff;
-    transition: transform 0.2s var(--ease);
-}
-.tracer-h {
-    width: 14px;
-    height: 1px;
-    transform: translate(-50%, -50%);
-}
-.tracer-v {
-    width: 1px;
-    height: 14px;
-    transform: translate(-50%, -50%);
-}
-.tracer-cross.is-hit .tracer-h { transform: translate(-50%, -50%) rotate(45deg); }
-.tracer-cross.is-hit .tracer-v { transform: translate(-50%, -50%) rotate(45deg); }
-
-.tracer-coords {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 88;
-    pointer-events: none;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    color: rgba(237, 236, 241, 0.62);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    opacity: 0;
-    transition: opacity 0.15s linear;
-}
-.tracer-coords.is-on { opacity: 1; }
-
+/* Magnetic hover indicators (normal native cursor preserved) */
 .tracer-open {
     position: fixed;
     left: 0;
