@@ -66,7 +66,7 @@ export function About() {
             <div className="about-grid">
                 <div className="about-copy-col">
                     <h2 className="about-headline">
-                        Hi, I&apos;m Chethana. Working across AI, Web3, and full stack engineering from Bengaluru.
+                        Hi, I&apos;m Chethana. Working across AI, Web3, and full stack engineering.
                     </h2>
 
                     <div className="about-reel" aria-label="Core craft">
@@ -90,7 +90,7 @@ export function About() {
                         <span className="bio-pill">full stack dev</span>, focused on{' '}
                         <span className="bio-pill">AI &amp; Machine Learning</span> at Cambridge Institute of Technology (CIT).
                         Beyond writing code, I direct <span className="bio-pill">visual stories</span> as Media Content Lead at GDG
-                        CIT and on the TEDxCITBengaluru Media Team — building systems and edits that{' '}
+                        CIT and on the TEDxCIT Media Team — building systems and edits that{' '}
                         <span className="bio-pill">feel effortless</span>.
                     </p>
 
@@ -117,7 +117,7 @@ export function About() {
 
                     <div className="about-actions">
                         <a
-                            className="view-case"
+                            className="view-case view-case-highlight"
                             href={site.resumeUrl ?? MAILTO}
                             download={site.resumeUrl ? true : undefined}
                             data-selbox
@@ -133,7 +133,7 @@ export function About() {
                     <div ref={portraitRef} className="about-portrait-card" data-selbox data-sel-padx="0" data-sel-pady="0">
                         <div className="about-portrait-bar mono-xs">
                             <span>Chethana G. / Portrait</span>
-                            <span>Bengaluru, IN</span>
+                            <span>India</span>
                         </div>
                         <div className="fig-portrait">
                             <Image src={site.portrait} alt={site.portraitAlt} fill sizes="(min-width: 900px) 38vw, 100vw" />

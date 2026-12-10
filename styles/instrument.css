@@ -1908,6 +1908,18 @@ img { max-width: 100%; display: block; }
 .about-actions {
     margin-top: 28px;
 }
+.view-case-highlight {
+    border-color: var(--lavender);
+    background: var(--lavender);
+    color: var(--bg-01);
+    box-shadow: 0 0 28px rgba(180, 161, 251, 0.28);
+}
+.view-case-highlight:hover,
+.view-case-highlight:focus-visible {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: var(--bg-01);
+}
 .about-portrait-col {
     margin: 0;
     position: sticky;
