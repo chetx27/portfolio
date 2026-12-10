@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const GHOST_STACK = ['NEXT.JS', 'REACT', 'PYTHON', 'OPENCV', 'TYPESCRIPT', 'FIGMA', 'PREMIERE'];
+const GHOST_STACK = ['AI', 'WEB3', 'FULL STACK', 'VISION', 'PYTHON', 'NEXT.JS', 'MOTION'];
 const HUD_UPDATES = [
-    'WEEK 16  |  NEW: MEDIAPIPE',
-    'WEEK 24  |  NEW: NEXT.JS 16',
-    'WEEK 38  |  NEW: PREMIERE PRO',
-    'WEEK 44  |  NEW: OPENCV PIPELINES',
+    'AI PIPELINES  //  COMPUTER VISION',
+    'WEB3 PROTOCOLS  //  ON-CHAIN UX',
+    'FULL STACK  //  PRODUCTION SYSTEMS',
+    'VISUAL CRAFT  //  STORYTELLING',
 ];
 
 function clamp(v: number) {
@@ -56,7 +56,6 @@ export function Manifesto() {
 
     const p = reduced ? 0.85 : progress;
 
-    // 5 beats across scroll 0 -> 1
     const beat1 = bandOpacity(p, -0.02, 0.03, 0.21, 0.25);
     const beat2 = bandOpacity(p, 0.21, 0.25, 0.41, 0.45);
     const beat3 = bandOpacity(p, 0.41, 0.45, 0.58, 0.62);
@@ -79,12 +78,12 @@ export function Manifesto() {
                 <div className="manifesto-static-body">
                     <p className="mono-xs manifesto-counter">01 — 05 // PHILOSOPHY</p>
                     <h2 className="manifesto-big">
-                        THE TOOLS CHANGE EVERY WEEK.
+                        IDEAS MOVE FAST.
                         <br />
-                        CRAFT DOESN&apos;T<span className="work-dot" aria-hidden="true" />
+                        CRAFT STAYS SHARP<span className="work-dot" aria-hidden="true" />
                     </h2>
                     <p className="manifesto-sub">
-                        Anyone can prompt. Few can build. The machines make it fast — I make it <em>good.</em>
+                        Anyone can write code. Few make it feel effortless — I build it to <em>last.</em>
                     </p>
                 </div>
             </section>
@@ -97,7 +96,7 @@ export function Manifesto() {
                 <div className="orbit-grid" aria-hidden="true" />
                 <div className="orbit-floor" style={{ opacity: 0.7 }} aria-hidden="true" />
 
-                {/* Beat 1: Tools change every week */}
+                {/* Beat 1: Ideas move fast */}
                 <div className="m-beat" style={{ opacity: beat1, pointerEvents: beat1 > 0.2 ? 'auto' : 'none' }}>
                     <div
                         className="m-ghost-stack"
@@ -110,29 +109,29 @@ export function Manifesto() {
                     </div>
                     <p className="m-counter mono-xs">01 / 05</p>
                     <h2 className="m-display">
-                        THE TOOLS CHANGE
+                        IDEAS MOVE FAST.
                         <br />
-                        EVERY WEEK.
+                        SYSTEMS SCALE FASTER.
                     </h2>
                     <div className="m-hud-pill mono-xs">{HUD_UPDATES[hudIdx]}</div>
                 </div>
 
-                {/* Beat 2: Craft doesn't (with CAD bounding box) */}
+                {/* Beat 2: Craft stays sharp */}
                 <div className="m-beat" style={{ opacity: beat2, pointerEvents: beat2 > 0.2 ? 'auto' : 'none' }}>
                     <p className="m-counter mono-xs">02 / 05</p>
                     <div className="m-cad-wrap">
                         <span className="m-cad-tag m-cad-tl mono-xs">Craft</span>
-                        <span className="m-cad-tag m-cad-tr mono-xs">0.14em · Locked</span>
+                        <span className="m-cad-tag m-cad-tr mono-xs">Precision</span>
                         <h2 className="m-display">
                             CRAFT
                             <br />
-                            DOESN&apos;T<span className="work-dot" aria-hidden="true" />
+                            STAYS SHARP<span className="work-dot" aria-hidden="true" />
                         </h2>
-                        <span className="m-cad-tag m-cad-br mono-xs">Taste</span>
+                        <span className="m-cad-tag m-cad-br mono-xs">Focus</span>
                     </div>
                 </div>
 
-                {/* Beat 3: Morphing label -> Builder & Tech Engineer */}
+                {/* Beat 3: Morphing label */}
                 <div className="m-beat" style={{ opacity: beat3, pointerEvents: beat3 > 0.2 ? 'auto' : 'none' }}>
                     <p className="m-counter mono-xs">03 / 05</p>
                     <div className="m-morph">
@@ -148,20 +147,20 @@ export function Manifesto() {
                     </div>
                 </div>
 
-                {/* Beat 4: Terminal prompt -> Anyone can prompt. Few can build. */}
+                {/* Beat 4: Terminal prompt */}
                 <div className="m-beat" style={{ opacity: beat4, pointerEvents: beat4 > 0.2 ? 'auto' : 'none' }}>
                     <p className="m-counter mono-xs">04 / 05</p>
                     <h2 className="m-display m-terminal">
                         <span className="m-caret">&gt;</span>{' '}
-                        <span>{'> ANYONE CAN PROMPT.'.slice(2, 2 + Math.round(typeRatio * 18))}</span>
+                        <span>{'> ANYONE CAN SHIP CODE.'.slice(2, 2 + Math.round(typeRatio * 20))}</span>
                         <br />
                         <span style={{ opacity: clamp((p - 0.65) / 0.05) }}>
-                            FEW CAN <span className="m-bracket">BUILD.</span>
+                            FEW MAKE IT <span className="m-bracket">FEEL REAL.</span>
                         </span>
                     </h2>
                 </div>
 
-                {/* Beat 5: Circular white/paper curtain wipe -> The machines make it fast. I make it GOOD. */}
+                {/* Beat 5: Circular white/paper curtain wipe */}
                 <div
                     className="m-wipe"
                     style={{
@@ -174,20 +173,20 @@ export function Manifesto() {
                         aria-hidden="true"
                         style={{ transform: `translateY(${(1 - clamp((p - 0.78) / 0.15)) * 18}%)` }}
                     >
-                        <span>THE MACHINES MAKE IT FAST.</span>
-                        <span>THE MACHINES MAKE IT FAST.</span>
-                        <span className="is-solid">THE MACHINES MAKE IT FAST.</span>
-                        <span>THE MACHINES MAKE IT FAST.</span>
-                        <span>THE MACHINES MAKE IT FAST.</span>
+                        <span>SYSTEMS MAKE IT FAST.</span>
+                        <span>SYSTEMS MAKE IT FAST.</span>
+                        <span className="is-solid">SYSTEMS MAKE IT FAST.</span>
+                        <span>SYSTEMS MAKE IT FAST.</span>
+                        <span>SYSTEMS MAKE IT FAST.</span>
                     </div>
 
                     <div className="m-wipe-final" style={{ opacity: clamp((p - 0.82) / 0.06) }}>
                         <p className="m-counter mono-xs" style={{ color: 'rgba(11, 9, 17, 0.55)' }}>
                             05 / 05
                         </p>
-                        <p className="m-make-it">I MAKE IT</p>
+                        <p className="m-make-it">I BUILD IT TO</p>
                         <h2 className="m-good">
-                            GOOD<span className="m-good-dot" aria-hidden="true" />
+                            LAST<span className="m-good-dot" aria-hidden="true" />
                         </h2>
                         <svg className="m-squiggle" viewBox="0 0 420 34" fill="none" aria-hidden="true">
                             <path
