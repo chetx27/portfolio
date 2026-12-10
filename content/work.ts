@@ -30,7 +30,7 @@ export const work: WorkProject[] = [
         index: '01',
         title: 'TheRootFood.com',
         year: 2026,
-        tagline: 'Enquiry-first storefront for a Bangalore farm. Shoppers build a basket and send it on WhatsApp. Nothing is charged on the site.',
+        tagline: 'Enquiry-first storefront for an organic farm. Shoppers build a basket and send it on WhatsApp. Nothing is charged on the site.',
         summary: 'Full-stack and deployed. The basket goes out on WhatsApp.',
         role: 'Full stack. Storefront, basket, enquiry API, and the mobile shells.',
         stack: ['Next.js', 'React', 'TypeScript', 'Tailwind'],

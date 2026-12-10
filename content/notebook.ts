@@ -47,7 +47,7 @@ export const memories: MemoryEntry[] = [
     {
         index: '04',
         slug: 'campus-sprint',
-        place: 'Bengaluru // Build Sprint',
+        place: 'Campus // Build Sprint',
         role: 'Full-Stack Developer',
         year: '2025',
         caption: 'Engineering Lab & Prototype Sprint',
@@ -58,10 +58,10 @@ export const memories: MemoryEntry[] = [
     {
         index: '05',
         slug: 'tedx-cit-team',
-        place: 'TEDxCITBengaluru',
+        place: 'TEDxCIT',
         role: 'Media Team',
         year: '2025',
-        caption: 'TEDxCITBengaluru Organizers & Media',
+        caption: 'TEDxCIT Organizers & Media',
         note: 'Behind the lens and in the edit suite — shaping speaker campaigns, stage visuals, and event storytelling.',
         image: '/memories/05-tedx-team.webp',
         objectPosition: 'center 42%',

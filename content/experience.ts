@@ -25,7 +25,6 @@ export type LinkedInHighlight = {
 export const experience: ExperienceEntry[] = [
     {
         org: 'Samsung Innovation Campus',
-        location: 'Bengaluru',
         roles: [
             {
                 title: 'Trainee',
@@ -37,8 +36,7 @@ export const experience: ExperienceEntry[] = [
         ],
     },
     {
-        org: 'TEDxCITBengaluru',
-        location: 'Bengaluru',
+        org: 'TEDxCIT',
         roles: [
             {
                 title: 'Media Team',
@@ -52,7 +50,6 @@ export const experience: ExperienceEntry[] = [
     },
     {
         org: 'GDG Cambridge Institute of Technology',
-        location: 'Bengaluru',
         roles: [
             {
                 title: 'Media Content Lead',
@@ -73,7 +70,6 @@ export const experience: ExperienceEntry[] = [
     },
     {
         org: 'McKinsey.org',
-        location: 'Bengaluru',
         mode: 'Remote',
         roles: [
             {
