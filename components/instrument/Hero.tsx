@@ -29,9 +29,9 @@ export function Hero() {
             const wide = window.innerWidth >= 800;
             const figureNode = figure.current;
             if (figureNode) {
-                const x = eased * (wide ? 14 : 2);
-                const y = eased * (wide ? 12 : 6) - curtain * (wide ? 36 : 16);
-                const scale = 1 - eased * (wide ? 0.36 : 0.2) - curtain * 0.12;
+                const x = eased * (wide ? 14 : 22);
+                const y = eased * (wide ? 12 : 4) - curtain * (wide ? 36 : 14);
+                const scale = 1 - eased * (wide ? 0.36 : 0.28) - curtain * 0.12;
                 figureNode.style.transform = `translate(calc(-50% + ${x}vw), ${y}vh) scale(${scale})`;
                 const whiteIn = clamp((eased - 0.12) / 0.7);
                 const photo = figureNode.querySelector<HTMLElement>('.orbit-photo');

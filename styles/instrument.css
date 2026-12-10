@@ -2604,18 +2604,16 @@ img { max-width: 100%; display: block; }
     .piece-copy,
     .piece-links { clip-path: none; opacity: 1; transform: none; }
     .slide-progress span.run,
-    .stack-track,
     .ribbon-track,
-    .notebook-track,
-    .reel-play-pulse { animation: none; }
+    .notebook-track { animation: none; }
 }
 
 @media (max-width: 800px) {
     .hero-pin { height: calc(190vh + 100svh); }
-    .orbit-figure { height: 72vh; bottom: 10vh; }
-    .hero-intro { top: 30%; left: var(--frame); right: var(--frame); }
-    .hero-intro .stage-name { font-size: clamp(50px, 14.5vw, 80px); }
-    .orbit-title { top: 30%; font-size: clamp(30px, 8vw, 48px); }
+    .orbit-figure { height: 64vh; bottom: 14vh; }
+    .hero-intro { top: 53%; left: var(--frame); right: var(--frame); }
+    .hero-intro .stage-name { font-size: clamp(46px, 13.5vw, 76px); }
+    .orbit-title { top: 34%; left: var(--frame); right: auto; max-width: 66vw; font-size: clamp(28px, 7.6vw, 44px); }
     .orbit-anchor { left: 46%; top: 12%; }
     .hero-dock { flex-direction: column; align-items: flex-start; bottom: 28px; }
     .hero-dock p { font-size: 14px; }
@@ -2645,11 +2643,13 @@ img { max-width: 100%; display: block; }
     .work-rail { gap: 16px; overflow-x: auto; justify-content: flex-start; }
     .work-copy h3 { font-size: clamp(32px, 9vw, 48px); }
     .media-frame { height: 420px; cursor: auto; }
+    .vision-layout { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
+    .vision-diagram { max-width: 112px; }
+    .browser-pipeline { grid-template-columns: 1fr; }
     .spec-row { grid-template-columns: 76px 1fr; }
     .spec-detail { display: none; }
-    .spectrum-readout { grid-template-columns: repeat(2, 1fr); }
     .browser-url { display: none; }
-    .open-pill, .selbox, .tracer-cross, .tracer-coords, .tracer-open { display: none; }
+    .open-pill, .selbox, .tracer-open { display: none; }
     .flow-snap { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; align-items: center; }
     .flow-snap .flow-card { position: relative; left: auto; top: auto; margin: 0; flex: none; scroll-snap-align: center; }
     .piece-body { min-height: 0; padding: 48px var(--frame); }
