@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="16" fill="#09090B" stroke="#27272A" stroke-width="2"/>
-  <text x="30" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-weight="800" font-size="28" fill="#FFFFFF" text-anchor="middle" letter-spacing="-1">C</text>
-  <circle cx="44" cy="40" r="3.5" fill="#10B981" />
+  <rect width="64" height="64" rx="14" fill="#0C0513"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#B4A1FB" stroke-opacity="0.38" stroke-width="2"/>
+  <text x="32" y="43" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="30" fill="#EDECF1" text-anchor="middle" letter-spacing="-1.5">CG</text>
 </svg>

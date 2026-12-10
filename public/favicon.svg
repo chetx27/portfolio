@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" fill="#ECE9E1"/>
-  <path d="M2 16 C6 10, 10 22, 16 16 S26 10, 30 16" fill="none" stroke="#14130F" stroke-width="1.25"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#0C0513"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#B4A1FB" stroke-opacity="0.38" stroke-width="2"/>
+  <text x="32" y="43" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="30" fill="#EDECF1" text-anchor="middle" letter-spacing="-1.5">CG</text>
 </svg>
