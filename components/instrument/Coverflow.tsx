@@ -6,72 +6,105 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
-type CoverCard = {
-    id: string;
-    tag: string;
-    title: string;
-    metric: string;
-    detail: string;
-    crop: string;
-    tone: string;
-};
+type CardId = 'storefront' | 'whatsapp' | 'currency' | 'bakery' | 'api' | 'mobile';
 
-const ROOTFOOD_CARDS: CoverCard[] = [
-    {
-        id: 'storefront',
-        tag: '01 // HERO',
-        title: 'Farm & Bakery',
-        metric: 'Grown on our farm. Baked with love.',
-        detail: 'Dual-kitchen storefront built with Next.js 16 & React 19',
-        crop: '50% 18%',
-        tone: '#1b4332',
-    },
-    {
-        id: 'basket',
-        tag: '02 // ENQUIRY',
-        title: 'WhatsApp Basket',
-        metric: '0% online checkout',
-        detail: 'Shoppers assemble a basket and send a formatted WhatsApp order',
-        crop: '48% 50%',
-        tone: '#142c22',
-    },
-    {
-        id: 'currency',
-        tag: '03 // PRICING',
-        title: '5 Currencies',
-        metric: 'INR · USD · EUR · GBP · AED',
-        detail: 'Live currency switcher for farm produce while bakery stays in INR',
-        crop: '35% 46%',
-        tone: '#1f362d',
-    },
-    {
-        id: 'nitara',
-        tag: '04 // BAKERY',
-        title: "Nitara's Bakes",
-        metric: 'Dedicated dispatch',
-        detail: 'Separate routing for farm harvest and artisan cake orders',
-        crop: '62% 46%',
-        tone: '#291c28',
-    },
-    {
-        id: 'api',
-        tag: '05 // BACKEND',
-        title: 'Enquiry API',
-        metric: 'Upstash Redis + Resend',
-        detail: 'Zod-validated form pipeline with rate limiting & retry queue',
-        crop: '50% 78%',
-        tone: '#131826',
-    },
-    {
-        id: 'mobile',
-        tag: '06 // NATIVE',
-        title: 'iOS & Android',
-        metric: 'Capacitor Shells',
-        detail: 'Shipped storefront wrapped for mobile distribution alongside web',
-        crop: '24% 25%',
-        tone: '#17231e',
-    },
+const CARDS: Array<{ id: CardId; label: string }> = [
+    { id: 'storefront', label: 'Storefront' },
+    { id: 'whatsapp', label: 'WhatsApp Flow' },
+    { id: 'currency', label: '5 Currencies' },
+    { id: 'bakery', label: "Nitara's Bakes" },
+    { id: 'api', label: 'Enquiry API' },
+    { id: 'mobile', label: 'Mobile Shells' },
 ];
+
+function CardScene({ id, project }: { id: CardId; project: WorkProject }) {
+    if (id === 'storefront') {
+        return (
+            <div className="flow-face flow-face-photo">
+                <Image
+                    src={project.cover}
+                    alt={project.coverAlt}
+                    fill
+                    sizes="240px"
+                    style={{ objectPosition: '50% 20%' }}
+                />
+                <div className="flow-ui-tag mono-xs">STOREFRONT</div>
+            </div>
+        );
+    }
+
+    if (id === 'whatsapp') {
+        return (
+            <div className="flow-face flow-ui flow-ui-wa">
+                <span className="flow-ui-tag mono-xs">WHATSAPP BASKET</span>
+                <div className="flow-ui-bubble">
+                    <p>Hi TheRootFood, I&apos;d like to order:</p>
+                    <ul>
+                        <li>2x Raw Forest Honey</li>
+                        <li>1x Pasture Farm Eggs</li>
+                        <li>1x Dark Walnut Brownie</li>
+                    </ul>
+                </div>
+                <div className="flow-ui-cta mono-xs">SEND ENQUIRY →</div>
+            </div>
+        );
+    }
+
+    if (id === 'currency') {
+        return (
+            <div className="flow-face flow-ui flow-ui-currency">
+                <span className="flow-ui-tag mono-xs">MULTI-CURRENCY</span>
+                <div className="flow-ui-curr-list">
+                    <span className="is-on">₹ INR</span>
+                    <span>$ USD</span>
+                    <span>€ EUR</span>
+                    <span>£ GBP</span>
+                    <span>د.إ AED</span>
+                </div>
+                <p className="flow-ui-note">Farm catalog adapts live; bakery stays in rupees.</p>
+            </div>
+        );
+    }
+
+    if (id === 'bakery') {
+        return (
+            <div className="flow-face flow-ui flow-ui-bakery">
+                <span className="flow-ui-tag mono-xs">NITARA&apos;S BAKES</span>
+                <div className="flow-ui-bakery-card">
+                    <strong>Cakes &amp; Brownies</strong>
+                    <span>Separate kitchen dispatch</span>
+                </div>
+                <p className="flow-ui-note">Dedicated WhatsApp routing for celebration bakes.</p>
+            </div>
+        );
+    }
+
+    if (id === 'api') {
+        return (
+            <div className="flow-face flow-ui flow-ui-api">
+                <span className="flow-ui-tag mono-xs">ENQUIRY API</span>
+                <div className="flow-ui-stack">
+                    <span>01. Zod Schema Check</span>
+                    <span>02. Upstash Rate Limit</span>
+                    <span>03. Resend Retry Queue</span>
+                </div>
+                <p className="flow-ui-note">Zero lost orders with bot protection.</p>
+            </div>
+        );
+    }
+
+    return (
+        <div className="flow-face flow-ui flow-ui-mobile">
+            <span className="flow-ui-tag mono-xs">CAPACITOR</span>
+            <div className="flow-ui-phone">
+                <div className="flow-ui-notch" />
+                <strong>TheRootFood</strong>
+                <span>iOS &amp; Android Shells</span>
+            </div>
+            <p className="flow-ui-note">Native wrappers shipped from the web codebase.</p>
+        </div>
+    );
+}
 
 export function Coverflow({
     project,
@@ -104,11 +137,9 @@ export function Coverflow({
         if (rect) setSize({ w: Math.round(rect.width), h: Math.round(rect.height) });
     };
 
-    const shift = (step: number) => setActive((value) => Math.min(ROOTFOOD_CARDS.length - 1, Math.max(0, value + step)));
+    const shift = (step: number) => setActive((value) => Math.min(CARDS.length - 1, Math.max(0, value + step)));
     const shownIndex = focus ?? active;
-    const shownCard = ROOTFOOD_CARDS[shownIndex] ?? ROOTFOOD_CARDS[0];
-
-    const caption = `${project.title} / ${String(shownIndex + 1).padStart(2, '0')} of ${String(ROOTFOOD_CARDS.length).padStart(2, '0')} — ${shownCard.title}`;
+    const shownLabel = CARDS[shownIndex]?.label ?? 'Storefront';
 
     return (
         <div className="media-col">
@@ -202,7 +233,7 @@ export function Coverflow({
                 }}
             >
                 <div className={narrow ? 'flow-snap' : 'flow-stage'}>
-                    {ROOTFOOD_CARDS.map((card, index) => {
+                    {CARDS.map((card, index) => {
                         const offset = index - active;
                         const lifted = focus === index;
                         const isCenter = index === active;
@@ -224,40 +255,14 @@ export function Coverflow({
                                     }
                                 }}
                             >
-                                <div className="flow-face" style={{ background: card.tone }}>
-                                    <Image
-                                        src={project.cover}
-                                        alt={`${project.coverAlt}, ${card.title}`}
-                                        fill
-                                        sizes="240px"
-                                        style={{ objectPosition: card.crop }}
-                                    />
-                                    <div className="flow-card-scrim" />
-                                    <div className="flow-card-overlay">
-                                        <span className="flow-card-tag mono-xs">{card.tag}</span>
-                                        <div className="flow-card-copy">
-                                            <strong>{card.title}</strong>
-                                            <span className="flow-card-metric">{card.metric}</span>
-                                            <p>{card.detail}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="flow-reflect" aria-hidden="true" style={{ background: card.tone }}>
-                                    <Image
-                                        src={project.cover}
-                                        alt=""
-                                        fill
-                                        sizes="240px"
-                                        style={{ objectPosition: card.crop }}
-                                    />
-                                </div>
+                                <CardScene id={card.id} project={project} />
                             </figure>
                         );
                     })}
                 </div>
 
                 <div className="flow-footer">
-                    <p className="flow-caption">{caption}</p>
+                    <p className="flow-caption">{shownLabel}</p>
                     <div className="flow-controls" aria-label="Coverflow navigation">
                         <button
                             type="button"
@@ -279,7 +284,7 @@ export function Coverflow({
                                 event.stopPropagation();
                                 shift(1);
                             }}
-                            disabled={active === ROOTFOOD_CARDS.length - 1}
+                            disabled={active === CARDS.length - 1}
                         >
                             →
                         </button>
