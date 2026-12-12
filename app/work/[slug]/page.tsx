@@ -18,13 +18,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         openGraph: {
             title,
             description: project.tagline,
-            images: [{ url: project.cover, alt: project.coverAlt }],
         },
         twitter: {
             card: 'summary_large_image',
             title,
             description: project.tagline,
-            images: [project.cover],
         },
     };
 }
