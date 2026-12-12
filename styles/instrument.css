@@ -2288,6 +2288,19 @@ img { max-width: 100%; display: block; }
 .meta-table { grid-template-columns: repeat(4, 1fr); padding: 20px 0; }
 .meta-table .mono-xs { margin-bottom: 6px; }
 .case-body { grid-template-columns: 200px 1fr; margin-top: 48px; }
+.case-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+}
+.case-back-link { transition: color 0.15s ease; }
+.case-back-link:hover { color: var(--lavender); }
+.case-section-idx {
+    display: inline-block;
+    margin-right: 10px;
+    opacity: 0.65;
+}
 .case-rail {
     display: flex;
     flex-direction: column;
