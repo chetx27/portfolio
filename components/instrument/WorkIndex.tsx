@@ -9,7 +9,7 @@ export function WorkIndex() {
     const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
 
     return (
-        <section id="work" className="work-curtain" aria-label="Selected work">
+        <section id="work" className="work-curtain" aria-labelledby="work-heading">
             <div className="work-slide">
                 <div className="work-intro">
                     <div className="work-head">
@@ -17,7 +17,7 @@ export function WorkIndex() {
                             <span className="kicker-box">02</span>
                             <span>Selected work</span>
                         </p>
-                        <h2>
+                        <h2 id="work-heading">
                             Selected
                             <br />
                             work<span className="work-dot" aria-hidden="true" />
