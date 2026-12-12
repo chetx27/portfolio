@@ -79,7 +79,7 @@ export function Hero() {
     }, []);
 
     return (
-        <section id="identity" ref={pin} className="hero-pin">
+        <section id="identity" ref={pin} className="hero-pin" aria-label="Introduction and developer profile">
             <div className="hero-sticky">
                 <div className="hero-hold">
                 <div className="orbit-grid" aria-hidden="true" />

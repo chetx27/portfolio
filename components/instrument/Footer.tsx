@@ -203,7 +203,7 @@ export function Footer() {
 
             <div className="site-footer">
                 <p>© 2026 Chethana G.</p>
-                <Link href="/#identity" data-selbox data-sel-padx="6" data-sel-pady="4">
+                <Link href="/#identity" aria-label="Scroll back to top" data-selbox data-sel-padx="6" data-sel-pady="4">
                     Back to top ↑
                 </Link>
             </div>
