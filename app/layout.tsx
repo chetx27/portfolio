@@ -71,17 +71,26 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
     const jsonLd = {
         '@context': 'https://schema.org',
-        '@type': 'Person',
-        name: 'Chethana G',
-        jobTitle: site.role,
-        url: SITE_URL,
-        email: site.email,
-        address: {
-            '@type': 'PostalAddress',
-            addressLocality: site.location,
-            addressCountry: site.country,
-        },
-        sameAs: SAME_AS,
+        '@graph': [
+            {
+                '@type': 'WebSite',
+                name: 'Chethana - Portfolio',
+                url: SITE_URL,
+            },
+            {
+                '@type': 'Person',
+                name: 'Chethana G',
+                jobTitle: site.role,
+                url: SITE_URL,
+                email: site.email,
+                address: {
+                    '@type': 'PostalAddress',
+                    addressLocality: site.location,
+                    addressCountry: site.country,
+                },
+                sameAs: SAME_AS,
+            },
+        ],
     };
 
     return (
