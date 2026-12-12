@@ -110,7 +110,9 @@ img { max-width: 100%; display: block; }
     display: inline-flex;
     align-items: baseline;
     gap: 10px;
+    transition: opacity 0.2s ease;
 }
+.mark-brand:hover { opacity: 0.78; }
 .mark {
     font-family: Satoshi, 'Helvetica Neue', Arial, sans-serif;
     font-weight: 700;
