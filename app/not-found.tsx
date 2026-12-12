@@ -14,8 +14,8 @@ export default function NotFound() {
                 Nothing at this address.
             </h1>
             <TraceCanvas />
-            <Link className="text-btn" href="/" data-cursor="Back">
-                Back to the index
+            <Link className="view-case" href="/">
+                <span>Back to portfolio →</span>
             </Link>
         </section>
     );
