@@ -62,6 +62,38 @@ export default async function ProjectOpenGraphImage({ params }: { params: Promis
                         {project.tagline}
                     </div>
                 </div>
+
+                <div
+                    style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        width: '100%',
+                        paddingTop: 24,
+                        borderTop: '1px solid rgba(237, 236, 241, 0.16)',
+                    }}
+                >
+                    <div style={{ display: 'flex', gap: 12 }}>
+                        {project.stack.slice(0, 4).map((tech) => (
+                            <div
+                                key={tech}
+                                style={{
+                                    display: 'flex',
+                                    padding: '8px 14px',
+                                    border: '1px solid rgba(180, 161, 251, 0.35)',
+                                    background: 'rgba(20, 12, 35, 0.72)',
+                                    fontSize: 16,
+                                    color: '#EDECF1',
+                                }}
+                            >
+                                {tech}
+                            </div>
+                        ))}
+                    </div>
+                    <div style={{ fontSize: 16, letterSpacing: 1.5, textTransform: 'uppercase', color: 'rgba(237, 236, 241, 0.65)' }}>
+                        {String(project.year)}
+                    </div>
+                </div>
             </div>
         ),
         { ...size },
