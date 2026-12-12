@@ -17,7 +17,7 @@ export const site = {
         'I am a developer focused on AI & Machine Learning at Cambridge Institute of Technology (CIT), building web systems and visual stories.',
     editingWorkUrl: 'https://www.instagram.com/reel/DIG1KnJzXNP/?evlk=MXMya3VrZHFsNTZiZw==' as string | null,
     resumeUrl: null as string | null,
-    title: 'Chethana G — AI, Web3 & Full Stack Developer',
+    title: 'Chethana - Portfolio',
     eyebrow: 'Portfolio 2026',
     disciplines: 'AI / Web3 / Full Stack Dev',
     contactLine: 'Open to collaborations, freelance projects, and engineering or media roles. Tell me what you are building.',

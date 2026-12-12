@@ -41,7 +41,7 @@ export const metadata: Metadata = {
         title: site.title,
         description: site.description,
         url: SITE_URL,
-        siteName: 'chethanaportfolio',
+        siteName: 'Chethana - Portfolio',
         type: 'website',
     },
     twitter: {
@@ -50,7 +50,11 @@ export const metadata: Metadata = {
         description: site.description,
     },
     icons: {
-        icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
+        icon: [
+            { url: '/icon.svg', type: 'image/svg+xml' },
+            { url: '/favicon.ico', sizes: '32x32' },
+        ],
+        shortcut: '/favicon.ico',
         apple: [{ url: '/apple-touch-icon.png' }],
     },
 };

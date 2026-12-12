@@ -1,6 +1,7 @@
 'use client';
 
 import { MobileMenu } from '@/components/instrument/MobileMenu';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 export function Header() {
@@ -33,9 +34,13 @@ export function Header() {
     return (
         <>
             <header className="hud hud-top">
-                <a className="mark" href="#identity">
-                    CG.
-                </a>
+                <Link className="mark-brand" href="/#identity" aria-label="Chethana - Portfolio home">
+                    <span className="mark">CG.</span>
+                    <span className="mark-sep" aria-hidden="true">
+                        /
+                    </span>
+                    <span className="mark-sub">Chethana — Portfolio</span>
+                </Link>
                 <button type="button" className="text-btn" aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((value) => !value)}>
                     {open ? 'Close' : 'Menu'}
                 </button>

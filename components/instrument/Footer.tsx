@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 type Particle = {
@@ -202,9 +203,9 @@ export function Footer() {
 
             <div className="site-footer">
                 <p>© 2026 Chethana G.</p>
-                <a href="#identity" data-selbox data-sel-padx="6" data-sel-pady="4">
+                <Link href="/#identity" data-selbox data-sel-padx="6" data-sel-pady="4">
                     Back to top ↑
-                </a>
+                </Link>
             </div>
         </footer>
     );

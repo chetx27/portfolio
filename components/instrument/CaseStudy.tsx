@@ -46,8 +46,8 @@ export function CaseStudy({ project, next }: { project: WorkProject; next: WorkP
                 <div>
                     <p className="mono-xs">Links</p>
                     <p style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                        {project.links.github ? <TextLink href={project.links.github}>GitHub</TextLink> : null}
-                        {project.links.live ? <TextLink href={project.links.live}>Live</TextLink> : null}
+                        {project.links.github ? <TextLink href={project.links.github}>GitHub ↗</TextLink> : null}
+                        {project.links.live ? <TextLink href={project.links.live}>Live ↗</TextLink> : null}
                     </p>
                 </div>
             </div>
