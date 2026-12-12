@@ -16,13 +16,16 @@ export function CaseStudy({ project, next }: { project: WorkProject; next: WorkP
 
     return (
         <article className="shell" style={{ paddingTop: 'calc(var(--header-h) + var(--space-7))', paddingBottom: 'var(--section-pad)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', gap: 'var(--space-4)' }}>
-                <Link className="mono-xs" href="/#work" data-cursor="Back">
+            <div className="case-top-bar">
+                <Link className="mono-xs case-back-link" href="/#work" aria-label="Return to Selected Work">
                     ← All work
                 </Link>
-                <p className="mono-xs">
-                    {project.index} / 0{work.length}
-                </p>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+                    <span className="meta-badge">{project.links.live ? 'DEPLOYED' : 'SYSTEM'}</span>
+                    <p className="mono-xs" style={{ margin: 0 }}>
+                        {project.index} / 0{work.length}
+                    </p>
+                </div>
             </div>
             <h1 className="d1" style={{ fontSize: 'var(--fs-d1-case)', marginTop: 'var(--space-6)' }}>
                 {project.title}
