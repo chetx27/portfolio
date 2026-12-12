@@ -58,17 +58,20 @@ export function CaseStudy({ project, next }: { project: WorkProject; next: WorkP
                 <Image src={project.cover} alt={project.coverAlt} fill sizes="(min-width: 1680px) 1584px, 100vw" priority />
             </div>
             <div className="case-body">
-                <aside className="case-rail">
-                    {blocks.map((block) => (
+                <aside className="case-rail" aria-label="Case study sections">
+                    {blocks.map((block, idx) => (
                         <a key={block.id} className="mono-xs" href={`#${block.id}`}>
-                            {block.label}
+                            {`0${idx + 1} · ${block.label}`}
                         </a>
                     ))}
                 </aside>
                 <div className="case-main">
-                    {blocks.map((block) => (
+                    {blocks.map((block, idx) => (
                         <section key={block.id} id={block.id}>
-                            <h2 className="mono">{block.label}</h2>
+                            <h2 className="mono">
+                                <span className="case-section-idx">{`0${idx + 1}`}</span>
+                                {block.label}
+                            </h2>
                             {'body' in block && block.body ? <p className="lede" style={{ marginTop: 'var(--space-4)' }}>{block.body}</p> : null}
                             {'items' in block && block.items ? (
                                 <ul>
@@ -79,7 +82,7 @@ export function CaseStudy({ project, next }: { project: WorkProject; next: WorkP
                             ) : null}
                         </section>
                     ))}
-                    <Link className="work-row" href={`/work/${next.slug}`} data-cursor="View" style={{ paddingInline: 0 }}>
+                    <Link className="work-row" href={`/work/${next.slug}`} aria-label={`Next project: ${next.title}`} style={{ paddingInline: 0 }}>
                         <span className="mono-xs">Next</span>
                         <span className="d1" style={{ gridColumn: '2 / -1' }}>
                             {next.title} →
