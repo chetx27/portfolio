@@ -34,9 +34,14 @@ const mono = Geist_Mono({
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
+    applicationName: 'Chethana - Portfolio',
     title: site.title,
     description: site.description,
     alternates: { canonical: SITE_URL },
+    appleWebApp: {
+        title: 'Chethana - Portfolio',
+        statusBarStyle: 'black-translucent',
+    },
     openGraph: {
         title: site.title,
         description: site.description,
