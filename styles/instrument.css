@@ -2318,7 +2318,18 @@ img { max-width: 100%; display: block; }
 .case-main h2 { color: var(--lavender); margin: 0; }
 .case-main ul { margin: 12px 0 0; padding: 0; list-style: none; }
 .case-main li { padding: 10px 0; border-top: 1px solid var(--line); color: var(--fg-2); }
-.work-row { grid-template-columns: 80px 1fr; align-items: end; padding-top: 28px; margin-top: 12px; border-top: 1px solid var(--line); }
+.work-row {
+    grid-template-columns: 80px 1fr;
+    align-items: end;
+    padding-top: 28px;
+    margin-top: 12px;
+    border-top: 1px solid var(--line);
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+.work-row:hover {
+    border-color: var(--lavender);
+    color: var(--lavender);
+}
 
 /* Magnetic hover indicators (normal native cursor preserved) */
 .tracer-open {
