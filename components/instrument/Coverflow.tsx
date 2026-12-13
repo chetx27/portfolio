@@ -81,7 +81,7 @@ function CardScene({ id, project }: { id: CardId; project: WorkProject }) {
     if (id === 'api') {
         return (
             <div className="flow-face flow-ui flow-ui-api">
-                <span className="flow-ui-tag mono-xs">ENQUIRY API</span>
+                <span className="flow-ui-kicker mono-xs">Enquiry API</span>
                 <div className="flow-ui-stack">
                     <span>01. Zod Schema Check</span>
                     <span>02. Upstash Rate Limit</span>
