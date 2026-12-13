@@ -68,7 +68,7 @@ function CardScene({ id, project }: { id: CardId; project: WorkProject }) {
     if (id === 'bakery') {
         return (
             <div className="flow-face flow-ui flow-ui-bakery">
-                <span className="flow-ui-tag mono-xs">NITARA&apos;S BAKES</span>
+                <span className="flow-ui-kicker mono-xs">Nitara&apos;s Bakes</span>
                 <div className="flow-ui-bakery-card">
                     <strong>Cakes &amp; Brownies</strong>
                     <span>Separate kitchen dispatch</span>
