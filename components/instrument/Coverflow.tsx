@@ -52,7 +52,7 @@ function CardScene({ id, project }: { id: CardId; project: WorkProject }) {
     if (id === 'currency') {
         return (
             <div className="flow-face flow-ui flow-ui-currency">
-                <span className="flow-ui-tag mono-xs">MULTI-CURRENCY</span>
+                <span className="flow-ui-kicker mono-xs">Multi-Currency</span>
                 <div className="flow-ui-curr-list">
                     <span className="is-on">₹ INR</span>
                     <span>$ USD</span>
