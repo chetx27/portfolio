@@ -94,7 +94,7 @@ function CardScene({ id, project }: { id: CardId; project: WorkProject }) {
 
     return (
         <div className="flow-face flow-ui flow-ui-mobile">
-            <span className="flow-ui-tag mono-xs">CAPACITOR</span>
+            <span className="flow-ui-kicker mono-xs">Mobile App</span>
             <div className="flow-ui-phone">
                 <div className="flow-ui-notch" />
                 <strong>TheRootFood</strong>
