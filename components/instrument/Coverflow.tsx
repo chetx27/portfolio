@@ -35,7 +35,7 @@ function CardScene({ id, project }: { id: CardId; project: WorkProject }) {
     if (id === 'whatsapp') {
         return (
             <div className="flow-face flow-ui flow-ui-wa">
-                <span className="flow-ui-tag mono-xs">WHATSAPP BASKET</span>
+                <span className="flow-ui-kicker mono-xs">WhatsApp Basket</span>
                 <div className="flow-ui-bubble">
                     <p>Hi TheRootFood, I&apos;d like to order:</p>
                     <ul>
@@ -44,7 +44,7 @@ function CardScene({ id, project }: { id: CardId; project: WorkProject }) {
                         <li>1x Dark Walnut Brownie</li>
                     </ul>
                 </div>
-                <div className="flow-ui-cta mono-xs">SEND ENQUIRY →</div>
+                <div className="flow-ui-cta mono-xs">Send Enquiry →</div>
             </div>
         );
     }
