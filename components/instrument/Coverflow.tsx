@@ -28,7 +28,6 @@ function CardScene({ id, project }: { id: CardId; project: WorkProject }) {
                     sizes="240px"
                     style={{ objectPosition: '50% 20%' }}
                 />
-                <div className="flow-ui-tag mono-xs">STOREFRONT</div>
             </div>
         );
     }
